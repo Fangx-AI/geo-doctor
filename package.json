@@ -41,7 +41,7 @@
   "homepage": "https://github.com/Fangx-AI/geo-doctor",
   "license": "MIT",
   "dependencies": {
-    "cheerio": "^1.2.0",
+    "cheerio": "1.0.0",
     "fast-xml-parser": "^5.12.1"
   }
 }

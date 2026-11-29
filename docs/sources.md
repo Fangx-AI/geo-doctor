@@ -15,7 +15,7 @@
 
 | 包 | 用途 | 许可证 |
 | --- | --- | --- |
-| [cheerio](https://github.com/cheeriojs/cheerio) | 从原始 HTML 取正文、链接、alt、canonical、noindex。不执行 JavaScript。 | MIT |
+| [cheerio](https://github.com/cheeriojs/cheerio) 1.0.0 | 从原始 HTML 取正文、链接、alt、canonical、noindex。不执行 JavaScript。锁定 1.0.0：1.1 起要求 Node 20.18，而本仓库仍在 Node 18 上测。 | MIT |
 | [fast-xml-parser](https://github.com/NaturalIntelligence/fast-xml-parser) | 读 sitemap 和 sitemap index。 | MIT |
 
 没有再写一套 HTML 或 XML 解析器。
