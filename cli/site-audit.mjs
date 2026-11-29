@@ -5,12 +5,14 @@
 import { CRAWLERS, byRole, byToken } from './crawlers.mjs';
 import { buildChecklist } from './facts.mjs';
 import { buildFixPack } from './fixpack.mjs';
+import { hasLegalEntityName } from './facts.mjs';
 import {
-  canonicalHref, crawlableLinks, excerpt, headerNoindex, imageAlts,
-  isJsShell, metaRobotsNoindex, pageTitle, parseSitemap, pdfLinks, visibleText,
+  canonicalHref, crawlableLinks, emptyMountId, excerpt, hasH1, headerNoindex, imageAlts,
+  isJsShell, jsChallengeMarker, metaKeywords, metaRobotsNoindex, pageTitle, parseSitemap,
+  pdfLinks, strayTitleEnding, visibleText, yearPlaceholder,
 } from './html.mjs';
 import { AUDIT_UA, evidenceRequest, request } from './http.mjs';
-import { isAllowed, parseRobots } from './robots.mjs';
+import { isAllowed, isRobotsHtmlShell, parseRobots, sitewideQueryDisallows } from './robots.mjs';
 
 export const ROLES = [
   ['home', '首页', 'Home'],
@@ -28,6 +30,9 @@ const CN_SUFFIX = new Set(['com.cn', 'net.cn', 'org.cn', 'gov.cn', 'ac.cn', 'edu
 const KEY_ROLES = new Set(['home', 'about', 'product', 'pricing', 'docs']);
 const PROBE_HOME = ['Baiduspider', 'Baiduspider-render', 'Bytespider'];
 const PROBE_OTHER = ['Baiduspider'];
+const COMPANY_ROLES = new Set(['about', 'contact', 'legal']);
+const THIN_HOME_CHARS = 300;
+const PATH_WORDS = ['introduction', 'company', 'contact', 'corporate', 'profile'];
 
 export function shanghaiNow(date = new Date()) {
   const parts = new Intl.DateTimeFormat('en-CA', {
@@ -49,13 +54,16 @@ export function registrableDomain(host) {
   return labels.length >= 2 ? two : labels.join('.');
 }
 
-export function hostInScope(host, rootHost) {
+export function hostInScope(host, rootHost, role) {
   const reg = registrableDomain(rootHost);
   const h = String(host || '').toLowerCase();
   if (h === reg || h === `www.${reg}`) return true;
   if (!h.endsWith(`.${reg}`)) return false;
   const sub = h.slice(0, -(reg.length + 1));
-  return DOC_SUBS.has(sub.split('.')[0]);
+  if (DOC_SUBS.has(sub.split('.')[0])) return true;
+  // About / contact / legal pages often live on a sibling host of the same
+  // registrable domain (brand.example.com.cn, appserver.example.com.cn).
+  return Boolean(role && COMPANY_ROLES.has(role));
 }
 
 export function idUrl(url) {
@@ -81,25 +89,68 @@ export function parseTarget(raw) {
 
 export function classifyUrl(url, anchor = '') {
   const u = new URL(url);
-  const blob = `${u.hostname} ${decodeURIComponent(u.pathname)} ${anchor}`.toLowerCase();
-  const rules = [
+  const path = `${u.hostname} ${decodeURIComponent(u.pathname)}`.toLowerCase();
+  const nav = String(anchor || '').replace(/\s+/g, ' ').trim();
+  const navOk = nav.length > 0 && [...nav].length <= 16;
+  const pathRules = [
     ['pricing', /pric|价格|报价|资费|套餐/],
     ['docs', /(^|\.)(?:docs|help|support|developer|kb)\.|\/docs|\/help|\/support|文档|帮助|手册|指南/],
     ['news', /\/news|\/press|\/blog|新闻|公告|资讯|动态/],
-    ['contact', /contact|联系|咨询/],
+    ['contact', /contact|联系/],
     ['legal', /legal|privacy|terms|备案|隐私|资质|证照|执照|版权/],
-    ['about', /about|company|关于|公司|简介|我们/],
+    ['about', /about|company|corporate|关于|简介/],
     ['product', /product|solution|产品|方案|服务/],
   ];
+  const navRules = [
+    ['pricing', /价格|报价|资费|套餐/],
+    ['contact', /联系/],
+    ['legal', /隐私|资质|备案/],
+    ['about', /关于|公司介绍|公司简介|企业简介|企业介绍/],
+  ];
+  const match = (rules, blob) => {
+    for (const [role, re] of rules) if (re.test(blob)) return role;
+    return null;
+  };
   const rootish = u.pathname === '/' || /^\/index\.html?$/i.test(u.pathname);
   if (rootish && DOC_SUBS.has(u.hostname.split('.')[0])) return 'docs';
   if (!rootish) {
-    for (const [role, re] of rules) if (re.test(blob)) return role;
+    const hit = match(pathRules, path) || (navOk ? match(navRules, nav) : null);
+    if (hit) return hit;
   }
   if (DOC_SUBS.has(u.hostname.split('.')[0])) return 'docs';
   if (rootish) return 'home';
-  for (const [role, re] of rules) if (re.test(blob)) return role;
-  return 'other';
+  return match(pathRules, path) || (navOk ? match(navRules, nav) : null) || 'other';
+}
+
+function editDistance(a, b) {
+  const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = 0; i <= a.length; i++) dp[i][0] = i;
+  for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      dp[i][j] = a[i - 1] === b[j - 1]
+        ? dp[i - 1][j - 1]
+        : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+    }
+  }
+  return dp[a.length][b.length];
+}
+
+// Edit distance 1 from a short list of about-page path words.
+// `indroduction` is one substitution from `introduction`. A token that
+// merely extends the dictionary word (introductions) is not flagged.
+export function misspelledPathToken(url) {
+  let pathname = '';
+  try { pathname = new URL(url).pathname; } catch { return null; }
+  const tokens = pathname.split(/[^A-Za-z]+/).filter((token) => token.length >= 8);
+  for (const token of tokens) {
+    const low = token.toLowerCase();
+    for (const word of PATH_WORDS) {
+      if (low === word || low.startsWith(word) || word.startsWith(low)) continue;
+      if (editDistance(low, word) === 1) return { token, word };
+    }
+  }
+  return null;
 }
 
 function roleLabel(role, lang) {
@@ -141,7 +192,7 @@ async function loadRobots(origin, fetchImpl, lang, findings) {
       summary: say(lang, `robots.txt 返回 ${res.status}。RFC 9309 下这不是「没有限制」。`,
         `robots.txt returned ${res.status}. Under RFC 9309 that is not "no restrictions".`),
       pageUrl: res.url,
-      evidence: { request: evidenceRequest(res), excerpt: excerpt(res.body) },
+      evidence: { request: evidenceRequest(res), excerpt: excerpt(res.body) || `status ${res.status}` },
     });
     return { origin, res, robots: { groups: [], sitemaps: [] }, readable: false, text: res.body };
   }
@@ -167,7 +218,33 @@ async function loadRobots(origin, fetchImpl, lang, findings) {
     });
     return { origin, res, robots: { groups: [], sitemaps: [] }, readable: false, text: res.body };
   }
-  return { origin, res, robots: parseRobots(res.body), readable: true, text: res.body };
+  if (isRobotsHtmlShell(res.body, res.headers?.['content-type'])) {
+    add(findings, {
+      id: `robots-html:${origin}`,
+      severity: 'critical',
+      summary: say(lang, 'robots.txt 返回的是 HTML，没有 User-agent 规则。这不是「没有限制」。',
+        'robots.txt returned HTML and has no User-agent rules. That is not "no restrictions".'),
+      pageUrl: res.url,
+      evidence: {
+        request: evidenceRequest(res),
+        excerpt: excerpt(res.body),
+      },
+    });
+    return { origin, res, robots: { groups: [], sitemaps: [] }, readable: false, text: '' };
+  }
+  const robots = parseRobots(res.body);
+  const queryRules = sitewideQueryDisallows(robots);
+  if (queryRules.length) {
+    add(findings, {
+      id: `robots-query:${origin}`,
+      severity: 'warn',
+      summary: say(lang, `robots.txt 禁止带查询串的 URL：${queryRules.map((rule) => `Disallow: ${rule}`).join('；')}。抽到的页面本身可以没有查询串，这仍是文件里写明的限制。`,
+        `robots.txt disallows query-string URLs: ${queryRules.map((rule) => `Disallow: ${rule}`).join('; ')}. A fetched URL without a query does not remove that rule.`),
+      pageUrl: res.url,
+      evidence: { request: evidenceRequest(res), excerpt: queryRules.map((rule) => `Disallow: ${rule}`).join('\n') },
+    });
+  }
+  return { origin, res, robots, readable: true, text: res.body };
 }
 
 async function loadSitemapUrls(robots, origin, fetchImpl) {
@@ -237,7 +314,11 @@ function toPage(res, role) {
     title: pageTitle(raw),
     text,
     textChars: [...text].length,
-    jsShell: res.status >= 200 && res.status < 300 && isJsShell(raw),
+    jsShell: res.status >= 200 && res.status < 300 && !jsChallengeMarker(raw) && isJsShell(raw),
+    challenge: res.status >= 200 && res.status < 300 ? jsChallengeMarker(raw) : null,
+    mountId: emptyMountId(raw),
+    h1: hasH1(raw),
+    keywords: metaKeywords(raw),
     alts: imageAlts(raw),
     pdfs: pdfLinks(raw),
     noindex: headerNoindex(res.headers) || metaRobotsNoindex(raw),
@@ -308,13 +389,17 @@ export async function auditSite(raw, opts = {}) {
   const homeRobots = await loadRobots(origin, fetchImpl, lang, findings);
   robotsByOrigin.set(origin, homeRobots);
 
-  const links = crawlableLinks(homeRes.body, homeFinal).filter((l) => {
-    try { return hostInScope(new URL(l.url).hostname, rootHost); } catch { return false; }
+  const links = crawlableLinks(homeRes.body, homeFinal).flatMap((l) => {
+    let host = '';
+    try { host = new URL(l.url).hostname; } catch { return []; }
+    const role = classifyUrl(l.url, l.text);
+    if (!hostInScope(host, rootHost, role)) return [];
+    return [{ ...l, role }];
   });
   const sitemapUrls = await loadSitemapUrls(homeRobots.robots, origin, fetchImpl);
   const candidates = [];
   for (const link of links) {
-    candidates.push({ url: link.url, role: classifyUrl(link.url, link.text), source: 'home-link', anchor: link.text });
+    candidates.push({ url: link.url, role: link.role, source: 'home-link', anchor: link.text });
   }
   for (const loc of sitemapUrls) {
     try {
@@ -378,18 +463,73 @@ export async function auditSite(raw, opts = {}) {
         evidence: { request: evidenceRequest(res), excerpt: page.redirects.map((r) => `${r.status} ${r.url}`).join(' → ') },
       });
     }
-    if (!bad) {
+    if (!bad && page.challenge) {
+      add(findings, {
+        id: `js-challenge:${idUrl(page.finalUrl)}`,
+        severity: 'critical',
+        summary: say(lang, `这是 JS 挑战页（见到 ${page.challenge}），不是空的 #app / #__next 壳。不执行挑战脚本就读不到官网正文。robots.txt 放行也不等于能读到正文。`,
+          `This is a JavaScript challenge page (saw ${page.challenge}), not an empty #app / #__next shell. A client that does not run the challenge cannot read the site. A robots.txt allow is not the same as readable HTML.`),
+        pageUrl: page.finalUrl,
+        evidence: { request: evidenceRequest(res), excerpt: page.challenge },
+      });
+    } else if (!bad) {
+      const mount = page.mountId ? ` #${page.mountId}` : '';
       add(findings, {
         id: `js-shell:${idUrl(page.finalUrl)}`,
         severity: page.jsShell ? (KEY_ROLES.has(page.role) ? 'critical' : 'fail') : 'pass',
         summary: page.jsShell
-          ? say(lang, `原始 HTML 只有约 ${page.textChars} 字，像不执行 JavaScript 就没有正文的空壳。`,
-            `Raw HTML has about ${page.textChars} characters of text. It looks like a shell that is empty without JavaScript.`)
+          ? say(lang, `原始 HTML 只有约 ${page.textChars} 字${mount ? `，空挂载点是${mount}` : ''}。不执行 JavaScript 就没有正文。`,
+            `Raw HTML has about ${page.textChars} characters${mount ? `, with empty mount${mount}` : ''}. There is no body text without JavaScript.`)
           : say(lang, `原始 HTML 里有约 ${page.textChars} 字正文。`,
             `Raw HTML has about ${page.textChars} characters of body text.`),
         pageUrl: page.finalUrl,
-        evidence: { request: evidenceRequest(res), excerpt: excerpt(page.text || 'empty shell') },
+        evidence: { request: evidenceRequest(res), excerpt: excerpt(page.text || page.title || 'empty shell') },
       });
+      if (page.role === 'home' && !page.jsShell && page.textChars < THIN_HOME_CHARS && !hasLegalEntityName(page.text)) {
+        add(findings, {
+          id: `thin-home:${idUrl(page.finalUrl)}`,
+          severity: 'fail',
+          summary: say(lang, `首页原文大约 ${page.textChars} 字，没有法定全称${page.h1 ? '' : '，也没有 h1'}。有一段页脚文字不等于主体和产品事实已经写在原始 HTML 里。`,
+            `The homepage raw HTML is about ${page.textChars} characters and has no legal-entity name${page.h1 ? '' : ' and no h1'}. A short footer is not the same as the facts being in the HTML.`),
+          pageUrl: page.finalUrl,
+          evidence: { request: evidenceRequest(res), excerpt: excerpt(page.text || page.title || '') },
+        });
+      }
+    }
+    if (!bad) {
+      const year = yearPlaceholder(page.text);
+      if (year) {
+        add(findings, {
+          id: `year-placeholder:${idUrl(page.finalUrl)}`,
+          severity: 'warn',
+          summary: say(lang, '页脚版权年份仍是未替换的模板（@year 或同类占位符）。不执行 JavaScript 的客户端会把占位符当成原文。',
+            'The copyright year is still an unreplaced template (@year or a similar placeholder). A client that does not run JavaScript will read the placeholder as the year.'),
+          pageUrl: page.finalUrl,
+          evidence: { request: evidenceRequest(res), excerpt: year },
+        });
+      }
+      const stray = strayTitleEnding(page.title);
+      if (stray) {
+        add(findings, {
+          id: `title-stray:${idUrl(page.finalUrl)}`,
+          severity: 'warn',
+          summary: say(lang, '标题以汉字紧贴一个拉丁字母结尾，像多出来的字符。',
+            'The title ends with a CJK character glued to a single Latin letter.'),
+          pageUrl: page.finalUrl,
+          evidence: { request: evidenceRequest(res), excerpt: stray },
+        });
+      }
+      const typo = misspelledPathToken(page.finalUrl);
+      if (typo) {
+        add(findings, {
+          id: `path-typo:${idUrl(page.finalUrl)}`,
+          severity: 'warn',
+          summary: say(lang, `路径里的「${typo.token}」和常见词「${typo.word}」只差一个字母。这一页返回了 ${page.status}，所以它还不是死链。`,
+            `Path token "${typo.token}" is one edit from "${typo.word}". This URL returned ${page.status}, so it is not a dead link.`),
+          pageUrl: page.finalUrl,
+          evidence: { request: evidenceRequest(res), excerpt: page.finalUrl },
+        });
+      }
       add(findings, {
         id: `noindex:${idUrl(page.finalUrl)}`,
         severity: page.noindex ? (KEY_ROLES.has(page.role) ? 'critical' : 'fail') : 'pass',
@@ -545,6 +685,7 @@ export async function auditSite(raw, opts = {}) {
     pages,
     robotsText: homeRobots.text,
     robots: homeRobots.robots,
+    robotsReadable: homeRobots.readable,
     stance,
     operator,
     checklist,

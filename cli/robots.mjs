@@ -105,6 +105,36 @@ export function isAllowed(robots, bot, path) {
   return explainAllow(robots, bot, path).allowed;
 }
 
+// A Disallow that matches every query-string URL and does not match the same
+// path without a query. Lenovo's `*?*` and Chanjet's `/*?*` are this shape.
+// A tracking-parameter rule such as `/*?utm` is not: it does not match `/?x=1`.
+const QUERY_SAMPLES = ['/?x=1', '/page?x=1', '/index.html?a=b'];
+const PLAIN_SAMPLES = ['/', '/page', '/index.html'];
+
+export function sitewideQueryDisallows(robots) {
+  const hits = [];
+  for (const group of robots?.groups || []) {
+    for (const rule of group.rules || []) {
+      if (rule.allow || !rule.path) continue;
+      const pattern = normPath(rule.path);
+      const blocksQueries = QUERY_SAMPLES.every((sample) => ruleMatches(pattern, normPath(sample)));
+      const blocksPlain = PLAIN_SAMPLES.some((sample) => ruleMatches(pattern, normPath(sample)));
+      if (blocksQueries && !blocksPlain) hits.push(rule.path);
+    }
+  }
+  return [...new Set(hits)];
+}
+
+// RFC 9309 robots.txt is a text rule file. An HTML document with no
+// User-agent line is not "no restrictions" (the jushuitan fixture).
+export function isRobotsHtmlShell(body, contentType = '') {
+  const text = String(body || '');
+  if (/^\s*user-agent\s*:/im.test(text)) return false;
+  const type = String(contentType || '').toLowerCase();
+  if (type.includes('text/html') || type.includes('application/xhtml')) return true;
+  return /^\s*<!doctype\s+html/i.test(text) || /^\s*<html[\s>]/i.test(text);
+}
+
 export function explainAllow(robots, bot, path) {
   const groups = matchingGroups(robots, bot);
   const how = groups.some((group) => group.agents.includes('*') && !group.agents.some((agent) => agent !== '*' && tokenMatches(agent, String(bot).toLowerCase())))

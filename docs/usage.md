@@ -66,7 +66,7 @@ npx github:Fangx-AI/geo-doctor example.com --fail-on-critical
 
 顺序沿用本仓库原先的网站检查页（现存在 `archive/v1/docs/playbooks/website.md`）：先看原始 HTML 里有没有正文，再看 robots.txt、noindex、canonical。状态码 200 只说明响应成功。关键事实写在正文句子里，不只放在图片或 PDF 里。
 
-发现页面的范围是首页上的普通链接、sitemap，以及文档子域（`docs.`、`help.` 等）。一次默认最多 16 页。元宝、微信公众号等渠道通常不读这份 robots.txt，报告会把这件事分开写。
+发现页面的范围是首页上的普通链接、sitemap，以及文档子域（`docs.`、`help.` 等）。关于、联系、资质链接如果在同一个可注册域名的其他主机上（例如 `brand.example.com.cn`），也会抽最多两页。其他子域不在范围内。一次默认最多 16 页。元宝、微信公众号等渠道通常不读这份 robots.txt，报告会把这件事分开写。
 
 ## 用了哪些现成部分
 

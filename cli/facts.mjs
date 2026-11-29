@@ -8,7 +8,12 @@ const USCC = /[0-9A-HJ-NPQRTUWXY]{2}\d{6}[0-9A-HJ-NPQRTUWXY]{10}/g;
 const ICP = /[\u4e00-\u9fff]{0,3}ICP(?:备|证)\s*\d+号(?:-\d+)?/g;
 const PHONE = /(?:400[- ]?\d{3}[- ]?\d{4}|0\d{2,3}[- ]?\d{7,8}|1[3-9]\d{9})/g;
 const PRICE = /(?:¥|￥)?\s*\d+(?:\.\d+)?\s*元(?:\s*[/／]\s*[\u4e00-\u9fffa-zA-Z]+)?/g;
-const COMPANY = /[\u4e00-\u9fffA-Za-z0-9（）()]{2,40}(?:有限公司|股份有限公司|有限责任公司)/g;
+const COMPANY = /[\u4e00-\u9fffA-Za-z0-9][\u4e00-\u9fffA-Za-z0-9（）()]{1,39}(?:有限公司|股份有限公司|有限责任公司)/g;
+const PROV = '京津沪渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕吉闽贵粤青藏川宁琼';
+const ICP_BEI = new RegExp(`([${PROV}])ICP备\\s*(\\d+)(号)?(?:-(\\d+))?`, 'g');
+const ICP_ZHENG = new RegExp(`([${PROV}])ICP证\\s*(\\d+)(号)?`, 'g');
+// Older footer spelling recorded on Huawei: 粤A2-20044005号. Not the ICP备 regex.
+const ICP_LEGACY = new RegExp(`([${PROV}])([A-Z]\\d?)-(\\d+)号`, 'g');
 const LIMIT = /不含|不包含|仅限|最少|至少|起售|不提供|有效期|不含税|不含实施/;
 
 export const FIELDS = [
@@ -42,6 +47,36 @@ function hit(value, where, pageUrl, raw) {
 
 export function normalize(value) {
   return String(value || '').replace(/[\s\-—]/g, '').toUpperCase();
+}
+
+export function legalEntityNames(text) {
+  const re = new RegExp(COMPANY.source, 'g');
+  return [...String(text || '').matchAll(re)].map((m) => m[0]);
+}
+
+export function hasLegalEntityName(text) {
+  return legalEntityNames(text).length > 0;
+}
+
+export function extractIcp(text) {
+  const source = String(text || '');
+  const out = [];
+  for (const m of source.matchAll(new RegExp(ICP_BEI.source, 'g'))) {
+    out.push({
+      kind: 'bei', raw: m[0], province: m[1], digits: m[2], hao: Boolean(m[3]), suffix: m[4] || '',
+    });
+  }
+  for (const m of source.matchAll(new RegExp(ICP_ZHENG.source, 'g'))) {
+    out.push({
+      kind: 'zheng', raw: m[0], province: m[1], digits: m[2], hao: Boolean(m[3]), suffix: '',
+    });
+  }
+  for (const m of source.matchAll(new RegExp(ICP_LEGACY.source, 'g'))) {
+    out.push({
+      kind: 'legacy', raw: m[0], province: m[1], digits: m[3], hao: true, suffix: '', code: m[2],
+    });
+  }
+  return out;
 }
 
 export function extractPageFacts(page) {
@@ -110,6 +145,54 @@ export function buildChecklist(pages, operator, lang = 'zh') {
     rows.push({ field, label, status, summary, places, severity });
   }
 
+  function icpRow(pageList) {
+    const label = say('ICP 备案号', 'ICP filing number');
+    const records = [];
+    for (const p of pageList) {
+      for (const rec of extractIcp(p.text || '')) {
+        records.push({ ...rec, pageUrl: p.finalUrl, where: 'body' });
+      }
+    }
+    const bei = records.filter((r) => r.kind === 'bei');
+    const byBase = new Map();
+    for (const rec of bei) {
+      const base = `${rec.province}|${rec.digits}`;
+      if (!byBase.has(base)) byBase.set(base, []);
+      byBase.get(base).push(rec);
+    }
+    const conflicts = [];
+    for (const items of byBase.values()) {
+      const forms = new Set(items.map((item) => `${item.hao ? 'hao' : 'nohao'}|${item.suffix}`));
+      if (forms.size > 1) conflicts.push(...items);
+    }
+    if (conflicts.length) {
+      const shown = uniq(conflicts.map((item) => hit(item.raw, 'body', item.pageUrl)));
+      row('icp', label, 'conflict',
+        say(`ICP 备案号写法不一致：${shown.map((item) => `${item.value}（${item.pageUrl}）`).join('；')}。`,
+          `ICP filing text differs: ${shown.map((item) => `${item.value} (${item.pageUrl})`).join('; ')}.`),
+        conflicts.map((item) => ({ pageUrl: item.pageUrl, where: 'body', value: item.raw })),
+        'fail');
+      return;
+    }
+    const present = records.find((r) => r.kind === 'bei' || r.kind === 'zheng' || r.kind === 'legacy');
+    if (!present) {
+      row('icp', label, 'not-observed',
+        say('没有抽出 ICP 备案号。操作者没有给出对照值，所以这不是冲突，只是没看到。',
+          'No ICP filing number was extracted. The operator did not supply one to check.'),
+        [], 'info');
+      return;
+    }
+    const legacyOnly = present.kind === 'legacy' && !records.some((r) => r.kind === 'bei' || r.kind === 'zheng');
+    row('icp', label, 'present-in-body',
+      legacyOnly
+        ? say(`页脚有备案号「${present.raw}」。它不是「ICP备」这四个字，这次不把它当成没有备案。`,
+          `The footer prints filing number "${present.raw}". It does not use the ICP备 spelling; this run does not treat that as a missing filing.`)
+        : say(`ICP 备案号出现在正文：${present.raw}。`,
+          `An ICP filing number appears in body text: ${present.raw}.`),
+      records.filter((r) => r.kind === present.kind).slice(0, 4).map((r) => ({ pageUrl: r.pageUrl, where: 'body', value: r.raw })),
+      'pass');
+  }
+
   // Legal name
   const legal = operator.legalName || '';
   const legalPlaces = [];
@@ -153,13 +236,53 @@ export function buildChecklist(pages, operator, lang = 'zh') {
       [], 'fail');
   } else {
     const seen = uniq(companyHits.map((h) => hit(h.value, 'body', h.pageUrl)));
-    row('legal-name', say('法定名称', 'Legal name'), seen.length ? 'present-in-body' : 'not-observed',
-      seen.length
-        ? say(`正文里看到公司名 ${seen.map((s) => s.value).join('、')}。操作者没有另给法定名称，所以没有做对照。`,
-          `Body text includes ${seen.map((s) => s.value).join(', ')}. No operator legal name was supplied, so this is not a check against a confirmed name.`)
-        : say('没有抽出公司名，操作者也没有给出法定名称。这不是冲突，只是没看到。',
-          'No company name was extracted, and the operator did not supply a legal name.'),
-      seen, seen.length ? 'info' : 'info');
+    const aboutPages = pages.filter((p) => p.role === 'about' && p.status >= 200 && p.status < 300);
+    const aboutNames = uniq(companyHits
+      .filter((h) => aboutPages.some((p) => p.finalUrl === h.pageUrl))
+      .map((h) => hit(h.value, 'body', h.pageUrl)))
+      .filter((item, _, all) => !all.some((other) => other.value !== item.value && item.value.includes(other.value)));
+    const home = pages.find((p) => p.role === 'home');
+    const missingOnHome = aboutNames.filter((n) => home && !(home.text || '').includes(n.value));
+    const absentSummary = say(
+      '抽到的页面原文里没有法定全称（有限公司、股份有限公司或有限责任公司）。这只说明这些 HTML 里没有，不是说公司没有法定名称。',
+      'The fetched pages do not contain a legal-entity suffix. That only means these HTML responses omit it.',
+    );
+    if (aboutPages.length && aboutNames.length === 0) {
+      row('legal-name', say('法定名称', 'Legal name'), 'absent',
+        say(`关于页原文没有法定全称。${seen.length ? '首页里其他公司名没有当成该站自己的法定名称。' : '首页原文里也没有。'}这只说明这些 HTML 里没有，不是说公司没有法定名称。`,
+          'The about page HTML has no legal-entity name. That only means these responses omit it.'),
+        aboutPages.map((p) => ({ pageUrl: p.finalUrl, where: 'body', value: '未出现' })),
+        'warn');
+    } else if (aboutNames.length > 0 && aboutNames.length <= 3 && missingOnHome.length) {
+      row('legal-name', say('法定名称', 'Legal name'), 'missing-on-home',
+        say(`关于页写出「${missingOnHome.map((n) => n.value).join('、')}」，首页正文没有这句。首页里其他「有限公司」字样不能当成这家公司的法定名称。`,
+          `The about page states "${missingOnHome.map((n) => n.value).join(', ')}", and the homepage body does not.`),
+        missingOnHome.map((n) => ({ pageUrl: n.pageUrl, where: 'body', value: n.value })),
+        'warn');
+    } else if (seen.length) {
+      row('legal-name', say('法定名称', 'Legal name'), 'present-in-body',
+        say(`正文里看到公司名 ${seen.map((s) => s.value).join('、')}。操作者没有另给法定名称，所以没有做对照。`,
+          `Body text includes ${seen.map((s) => s.value).join(', ')}. No operator legal name was supplied, so this is not a check against a confirmed name.`),
+        seen, 'info');
+    } else {
+      row('legal-name', say('法定名称', 'Legal name'), 'absent', absentSummary,
+        pages.slice(0, 3).map((p) => ({ pageUrl: p.finalUrl, where: 'body', value: '未出现' })),
+        'warn');
+    }
+  }
+
+  const keywordForms = [];
+  for (const p of pages) {
+    const names = uniq(legalEntityNames(p.keywords || '').map((value) => hit(value, 'meta', p.finalUrl)));
+    if (names.length < 2) continue;
+    if (names.some((n) => (p.text || '').includes(n.value))) continue;
+    keywordForms.push(...names);
+  }
+  if (keywordForms.length) {
+    row('legal-name-form', say('法定名称口径', 'Legal-name wording'), 'ambiguous',
+      say(`keywords 同时列出${uniq(keywordForms.map((n) => hit(n.value, 'meta', n.pageUrl))).map((n) => `「${n.value}」`).join('和')}，正文没有选定一个法定名称。这里只记录口径不唯一，不是两家公司互相矛盾。`,
+        'Keywords list more than one legal-entity name, and the body does not pick one. This records the wording only.'),
+      keywordForms, 'warn');
   }
 
   // Brand mixed into a company suffix
@@ -242,10 +365,15 @@ export function buildChecklist(pages, operator, lang = 'zh') {
       return;
     }
     if (!places.length) {
-      row(field, label, 'not-observed',
-        say(`没有抽出${label}。操作者没有给出对照值，所以这不是冲突，只是没看到。`,
-          `No ${label} was extracted. The operator did not supply a value to check.`),
-        [], 'info');
+      const absent = field === 'uscc';
+      row(field, label, absent ? 'absent' : 'not-observed',
+        absent
+          ? say(`抽到的页面原文里没有${label}。这只说明这些 HTML 里没有出现该字段，不是说主体没有这个代码。`,
+            `The fetched pages do not contain ${label}. That only means these HTML responses omit the field.`)
+          : say(`没有抽出${label}。操作者没有给出对照值，所以这不是冲突，只是没看到。`,
+            `No ${label} was extracted. The operator did not supply a value to check.`),
+        absent ? pages.slice(0, 4).map((p) => ({ pageUrl: p.finalUrl, where: 'body', value: '未出现' })) : [],
+        absent ? 'warn' : 'info');
       return;
     }
     const where = bestWhere(places);
@@ -263,7 +391,15 @@ export function buildChecklist(pages, operator, lang = 'zh') {
   }
 
   patterned('uscc', say('统一社会信用代码', 'Unified social credit code'), USCC, operator.uscc);
-  patterned('icp', say('ICP 备案号', 'ICP filing number'), ICP, operator.icp);
+  const usccRow = rows.find((item) => item.field === 'uscc');
+  if (usccRow && usccRow.status === 'present-in-body'
+    && !pages.some((p) => (p.text || '').includes('统一社会信用代码'))) {
+    row('uscc-label', say('统一社会信用代码字样', 'Unified social credit code label'), 'absent',
+      say('正文里有符合 GB 32100-2015 形状的 18 位代码，但没有「统一社会信用代码」这七个字。',
+        'Body text has an 18-character code in the GB 32100-2015 shape, and does not contain the label 统一社会信用代码.'),
+      usccRow.places, 'warn');
+  }
+  icpRow(pages, say, row);
   patterned('phone', say('电话', 'Phone'), PHONE, operator.phone);
 
   // Address

@@ -43,8 +43,8 @@ export function formatMarkdown(result, retest = null) {
   lines.push(en ? '## Which pages were found' : '## 发现了哪些页面');
   lines.push('');
   lines.push(en
-    ? `Homepage links in scope: ${result.discovery.homepageLinks}. Sitemap URLs read: ${result.discovery.sitemapUrls}. Pages fetched: ${result.discovery.fetched}. Docs subdomains linked from the homepage or sitemap are in scope. Other subdomains are not.`
-    : `范围内的首页链接：${result.discovery.homepageLinks}。读到的 sitemap URL：${result.discovery.sitemapUrls}。实际抓取：${result.discovery.fetched} 页。首页或 sitemap 链到的文档子域在范围内，其他子域不在。`);
+    ? `Homepage links in scope: ${result.discovery.homepageLinks}. Sitemap URLs read: ${result.discovery.sitemapUrls}. Pages fetched: ${result.discovery.fetched}. Docs subdomains are in scope. About, contact, and legal links on the same registrable domain are in scope. Other subdomains are not.`
+    : `范围内的首页链接：${result.discovery.homepageLinks}。读到的 sitemap URL：${result.discovery.sitemapUrls}。实际抓取：${result.discovery.fetched} 页。文档子域在范围内。同一个可注册域名上的关于、联系、资质链接也在范围内。其他子域不在。`);
   if (result.rolesMissing?.length) {
     lines.push('');
     lines.push(en
@@ -58,8 +58,8 @@ export function formatMarkdown(result, retest = null) {
     lines.push(en ? `### ${page.roleLabel}: ${page.finalUrl}` : `### ${page.roleLabel}：${page.finalUrl}`);
     lines.push('');
     lines.push(en
-      ? `- Status: ${page.status}. Redirects: ${page.redirects.length}. JavaScript shell: ${page.jsShell ? 'yes' : 'no'}. Visible characters: ${page.textChars}. noindex: ${page.noindex ? 'yes' : 'no'}.`
-      : `- 状态 ${page.status}。跳转 ${page.redirects.length} 次。JavaScript 空壳：${page.jsShell ? '是' : '否'}。正文约 ${page.textChars} 字。noindex：${page.noindex ? '有' : '无'}。`);
+      ? `- Status: ${page.status}. Redirects: ${page.redirects.length}. JavaScript shell: ${page.jsShell ? 'yes' : 'no'}. JavaScript challenge: ${page.challenge ? 'yes' : 'no'}. Visible characters: ${page.textChars}. noindex: ${page.noindex ? 'yes' : 'no'}.`
+      : `- 状态 ${page.status}。跳转 ${page.redirects.length} 次。JavaScript 空壳：${page.jsShell ? '是' : '否'}。JS 挑战页：${page.challenge ? '是' : '否'}。正文约 ${page.textChars} 字。noindex：${page.noindex ? '有' : '无'}。`);
     if (page.redirects.length) {
       lines.push(en
         ? `- Redirect chain: ${page.redirects.map((r) => `${r.status} ${r.url}`).join(' → ')} → ${page.finalUrl}`

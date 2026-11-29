@@ -37,7 +37,7 @@ function proposePublic(robots, token, keyPaths) {
   return { lines, blocked };
 }
 
-export function draftRobots({ robotsText, robots, stance, keyPaths, lang = 'zh' }) {
+export function draftRobots({ robotsText, robots, stance, keyPaths, lang = 'zh', readable = true }) {
   const en = lang === 'en';
   const lines = [];
   comment(lines, en
@@ -48,12 +48,18 @@ export function draftRobots({ robotsText, robots, stance, keyPaths, lang = 'zh' 
     : '按 RFC 9309 分组书写。一个爬虫只用一个分组，不从 * 继承规则。');
   comment(lines, 'https://www.rfc-editor.org/rfc/rfc9309');
   lines.push('');
-  comment(lines, en ? 'Current "*" group, copied.' : '线上 * 分组，原样抄下。');
+  if (!readable) {
+    comment(lines, en
+      ? 'The live robots.txt was not a usable rule file (5xx, or an HTML document with no User-agent line). This draft does not treat that response as allow-all.'
+      : '线上 robots.txt 这次不是可用的规则文件（5xx，或没有 User-agent 的 HTML）。草稿不把那次响应当成「没有限制」。');
+  } else {
+    comment(lines, en ? 'Current "*" group, copied.' : '线上 * 分组，原样抄下。');
+  }
   lines.push('User-agent: *');
-  const star = starRules(robots);
+  const star = readable ? starRules(robots) : [];
   if (!star.length) lines.push('Disallow:');
   for (const r of star) lines.push(`${r.allow ? 'Allow' : 'Disallow'}: ${r.path}`);
-  for (const map of robots.sitemaps || []) lines.push(`Sitemap: ${map}`);
+  if (readable) for (const map of robots.sitemaps || []) lines.push(`Sitemap: ${map}`);
   lines.push('');
 
   comment(lines, en
@@ -206,16 +212,16 @@ function productJsonLd(pages, operator) {
   return out;
 }
 
-export function buildFixPack({ pages, robotsText, robots, stance, operator, checklist, lang = 'zh' }) {
+export function buildFixPack({ pages, robotsText, robots, stance, operator, checklist, lang = 'zh', robotsReadable = true }) {
   const keyPaths = [...new Set(pages.map((p) => {
     const u = new URL(p.finalUrl);
     return u.pathname + u.search;
   }))];
   if (!keyPaths.includes('/')) keyPaths.push('/');
-  const robotsTxt = draftRobots({ robotsText, robots, stance, keyPaths, lang });
+  const robotsTxt = draftRobots({ robotsText, robots, stance, keyPaths, lang, readable: robotsReadable });
   const jsonld = [orgJsonLd(pages, operator), ...productJsonLd(pages, operator)].filter(Boolean);
   const outlines = checklist
-    .filter((row) => row.status === 'missing' || row.status === 'conflict' || row.status === 'image-or-pdf-only')
+    .filter((row) => ['missing', 'conflict', 'image-or-pdf-only', 'absent', 'missing-on-home', 'ambiguous'].includes(row.status))
     .map((row) => ({
       field: row.field,
       status: row.status,
