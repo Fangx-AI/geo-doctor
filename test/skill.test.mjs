@@ -132,7 +132,8 @@ test('llms.txt points at files that exist and installs all six skills', () => {
 });
 
 test('the install guide one-liner installs the skills directory, not only the router', () => {
-  const text = readFileSync('docs/install.md', 'utf8');
+  // A Windows checkout rewrites LF to CRLF, so the fence is ```text\r\n.
+  const text = readFileSync('docs/install.md', 'utf8').replace(/\r\n/g, '\n');
   const block = text.match(/```text\n([\s\S]*?)```/);
   assert.ok(block, 'install.md has a text block');
   assert.match(block[1], /https:\/\/github\.com\/Fangx-AI\/geo-doctor\/tree\/master\/skills\s*$/m);
