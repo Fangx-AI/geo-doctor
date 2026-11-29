@@ -34,6 +34,11 @@ Install: send this to an AI assistant that supports skills: "帮我安装这个 
 ## Handbook (Chinese)
 
 - [GEO 实战手册](https://github.com/Fangx-AI/geo-doctor/blob/master/docs/handbook.md): routes for websites, mini programs, software, local business, e-commerce, B2B, creators and multilingual sites
+
+## Handbook (English)
+
+- [GEO handbook](https://github.com/Fangx-AI/geo-doctor/blob/master/docs/handbook.en.md): the same routes, in English
+- [Website](https://github.com/Fangx-AI/geo-doctor/blob/master/docs/playbooks/website.en.md) · [Mini program](https://github.com/Fangx-AI/geo-doctor/blob/master/docs/playbooks/mini-program.en.md) · [Standalone product](https://github.com/Fangx-AI/geo-doctor/blob/master/docs/playbooks/product.en.md) · [Local business](https://github.com/Fangx-AI/geo-doctor/blob/master/docs/playbooks/local-business.en.md) · [E-commerce](https://github.com/Fangx-AI/geo-doctor/blob/master/docs/playbooks/ecommerce.en.md) · [B2B](https://github.com/Fangx-AI/geo-doctor/blob/master/docs/playbooks/b2b.en.md) · [Creator](https://github.com/Fangx-AI/geo-doctor/blob/master/docs/playbooks/creator.en.md) · [Multilingual](https://github.com/Fangx-AI/geo-doctor/blob/master/docs/playbooks/multilingual.en.md)
 - [基础课](https://github.com/Fangx-AI/geo-doctor/blob/master/docs/basics.md): how AI search finds, reads and cites pages
 - [测量](https://github.com/Fangx-AI/geo-doctor/blob/master/docs/measurement.md): how to measure AI visibility without fooling yourself
 - [常见误区](https://github.com/Fangx-AI/geo-doctor/blob/master/docs/myths.md): GEO myths and what the evidence says
