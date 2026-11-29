@@ -23,8 +23,10 @@
 | [🧰 提示词库](../toolkit/prompts.md) | 10 个可直接复制的 GEO 工作提示词 |
 | [✅ 检查清单](../toolkit/checklists.md) | 15 分钟体检、发布前审核、每周观察 |
 | [🤖 robots 模板](../toolkit/robots-ai-bots.txt) | 按用途分组的 AI 爬虫配置 |
-| 🩺 [geo-audit 命令行工具](../cli/geo-audit.mjs)（`npx github:Fangx-AI/geo-doctor 网址`）· 脚本版：[macOS / Linux](../toolkit/geo-audit.sh) · [Windows](../toolkit/geo-audit.ps1) | 检查状态码、跳转、robots、noindex、canonical、正文是否在原始 HTML |
-| [📋 模板](https://github.com/Fangx-AI/geo-doctor/tree/master/toolkit/templates) | 事实卡、问题集 |
+| 🩺 [geo-audit 命令行工具](../cli/geo-audit.mjs)（`npx github:Fangx-AI/geo-doctor 网址`）· 脚本版：[macOS / Linux](../toolkit/geo-audit.sh) · [Windows](../toolkit/geo-audit.ps1) | 检查状态码、跳转、robots、noindex、canonical、正文是否在原始 HTML。脚本版检查项更少，但搜索爬虫和训练爬虫分开报，不把挡住 OAI-SearchBot 说成“可以忽略” |
+| [geo-probe](../cli/geo-probe.mjs) · [geo-site](../cli/geo-site.mjs) · [geo-publish](../cli/geo-publish.mjs) · [geo-facts](../cli/geo-facts.mjs) · [geo-autopilot](../cli/geo-autopilot.mjs) · [geo-studio](../cli/geo-studio.mjs) | 采样、事实站、发布、从资料抽事实、每周复查、本地工作台。问题集用 [questions.csv](../skills/ai-visibility/assets/questions.csv)，事实卡用 [fact-card.yaml](../skills/ai-content-writer/assets/fact-card.yaml) |
+| [六个技能](../skills) | 说「帮我做 GEO」时走的流程。`geo-doctor` 只分诊，另外五个才做体检、采样、写作、事实站和发布 |
+| [📋 手册工作表](https://github.com/Fangx-AI/geo-doctor/tree/master/toolkit/templates) | 给人填的事实字段和测量课题集。命令行不读这两份；采样和事实站用上一行的技能模板 |
 | [📊 观察表与模拟数据](https://github.com/Fangx-AI/geo-doctor/tree/master/examples) | 记录 AI 回答与引用，练习计算 |
 
 ## 跟踪官方更新

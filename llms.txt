@@ -4,21 +4,20 @@
 
 GEO 医生是一个开源的中英双语 GEO（生成式引擎优化）技能：装进 Claude Code、Codex、WorkBuddy 等 AI 助手后，说"帮我做 GEO"，它按"问诊 → 体检 → 事实卡 → 问题集 → 采样 → 诊断 → 写内容 → 发布 → 复查"九步，查清 AI 推荐了哪些竞品、为什么不是你、引用了哪些网站，再用同一批问题复查推荐率。只用用户提供的真实事实，不承诺排名。
 
-Install: send this to an AI assistant that supports skills: "帮我安装这个 skill：https://github.com/Fangx-AI/geo-doctor/tree/master/skills/geo-doctor"
+Install all six skills, not only the router. Send this to an assistant that supports skills: "帮我安装这个 skill：https://github.com/Fangx-AI/geo-doctor/tree/master/skills"
 
-## Skill
+`geo-doctor` only triages. Audit, sampling, writing, the fact site and publishing live in the other five directories. Numbered chapter files that used to sit in `skills/geo-doctor/references/` were removed in the split; use the six directories below.
 
-- [SKILL.md](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/geo-doctor/SKILL.md): entry point and the nine-step workflow
-- [01 Audit](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/geo-doctor/references/01-audit.md): can AI crawlers fetch and read the page (robots.txt, firewall, noindex, JS-only pages, structured data)
-- [02 Fact card](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/geo-doctor/references/02-fact-card.md): one verified source of truth for product facts
-- [03 Questions](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/geo-doctor/references/03-questions.md): the question set real users ask AI
-- [04 Sampling](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/geo-doctor/references/04-sampling.md): ask AI assistants by hand or through their APIs and record every answer
-- [05 Diagnosis](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/geo-doctor/references/05-diagnosis.md): who gets recommended, which sources AI cites, and where the gaps are
-- [06 Writing](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/geo-doctor/references/06-writing.md): fact-based content AI is willing to cite
-- [07 Publishing](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/geo-doctor/references/07-publishing.md): publish to your own site and to dev.to (official API) automatically; other third-party platforms are packaged for a human to post, with a browser fill helper for Zhihu and Juejin that fills the editor and leaves publishing to the person
-- [08 Retest](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/geo-doctor/references/08-retest.md): re-ask the same questions and compare recommendation rates
-- [AI sources (China)](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/geo-doctor/references/ai-sources-cn.md) and [AI sources (global)](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/geo-doctor/references/ai-sources-global.md): where each AI assistant gets its answers
-- [Compliance](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/geo-doctor/references/compliance.md): what not to do (fake reviews, ranking promises, invented data)
+## Skills
+
+- [geo-doctor](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/geo-doctor/SKILL.md): intake, triage, evidence rules, weekly autopilot. Triggers on "帮我做 GEO" and "run GEO for me". References: [compliance](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/geo-doctor/references/compliance.md), [AI sources (China)](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/geo-doctor/references/ai-sources-cn.md), [AI sources (global)](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/geo-doctor/references/ai-sources-global.md). Script: [geo-autopilot](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/geo-doctor/scripts/geo-autopilot.mjs)
+- [ai-crawler-audit](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/ai-crawler-audit/SKILL.md): whether crawlers can fetch and read one page. Reference: [crawler-access](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/ai-crawler-audit/references/crawler-access.md). Script: [geo-audit](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/ai-crawler-audit/scripts/geo-audit.mjs)
+- [ai-visibility](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/ai-visibility/SKILL.md): question baseline, sampling, diagnosis, retest. References: [questions](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/ai-visibility/references/questions.md), [sampling](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/ai-visibility/references/sampling.md), [diagnosis](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/ai-visibility/references/diagnosis.md), [retest](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/ai-visibility/references/retest.md). Templates: [questions.csv](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/ai-visibility/assets/questions.csv), [keywords.csv](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/ai-visibility/assets/keywords.csv). Script: [geo-probe](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/ai-visibility/scripts/geo-probe.mjs)
+- [ai-content-writer](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/ai-content-writer/SKILL.md): fact card, then one draft per gap, confirmed facts only. References: [fact card](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/ai-content-writer/references/fact-card.md), [writing](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/ai-content-writer/references/writing.md). Template: [fact-card.yaml](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/ai-content-writer/assets/fact-card.yaml)
+- [llms-txt](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/llms-txt/SKILL.md): llms.txt, facts.json and a static fact site from confirmed facts. Reference: [llms-txt](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/llms-txt/references/llms-txt.md). Script: [geo-site](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/llms-txt/scripts/geo-site.mjs). llms.txt is not an official standard and is not evidence that AI assistants read it
+- [geo-publish](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/geo-publish/SKILL.md): publish confirmed drafts to the site you own; third-party platforms get an outbox a human posts. A post counts only with a URL. Reference: [publishing](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/geo-publish/references/publishing.md). Script: [geo-publish](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/geo-publish/scripts/geo-publish.mjs)
+
+Fact status is one of: 已确认 (usable), 待确认 (extracted, waiting for a person), 来源冲突 (both wordings kept), 未知 (no source). Only 已确认 may be written or published.
 
 ## Command-line tools
 
@@ -30,6 +29,8 @@ Install: send this to an AI assistant that supports skills: "帮我安装这个 
 - [geo-facts](https://github.com/Fangx-AI/geo-doctor/blob/master/cli/geo-facts.mjs): extracts candidate facts from product material (files or URLs) with a model; every candidate must quote the material word for word, unquoted ones are dropped, and applied facts stay pending until a person confirms them
 - [geo-studio](https://github.com/Fangx-AI/geo-doctor/blob/master/cli/geo-studio.mjs): local web console (`npx -p github:Fangx-AI/geo-doctor geo-studio`); dashboard, AI visibility, gaps, fact confirmation, draft review with fact check, and a distribution center (articles × channels: website, WordPress, dev.to, Zhihu/Juejin fill helper, formatted copy for the rest) over the geo/ folder, no database
 - [Install guide](https://github.com/Fangx-AI/geo-doctor/blob/master/docs/install.md): per-platform install notes and test results
+
+geo-probe reads [questions.csv](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/ai-visibility/assets/questions.csv) (column `问题`). geo-site reads [fact-card.yaml](https://github.com/Fangx-AI/geo-doctor/blob/master/skills/ai-content-writer/assets/fact-card.yaml) (field `编号`). [question-set.csv](https://github.com/Fangx-AI/geo-doctor/blob/master/toolkit/templates/question-set.csv) and [the handbook fact-card worksheet](https://github.com/Fangx-AI/geo-doctor/blob/master/toolkit/templates/fact-card.yaml) are a different shape; the CLIs refuse them instead of reporting an empty question set or a missing B01.
 
 ## Handbook (Chinese)
 

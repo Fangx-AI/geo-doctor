@@ -198,6 +198,20 @@ test('build: confirmed, clean drafts become articles; others are left out; stale
   assert.ok(existsSync(join(out, 'keep.html')), 'files geo-site did not write are kept');
 });
 
+test('build refuses the handbook worksheet instead of asking for B01', async () => {
+  const d = tmp();
+  const q = quiet();
+  assert.equal(await main(['build', '--facts', 'toolkit/templates/fact-card.yaml', '--out', join(d, 'site'), '--lang', 'zh'], q), 1);
+  const said = q.lines.join('\n');
+  assert.match(said, /没有带「编号」的条目/);
+  assert.match(said, /skills\/ai-content-writer\/assets\/fact-card\.yaml/);
+  assert.doesNotMatch(said, /B01、B03/);
+  assert.ok(!existsSync(join(d, 'site')));
+  const en = quiet();
+  assert.equal(await main(['build', '--facts', 'toolkit/templates/fact-card.yaml', '--out', join(d, 'site-en'), '--lang', 'en'], en), 1);
+  assert.match(en.lines.join('\n'), /no numbered entries/);
+});
+
 test('build refuses a card without a confirmed name and summary', async () => {
   const d = tmp();
   writeFileSync(join(d, 'card.yaml'), readFileSync('skills/ai-content-writer/assets/fact-card.yaml', 'utf8'));

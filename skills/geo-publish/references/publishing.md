@@ -65,7 +65,7 @@
 geo-site build --facts geo/fact-card.yaml --drafts geo/drafts --out site --base-url https://网址/
 ```
 
-它会生成事实页（index.html，带 SoftwareApplication 或 Product 结构化数据）、常见问题页（faq.html，带 FAQPage 结构化数据，问题按事实卡自动生成，例如"X 多少钱""X 和 Y 有什么区别"）、文章页、`llms.txt`、`facts.json`、`robots.txt` 和 `sitemap.xml`。只用状态为"已确认"的事实，未知和来源冲突的条目不会出现；名称（B01）和一句话说明（B03）没确认时拒绝生成。
+它会生成事实页（index.html，带 SoftwareApplication 或 Product 结构化数据）、常见问题页（faq.html，带 FAQPage 结构化数据，问题按事实卡自动生成，例如"X 多少钱""X 和 Y 有什么区别"）、文章页、`llms.txt`、`facts.json`、`robots.txt` 和 `sitemap.xml`。只用状态为"已确认"的事实，待确认、未知和来源冲突的条目不会出现；名称（B01）和一句话说明（B03）没确认时拒绝生成。没有「编号」的工作表（`toolkit/templates/fact-card.yaml`）不是这个格式，会直接拒绝。
 
 放在哪：
 

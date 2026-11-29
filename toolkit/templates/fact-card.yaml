@@ -1,5 +1,7 @@
-# 事实卡模板 · GEO 实战手册
-# 用途：所有对外渠道（官网、FAQ、商店、地图、公众号、小程序）的唯一数据源。
+# 事实卡工作表 · GEO 实战手册
+# 给人填的字段清单。geo-site、geo-publish、geo-facts、geo-studio 不读这个结构。
+# 要生成事实站或让技能写稿，复制 skills/ai-content-writer/assets/fact-card.yaml：
+# 每条有编号、内容、来源、状态（已确认 / 待确认 / 来源冲突 / 未知）。
 # 规则：每条事实写来源和确认人；不知道就写 "未知"，不要猜。
 # 可用 toolkit/prompts.md 中的 P2 从原始资料自动整理初稿，再人工确认。
 

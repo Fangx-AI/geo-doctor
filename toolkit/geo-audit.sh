@@ -61,12 +61,24 @@ else
       grp && /^[[:space:]]*allow[[:space:]]*:[[:space:]]*\/./ { allow=1 }
       END { if (hit && allow) print "partial"; exit !hit }' "$DIR/robots.lower.txt"
   }
-  for BOT in Googlebot bingbot OAI-SearchBot PerplexityBot Claude-SearchBot GPTBot ClaudeBot Google-Extended; do
+  # Same split as cli/geo-audit.mjs: blocking a search crawler can remove you from
+  # that product's answers; blocking a training crawler does not.
+  # 和 cli/geo-audit.mjs 一样分开：挡住搜索爬虫会影响被引用，挡住训练爬虫不会。
+  for BOT in Googlebot bingbot OAI-SearchBot PerplexityBot Claude-SearchBot; do
     if R=$(blocked "$(echo "$BOT" | tr '[:upper:]' '[:lower:]')"); then
       if [[ "$R" == "partial" ]]; then
         warn "$BOT 分组有 Disallow: / 但也有 Allow 例外，请人工确认目标页是否被放行"
       else
-        warn "$BOT 被整站 Disallow（如果是有意屏蔽训练用途可忽略）"
+        warn "$BOT 被整站 Disallow：它对应的搜索产品可能无法引用你"
+      fi
+    fi
+  done
+  for BOT in GPTBot ClaudeBot Google-Extended; do
+    if R=$(blocked "$(echo "$BOT" | tr '[:upper:]' '[:lower:]')"); then
+      if [[ "$R" == "partial" ]]; then
+        warn "$BOT 分组有 Disallow: / 但也有 Allow 例外，请人工确认目标页是否被放行"
+      else
+        warn "训练用途的 $BOT 被整站 Disallow：不影响搜索可见性，如果是有意为之可忽略"
       fi
     fi
   done

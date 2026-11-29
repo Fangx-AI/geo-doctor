@@ -266,8 +266,22 @@ export function buildMatrix(text) {
 export function checkQuestions(text, { brands = [], lang = 'zh' } = {}) {
   const zh = lang !== 'en';
   const names = brands.filter(Boolean);
+  const parsed = parseCsv(text);
+  const headers = parsed.length ? Object.keys(parsed[0]) : [];
+  // The measurement course (docs/measurement.md) records queries as query_text.
+  // That sheet is not this sampler's question baseline. Say so, instead of
+  // reporting "no questions" as if the rows were blank placeholders.
+  // 测量课用 query_text 记账。那不是采样用的问题基线，不要报成“没有题”。
+  const hasQuestion = headers.some((h) => h === '问题' || h.toLowerCase() === 'question');
+  if (parsed.length && !hasQuestion) {
+    const shown = headers.join(zh ? '、' : ', ');
+    const msg = zh
+      ? `表头里没有「问题」这一列（现在是 ${shown}）。geo-probe 只读 skills/ai-visibility/assets/questions.csv。toolkit/templates/question-set.csv 是测量课的记录字段（query_text），不能拿来采样。`
+      : `No "question" column (headers: ${shown}). geo-probe reads skills/ai-visibility/assets/questions.csv. toolkit/templates/question-set.csv is the measurement-course sheet (query_text) and cannot be sampled.`;
+    return { rows: [], templates: [], byType: { A: 0, B: 0, C: 0, D: 0 }, core: 0, shapes: [], fails: [{ id: '', msg }], warns: [], passed: 0 };
+  }
   const rows = []; const templates = [];
-  parseCsv(text).forEach((r, i) => {
+  parsed.forEach((r, i) => {
     const q = {
       line: i + 2,
       id: (r.id || r.ID || '').trim() || `#${i + 1}`,

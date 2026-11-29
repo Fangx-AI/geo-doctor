@@ -1,6 +1,6 @@
 ---
 name: geo-doctor
-description: 'Full GEO program: route a generative engine optimization request to the right focused skill and run the loop end to end. Use when the user says help me with GEO, wants AI assistants to recommend their software, product, site or mini program, asks for the whole process rather than one step, does not know where to start, or wants a weekly automated retest. Holds the intake, the process, the evidence rules and the autopilot. GEO doctor. For one step only, use ai-crawler-audit, ai-visibility, ai-content-writer, llms-txt or geo-publish directly.'
+description: '帮我做 GEO. Run GEO for me. Full GEO program: route a generative engine optimization request to the right focused skill and run the loop end to end. Use when the user says help me with GEO, wants AI assistants to recommend their software, product, site or mini program, asks for the whole process rather than one step, does not know where to start, or wants a weekly automated retest. Holds the intake, the process, the evidence rules and the autopilot. GEO doctor. For one step only, use ai-crawler-audit, ai-visibility, ai-content-writer, llms-txt or geo-publish directly.'
 license: MIT
 metadata:
   version: "1.8.0"

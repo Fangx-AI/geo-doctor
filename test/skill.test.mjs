@@ -118,6 +118,33 @@ test('every skill has a references directory with at least one file', () => {
   }
 });
 
+test('llms.txt points at files that exist and installs all six skills', () => {
+  const text = readFileSync('llms.txt', 'utf8');
+  const missing = [];
+  for (const [, path] of text.matchAll(/https:\/\/github\.com\/Fangx-AI\/geo-doctor\/blob\/master\/([^)\s]+)/g)) {
+    if (!existsSync(path)) missing.push(path);
+  }
+  assert.deepEqual(missing, []);
+  assert.match(text, /https:\/\/github\.com\/Fangx-AI\/geo-doctor\/tree\/master\/skills"/);
+  assert.doesNotMatch(text, /tree\/master\/skills\/geo-doctor/);
+  assert.doesNotMatch(text, /01-audit\.md/);
+  for (const name of skills) assert.match(text, new RegExp(`skills/${name}/SKILL\\.md`));
+});
+
+test('the install guide one-liner installs the skills directory, not only the router', () => {
+  // A Windows checkout rewrites LF to CRLF, so the fence is ```text\r\n.
+  const text = readFileSync('docs/install.md', 'utf8').replace(/\r\n/g, '\n');
+  const block = text.match(/```text\n([\s\S]*?)```/);
+  assert.ok(block, 'install.md has a text block');
+  assert.match(block[1], /https:\/\/github\.com\/Fangx-AI\/geo-doctor\/tree\/master\/skills\s*$/m);
+  assert.doesNotMatch(block[1], /skills\/geo-doctor/);
+});
+
+test('geo-doctor description leads with the phrases the README tells people to say', () => {
+  const desc = frontmatter(readFileSync(join(ROOT, 'geo-doctor', 'SKILL.md'), 'utf8')).description.replace(/^'|'$/g, '');
+  assert.ok(desc.startsWith('帮我做 GEO. Run GEO for me.'), desc.slice(0, 80));
+});
+
 test('every fact-card entry carries an id, a source or address, and a status', () => {
   const yaml = readFileSync('skills/ai-content-writer/assets/fact-card.yaml', 'utf8');
   const entries = yaml.split(/\n  - /).slice(1).map((e) => e.split(/\n(?=\S)/)[0]);

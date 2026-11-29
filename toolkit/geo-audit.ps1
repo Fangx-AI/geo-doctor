@@ -78,10 +78,18 @@ if ($rcode -eq "404") {
     }
     if ($hit -and $allow) { return "partial" } elseif ($hit) { return "full" } else { return "" }
   }
-  foreach ($bot in "Googlebot","bingbot","OAI-SearchBot","PerplexityBot","Claude-SearchBot","GPTBot","ClaudeBot","Google-Extended") {
+  # Same split as cli/geo-audit.mjs: a blocked search crawler can drop you from
+  # that product's answers; a blocked training crawler does not.
+  # 和 cli/geo-audit.mjs 一样分开：挡住搜索爬虫会影响被引用，挡住训练爬虫不会。
+  foreach ($bot in "Googlebot","bingbot","OAI-SearchBot","PerplexityBot","Claude-SearchBot") {
     $r = Blocked $bot.ToLower()
     if ($r -eq "partial") { Warn "$bot 分组有 Disallow: / 但也有 Allow 例外，请人工确认目标页是否被放行" }
-    elseif ($r -eq "full") { Warn "$bot 被整站 Disallow（如果是有意屏蔽训练用途可忽略）" }
+    elseif ($r -eq "full") { Warn "$bot 被整站 Disallow：它对应的搜索产品可能无法引用你" }
+  }
+  foreach ($bot in "GPTBot","ClaudeBot","Google-Extended") {
+    $r = Blocked $bot.ToLower()
+    if ($r -eq "partial") { Warn "$bot 分组有 Disallow: / 但也有 Allow 例外，请人工确认目标页是否被放行" }
+    elseif ($r -eq "full") { Warn "训练用途的 $bot 被整站 Disallow：不影响搜索可见性，如果是有意为之可忽略" }
   }
   $r = Blocked "*"
   if ($r -eq "partial") { Warn "通用分组有 Disallow: / 但也有 Allow 例外，请人工确认目标页是否被放行" }

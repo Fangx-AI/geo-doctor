@@ -1,35 +1,40 @@
 # GEO 医生跨平台安装指南（草稿）
 
-文档核对日期：2026-10-15。以下是官方文档支持的安装方式、待验证路径和记录模板。实测进度：WorkBuddy（Windows 桌面端）对话安装成功、同会话可用；豆包普通对话不能安装；其余平台待实测，详见文末实测记录。手机普通聊天、桌面工作模式和编程工具需分开记录，不能互相代替。
+文档核对日期：2026-10-15；安装目标在 2026-11-29 按六个技能的拆分改过。以下是官方文档支持的安装方式、待验证路径和记录模板。实测进度：WorkBuddy（Windows 桌面端）对话安装成功、同会话可用，但那是拆分之前、仓库里只有一个技能的时候；豆包普通对话不能安装；其余平台待实测，详见文末实测记录。手机普通聊天、桌面工作模式和编程工具需分开记录，不能互相代替。
 
-## 先拿到完整技能
+## 先拿到六个技能
 
-需要整个 [`skills/geo-doctor`](../skills/geo-doctor) 文件夹，包括 `SKILL.md`、`LICENSE`、`references/`、`assets/`、`scripts/`。只复制 SKILL.md 会丢失各步骤的规则和模板。
+2026-11-16 起流程拆成六个目录。`geo-doctor` 只做问诊和分诊，体检、问题集、写作、llms.txt、发布的规则在另外五个目录里。只装 `geo-doctor` 时，它会让你去 `ai-crawler-audit` 等技能；那些目录不在，下一步就做不了。`skills/geo-doctor/references/01-audit.md` 到 `08-retest.md` 已经不存在，不要再按旧链接去找。
 
-- 优先在 [Releases](https://github.com/Fangx-AI/geo-doctor/releases) 的附件中找 `geo-doctor.zip`。核对版本；若没有这个附件，不能把 GitHub 自动生成的整个仓库源码包当成同一种安装包。
-- 附件缺失时，可以下载仓库源码、解压后取出 `skills/geo-doctor/`。复制完整文件夹到支持的技能目录即可；支持 zip 导入的客户端可尝试压缩该文件夹，具体根目录要求仍需在该客户端验证。
-- 维护者本地打包方式（在仓库根目录）：`mkdir -p dist && cd skills && zip -qr ../dist/geo-doctor.zip geo-doctor`。zip 内第一层为 `geo-doctor/`。
+每个技能都要整个文件夹：`SKILL.md`、`LICENSE`、`references/`，有 `assets/` 或 `scripts/` 的不要漏。只复制 SKILL.md 会丢掉规则和模板。
+
+README 给用户的一句话装的是全部六个：
+
+```text
+帮我安装这个 skill：https://github.com/Fangx-AI/geo-doctor/tree/master/skills
+```
+
+只装一个时，把链接换成该技能的目录（例如 `.../skills/ai-crawler-audit`），或用 `npx skills add Fangx-AI/geo-doctor -s <名字> -g`。
+
+- 优先在 [Releases](https://github.com/Fangx-AI/geo-doctor/releases) 找 `<名字>.zip`（一个技能一个包）或 `geo-doctor-all.zip`（六个）。`geo-doctor.zip` 只有分诊技能，不是整套。不能把 GitHub 自动生成的仓库源码包当成同一种安装包。
+- 附件缺失时，下载仓库源码，解压后取出 `skills/<名字>/`。支持 zip 导入的客户端可压缩该文件夹，具体根目录要求仍需在该客户端验证。
+- 维护者本地打包（在仓库根目录）：`mkdir -p dist && cd skills && zip -qr ../dist/<名字>.zip <名字>`。zip 内第一层为技能目录名。六个一起：`zip -qr ../dist/geo-doctor-all.zip .`（在 `skills/` 里执行）。
 - 手动复制或导入不会自动保证更新。记录 tag 或 commit；更新前检查已有同名技能，保留用户自己的改动，不直接覆盖。
 
 ## 通过对话安装
 
 支持安装技能的 Agent 可先发送以下内容；如果当前产品只能读取网页或附件，它可能只能在本次会话使用这些材料。
 
-README 给用户的是最短的一句：
-
-```text
-帮我安装这个 skill：https://github.com/Fangx-AI/geo-doctor/tree/master/skills/geo-doctor
-```
-
 实测时用下面的完整版，方便记录安装结果：
 
 ```text
-请安装 GEO 医生：
-https://github.com/Fangx-AI/geo-doctor/tree/master/skills/geo-doctor
+请安装 GEO 医生的六个技能：
+https://github.com/Fangx-AI/geo-doctor/tree/master/skills
 
-请使用完整技能目录，保留 references、assets 和 scripts。
-完成后告诉我实际安装位置或技能列表中的名称，以及是否需要在新任务中重新启用。
+请使用完整技能目录，六个都装，保留 references、assets 和 scripts。
+完成后告诉我实际安装位置和技能列表里的名称，以及是否需要在新任务中重新启用。
 如果当前环境只能读取内容、不能持久安装，请直接说明。
+只装了 geo-doctor 不算装完：它只负责分诊。
 ```
 
 链接打不开时可提供完整文件夹或包，不必为读取这个公开仓库反复登录 GitHub。报错时保留原文，不将“已理解技能内容”记为“已安装”。
@@ -139,7 +144,7 @@ references 读取证据 / assets 表头核对：
 
 ## SKILL.md 已调整及待验证项
 
-- 已调整：把“帮我做 GEO”写入描述前部，明确问诊起点和不保证推荐。
+- 已调整：`geo-doctor` 的 description 前部就是用户会说的「帮我做 GEO」和 “Run GEO for me”。客户端只看这一行决定要不要加载；这两句不在描述里，说「帮我做 GEO」就可能不触发。描述里同时写明只做一步时去另外五个技能。
 - 已调整：以技能所在目录解析资源路径，缺文件明确告知，不能假装已读取。
 - 已调整：按实际工具能力决定执行方式；不能写文件提供待保存内容，不能联网/执行时标未验证。
 - 已调整：将采样批次和索引写入产出表，避免复查覆盖旧原文。

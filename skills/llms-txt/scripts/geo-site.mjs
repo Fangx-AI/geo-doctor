@@ -168,6 +168,7 @@ const M = {
   --dry-run          只列出要写的文件
   --version / --help`,
     need: (x) => `缺少 ${x}`, noFacts: (f) => `找不到事实卡：${f}`, noDrafts: (d) => `找不到文章目录：${d}`,
+    notNumbered: (f) => `这张事实卡没有带「编号」的条目，geo-site 读不了（${f}）。复制 skills/ai-content-writer/assets/fact-card.yaml，每条写编号、内容、来源、状态。toolkit/templates/fact-card.yaml 是实战手册的工作表，字段不一样，不能直接生成事实站。`,
     missingCore: (ids) => `事实卡里 ${ids.join('、')} 还没有"已确认"，事实站至少需要名称（B01）和一句话说明（B03）。`,
     wrote: (f) => `✅ 已写入 ${f}`, removed: (f) => `🗑  已删除上次生成、这次不再发布的 ${f}`, dry: (f) => `（试运行）将写入 ${f}`,
     skippedFacts: (n) => `ℹ️  ${n} 条事实还不是"已确认"，没有放进事实站。`,
@@ -212,6 +213,7 @@ Options:
   --dry-run          List the files without writing them
   --version / --help`,
     need: (x) => `Missing ${x}`, noFacts: (f) => `Fact card not found: ${f}`, noDrafts: (d) => `Drafts directory not found: ${d}`,
+    notNumbered: (f) => `This fact card has no numbered entries, so geo-site cannot read it (${f}). Copy skills/ai-content-writer/assets/fact-card.yaml and give each fact an id, content, source and status. toolkit/templates/fact-card.yaml is the handbook worksheet and is a different shape.`,
     missingCore: (ids) => `${ids.join(', ')} not confirmed in the fact card. The site needs at least the name (B01) and one-line summary (B03).`,
     wrote: (f) => `✅ Wrote ${f}`, removed: (f) => `🗑  Removed ${f} (generated last time, not published any more)`, dry: (f) => `(dry run) would write ${f}`,
     skippedFacts: (n) => `ℹ️  ${n} facts are not confirmed yet and were left out.`,
@@ -620,6 +622,7 @@ export async function main(argv, { out = console.log, err = console.error } = {}
   const lang = o.lang === 'en' || o.lang === 'zh' ? o.lang : detectLang(raw);
   t = M[lang];
   const facts = loadFacts(parseFactCard(raw));
+  if (!facts.entries.some((e) => e.id)) { err(t.notNumbered(factsFile)); return 1; }
   const missing = ['B01', 'B03'].filter((id) => !one(facts, id) || !present(one(facts, id).value));
   if (missing.length) { err(t.missingCore(missing)); return 1; }
   const unconfirmed = facts.entries.filter((e) => !e.confirmed && hasContent(e)).length;
