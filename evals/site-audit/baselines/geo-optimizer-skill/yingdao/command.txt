@@ -1,0 +1,4 @@
+CMD: uvx --from geo-optimizer-skill geo audit --url https://www.yingdao.com/ --format json --no-plugins --output /workspace/geo-doctor-eval-fixture/baselines/geo-optimizer-skill/yingdao/audit.json
+started_at=2026-11-29T22:00:50+0800
+exit_code=1
+ended_at=2026-11-29T22:00:50+0800

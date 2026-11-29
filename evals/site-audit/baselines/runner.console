@@ -1,0 +1,45 @@
+===== baseline run start 2026-11-29T21:51:36+0800 =====
+[2026-11-29T21:51:43+0800] START lenovo https://www.lenovo.com.cn/
+[2026-11-29T21:52:44+0800] geo-audit lenovo exit=0
+[2026-11-29T21:52:53+0800] geo-optimizer lenovo exit=1
+[2026-11-29T21:53:13+0800] START huawei https://www.huawei.com/cn/
+[2026-11-29T21:53:21+0800] geo-audit huawei exit=0
+[2026-11-29T21:53:29+0800] geo-optimizer huawei exit=1
+[2026-11-29T21:53:49+0800] START byd https://www.byd.com/cn
+bash: /workspace/geo-doctor-eval-fixture/scripts/run_baselines_remaining.sh: No such file or directory
+[2026-11-29T21:58:09+0800] ===== remaining baseline run start =====
+[2026-11-29T21:58:09+0800] geo-audit bin=/home/box/.npm/_npx/87f719e678d97f05/node_modules/geo-doctor/cli/geo-audit.mjs version=1.8.0
+[2026-11-29T21:58:09+0800] START byd https://www.byd.com/cn
+[2026-11-29T21:58:09+0800] geo-audit byd exit=0
+[2026-11-29T21:58:18+0800] geo-optimizer byd exit=1
+[2026-11-29T21:58:33+0800] START catl https://www.catl.com/
+[2026-11-29T21:58:33+0800] geo-audit catl exit=0
+[2026-11-29T21:58:42+0800] geo-optimizer catl exit=1
+[2026-11-29T21:58:57+0800] START dji https://www.dji.com/cn
+[2026-11-29T21:58:57+0800] geo-audit dji exit=0
+[2026-11-29T21:59:05+0800] geo-optimizer dji exit=1
+[2026-11-29T21:59:20+0800] START yonyou https://www.yonyou.com/
+[2026-11-29T21:59:25+0800] geo-audit yonyou exit=0
+[2026-11-29T21:59:33+0800] geo-optimizer yonyou exit=1
+[2026-11-29T21:59:48+0800] START inovance https://www.inovance.com/
+[2026-11-29T21:59:49+0800] geo-audit inovance exit=0
+[2026-11-29T21:59:57+0800] geo-optimizer inovance exit=1
+[2026-11-29T22:00:12+0800] START jushuitan https://www.jushuitan.com/
+[2026-11-29T22:00:16+0800] geo-audit jushuitan exit=0
+[2026-11-29T22:00:24+0800] geo-optimizer jushuitan exit=1
+[2026-11-29T22:00:39+0800] START yingdao https://www.yingdao.com/
+[2026-11-29T22:00:42+0800] geo-audit yingdao exit=0
+[2026-11-29T22:00:50+0800] geo-optimizer yingdao exit=1
+[2026-11-29T22:01:05+0800] START chanjet https://www.chanjet.com/
+[2026-11-29T22:01:14+0800] geo-audit chanjet exit=0
+[2026-11-29T22:01:22+0800] geo-optimizer chanjet exit=1
+[2026-11-29T22:01:37+0800] START xiaomi https://www.mi.com/
+[2026-11-29T22:01:55+0800] geo-audit xiaomi exit=0
+[2026-11-29T22:02:03+0800] geo-optimizer xiaomi exit=1
+[2026-11-29T22:02:18+0800] START hikvision https://www.hikvision.com/cn/
+[2026-11-29T22:02:22+0800] geo-audit hikvision exit=0
+[2026-11-29T22:02:30+0800] geo-optimizer hikvision exit=1
+[2026-11-29T22:02:45+0800] START lenovo-introduction http://appserver.lenovo.com.cn/About/Introduction.html
+[2026-11-29T22:02:45+0800] geo-audit lenovo-introduction exit=0
+[2026-11-29T22:02:53+0800] geo-optimizer lenovo-introduction exit=1
+[2026-11-29T22:03:08+0800] ===== remaining baseline run end =====

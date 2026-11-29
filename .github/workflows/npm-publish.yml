@@ -1,5 +1,5 @@
 name: npm-publish
-# Publishes the CLIs (geo-audit, geo-probe, geo-publish) to npm as `geo-doctor`, so users can run
+# Publishes the official-site audit CLI to npm as `geo-doctor`, so users can run
 # `npx geo-doctor <url>` instead of `npx github:Fangx-AI/geo-doctor`.
 # Runs on every published release and on demand. Needs the repository secret NPM_TOKEN
 # (npmjs.com → Access Tokens → Granular, read and write on geo-doctor); without it the job skips.

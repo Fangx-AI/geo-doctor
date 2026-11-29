@@ -1,40 +1,29 @@
-name: GEO Audit
-description: Check that AI search crawlers (ChatGPT, Perplexity, Claude, Google, Bing…) can read your pages. Fails the job when the score drops.
+name: Official-site crawler view
+description: Fetch one official-site domain and fail when a critical crawler-view finding is present. This is not a score threshold.
 author: geo-doctor
 branding:
   icon: search
   color: green
 inputs:
-  urls:
-    description: Pages to audit, separated by spaces, commas or new lines.
+  domain:
+    description: Official-site root domain, for example example.com.
     required: true
-  phrase:
-    description: Optional sentence that must be present in the raw HTML (a price, model number or other key fact).
+  lang:
+    description: Report language, zh or en.
+    required: false
+    default: zh
+  training:
+    description: "Training-crawler stance: allow, search-fetch, or unchanged. Leave empty to make no choice."
     required: false
     default: ""
-  fail-under:
-    description: Fail the job when any page scores below this number (0-100). 0 never fails.
-    required: false
-    default: "0"
-  lang:
-    description: Report language, en or zh.
-    required: false
-    default: en
   probe:
-    description: Also fetch with AI crawler user-agents to detect firewall / CDN blocking (true or false).
+    description: Also fetch with documented crawler user-agent strings (true or false).
     required: false
     default: "true"
-  badge:
-    description: Optional path for an SVG score badge (lowest score across the URLs), e.g. .github/geo-badge.svg. Commit it in a later step to keep the badge current.
-    required: false
-    default: ""
 outputs:
   report:
     description: Path to the Markdown report.
     value: ${{ steps.audit.outputs.report }}
-  badge:
-    description: Path to the SVG badge, when the badge input is set.
-    value: ${{ steps.audit.outputs.badge }}
 runs:
   using: composite
   steps:
@@ -44,24 +33,19 @@ runs:
     - id: audit
       shell: bash
       env:
-        GEO_URLS: ${{ inputs.urls }}
-        GEO_PHRASE: ${{ inputs.phrase }}
-        GEO_FAIL_UNDER: ${{ inputs.fail-under }}
+        GEO_DOMAIN: ${{ inputs.domain }}
         GEO_LANG: ${{ inputs.lang }}
+        GEO_TRAINING: ${{ inputs.training }}
         GEO_PROBE: ${{ inputs.probe }}
-        GEO_BADGE: ${{ inputs.badge }}
       run: |
-        report="$RUNNER_TEMP/geo-audit-report.md"
-        args=(--lang "$GEO_LANG" --report "$report" --fail-under "$GEO_FAIL_UNDER")
-        [[ -n "$GEO_PHRASE" ]] && args+=(--phrase "$GEO_PHRASE")
+        out="$RUNNER_TEMP/geo-run"
+        args=(--lang "$GEO_LANG" --out "$out" --fail-on-critical)
+        [[ -n "$GEO_TRAINING" ]] && args+=(--training "$GEO_TRAINING")
         [[ "$GEO_PROBE" == "false" ]] && args+=(--no-probe)
-        [[ -n "$GEO_BADGE" ]] && args+=(--badge "$GEO_BADGE")
-        read -r -a urls <<< "$(echo "$GEO_URLS" | tr ',\n' '  ')"
         set +e
-        node "$GITHUB_ACTION_PATH/cli/geo-audit.mjs" "${urls[@]}" "${args[@]}"
+        node "$GITHUB_ACTION_PATH/cli/geo-audit.mjs" "$GEO_DOMAIN" "${args[@]}"
         code=$?
         set -e
-        [[ -f "$report" ]] && cat "$report" >> "$GITHUB_STEP_SUMMARY"
-        echo "report=$report" >> "$GITHUB_OUTPUT"
-        [[ -n "$GEO_BADGE" && -f "$GEO_BADGE" ]] && echo "badge=$GEO_BADGE" >> "$GITHUB_OUTPUT"
+        [[ -f "$out/report.md" ]] && cat "$out/report.md" >> "$GITHUB_STEP_SUMMARY"
+        echo "report=$out/report.md" >> "$GITHUB_OUTPUT"
         exit $code

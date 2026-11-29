@@ -14,9 +14,13 @@
 
 已经这么做过的例子（照这个格式写）：
 
-- 意图四分法（信息型 / 商业调研型 / 交易型 / 导航型）——Semrush、Ahrefs、SEOmonitor 通用，见 `skills/ai-visibility/references/keyword-scene.md`
-- 按 SERP 重叠聚类、主词 + 支撑词、聚类缺口——关键词聚类的标准收尾动作，同上
-- 四段旅程与提问形状——透镜GEO 的三步向导（品类场景 → 用户意图 → 监控问题），见 `scenario-matrix.md`
+- robots.txt 最长匹配、Allow 平局优先——改编 RyanShojae/ai-crawler-checker（MIT），见 `docs/sources.md` 和 `cli/robots.mjs`
+- 只预览的修复包——对照 Auriti-Labs/geo-optimizer-skill 的 `geo fix` dry-run，不采用它的分数和爬虫权重，同上
+- llms.txt 的 H1 / blockquote / H2 链接列表——AnswerDotAI/llms-txt 提案的文件形状，同上
+- 未核实 UA 只作名单——ai.robots.txt 的 `robots.json` 摘录，不是允许清单，见 `third-party/ai-robots-txt/`
+- HTML 与 sitemap——cheerio 与 fast-xml-parser，不自写解析器
+
+当前产品只做中国企业官网的爬虫视角和主体事实。采样、发布、六技能流程在 `archive/v1/`，不要把它装回默认 README。
 
 自己发明的部分要**标明是发明**，并给出为什么现成方法不够用。
 

@@ -1,0 +1,10 @@
+User-agent: lrbannerspider
+Allow: /
+
+User-agent: *
+Disallow: /addons/
+Disallow: /admin/
+Disallow: /data/
+Disallow: /series/
+Disallow: *?*
+Sitemap: https://www.lenovo.com.cn/sitemap.xml

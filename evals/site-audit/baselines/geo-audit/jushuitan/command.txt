@@ -1,0 +1,7 @@
+CMD: node /home/box/.npm/_npx/87f719e678d97f05/node_modules/geo-doctor/cli/geo-audit.mjs --lang zh --json --report /workspace/geo-doctor-eval-fixture/baselines/geo-audit/jushuitan/report.md --phrase 聚水潭 https://www.jushuitan.com/
+phrase=聚水潭
+cli=cached npx package geo-doctor 1.8.0 at /home/box/.npm/_npx/87f719e678d97f05/node_modules/geo-doctor/cli/geo-audit.mjs
+note=Same published CLI as npx -y -p github:Fangx-AI/geo-doctor geo-audit; invoked from the local npx cache after a later npx git clone hung.
+started_at=2026-11-29T22:00:12+0800
+exit_code=0
+ended_at=2026-11-29T22:00:16+0800

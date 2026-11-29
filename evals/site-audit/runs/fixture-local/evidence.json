@@ -1,0 +1,1407 @@
+{
+  "schema": "geo-doctor.site-audit/1",
+  "domain": "127.0.0.1",
+  "host": "127.0.0.1",
+  "root": "http://127.0.0.1:39463/",
+  "finalHome": "http://127.0.0.1:39463/",
+  "ranAt": "2026-11-29T21:50:53+08:00",
+  "lang": "zh",
+  "trainingStance": null,
+  "auditUa": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+  "discovery": {
+    "homepageLinks": 1,
+    "sitemapUrls": 0,
+    "fetched": 2
+  },
+  "pages": [
+    {
+      "requestedUrl": "http://127.0.0.1:39463/",
+      "finalUrl": "http://127.0.0.1:39463/",
+      "status": 200,
+      "redirects": [],
+      "role": "home",
+      "title": "夹具公司",
+      "text": "关于 这是本地评测夹具，用来确认报告能写出来。它不是任何公司的官网，也不是前后对比案例。页面正文放在 HTML 里，供不执行 JavaScript 的读取使用。",
+      "textChars": 80,
+      "jsShell": false,
+      "alts": [],
+      "pdfs": [],
+      "noindex": false,
+      "canonical": null,
+      "roleLabel": "首页"
+    },
+    {
+      "requestedUrl": "http://127.0.0.1:39463/about",
+      "finalUrl": "http://127.0.0.1:39463/about",
+      "status": 200,
+      "redirects": [],
+      "role": "about",
+      "title": null,
+      "text": "法定名称：夹具科技有限公司。这是本地夹具页的关于正文，用来让原始 HTML 里有一段可读的说明，而不是一个空壳。",
+      "textChars": 56,
+      "jsShell": false,
+      "alts": [],
+      "pdfs": [],
+      "noindex": false,
+      "canonical": null,
+      "roleLabel": "关于 / 公司"
+    }
+  ],
+  "rolesMissing": [
+    "product",
+    "pricing",
+    "docs",
+    "news",
+    "contact",
+    "legal"
+  ],
+  "findings": [
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "access:http://127.0.0.1:39463/",
+      "severity": "pass",
+      "summary": "最终状态 200。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/",
+          "finalUrl": "http://127.0.0.1:39463/",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "status 200"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "js-shell:http://127.0.0.1:39463/",
+      "severity": "pass",
+      "summary": "原始 HTML 里有约 80 字正文。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/",
+          "finalUrl": "http://127.0.0.1:39463/",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "关于 这是本地评测夹具，用来确认报告能写出来。它不是任何公司的官网，也不是前后对比案例。页面正文放在 HTML 里，供不执行 JavaScript 的读取使用。"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "noindex:http://127.0.0.1:39463/",
+      "severity": "pass",
+      "summary": "没有 noindex。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/",
+          "finalUrl": "http://127.0.0.1:39463/",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "meta robots"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:Baiduspider:/",
+      "severity": "pass",
+      "summary": "Baiduspider 可以抓取 /。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "User-agent: * Allow: /"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:Baiduspider-render:/",
+      "severity": "pass",
+      "summary": "Baiduspider-render 可以抓取 /。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "User-agent: * Allow: /"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:Bytespider:/",
+      "severity": "pass",
+      "summary": "Bytespider 可以抓取 /。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "User-agent: * Allow: /"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:Googlebot:/",
+      "severity": "pass",
+      "summary": "Googlebot 可以抓取 /。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "User-agent: * Allow: /"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:Bingbot:/",
+      "severity": "pass",
+      "summary": "Bingbot 可以抓取 /。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "User-agent: * Allow: /"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:OAI-SearchBot:/",
+      "severity": "pass",
+      "summary": "OAI-SearchBot 可以抓取 /。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "User-agent: * Allow: /"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:Claude-SearchBot:/",
+      "severity": "pass",
+      "summary": "Claude-SearchBot 可以抓取 /。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "User-agent: * Allow: /"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:PerplexityBot:/",
+      "severity": "pass",
+      "summary": "PerplexityBot 可以抓取 /。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "User-agent: * Allow: /"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:Kimi-SearchBot:/",
+      "severity": "pass",
+      "summary": "Kimi-SearchBot 可以抓取 /。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "User-agent: * Allow: /"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:ChatGPT-User:/",
+      "severity": "pass",
+      "summary": "ChatGPT-User 没有被 robots.txt 挡住 /。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "ChatGPT-User"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:Claude-User:/",
+      "severity": "pass",
+      "summary": "Claude-User 没有被 robots.txt 挡住 /。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "Claude-User"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:Perplexity-User:/",
+      "severity": "pass",
+      "summary": "Perplexity-User 没有被 robots.txt 挡住 /。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "Perplexity-User"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:Kimi-User:/",
+      "severity": "pass",
+      "summary": "Kimi-User 没有被 robots.txt 挡住 /。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "Kimi-User"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:GPTBot:/",
+      "severity": "pass",
+      "summary": "GPTBot 没有被 robots.txt 挡住 /。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "GPTBot"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:ClaudeBot:/",
+      "severity": "pass",
+      "summary": "ClaudeBot 没有被 robots.txt 挡住 /。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "ClaudeBot"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:Google-Extended:/",
+      "severity": "pass",
+      "summary": "Google-Extended 没有被 robots.txt 挡住 /。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "Google-Extended"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:KimiBot:/",
+      "severity": "pass",
+      "summary": "KimiBot 没有被 robots.txt 挡住 /。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "KimiBot"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:CCBot:/",
+      "severity": "pass",
+      "summary": "CCBot 没有被 robots.txt 挡住 /。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "CCBot"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "access:http://127.0.0.1:39463/about",
+      "severity": "pass",
+      "summary": "最终状态 200。",
+      "pageUrl": "http://127.0.0.1:39463/about",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/about",
+          "finalUrl": "http://127.0.0.1:39463/about",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "status 200"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "js-shell:http://127.0.0.1:39463/about",
+      "severity": "pass",
+      "summary": "原始 HTML 里有约 56 字正文。",
+      "pageUrl": "http://127.0.0.1:39463/about",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/about",
+          "finalUrl": "http://127.0.0.1:39463/about",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "法定名称：夹具科技有限公司。这是本地夹具页的关于正文，用来让原始 HTML 里有一段可读的说明，而不是一个空壳。"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "noindex:http://127.0.0.1:39463/about",
+      "severity": "pass",
+      "summary": "没有 noindex。",
+      "pageUrl": "http://127.0.0.1:39463/about",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/about",
+          "finalUrl": "http://127.0.0.1:39463/about",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "meta robots"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:Baiduspider:/about",
+      "severity": "pass",
+      "summary": "Baiduspider 可以抓取 /about。",
+      "pageUrl": "http://127.0.0.1:39463/about",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "User-agent: * Allow: /"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:Baiduspider-render:/about",
+      "severity": "pass",
+      "summary": "Baiduspider-render 可以抓取 /about。",
+      "pageUrl": "http://127.0.0.1:39463/about",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "User-agent: * Allow: /"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:Bytespider:/about",
+      "severity": "pass",
+      "summary": "Bytespider 可以抓取 /about。",
+      "pageUrl": "http://127.0.0.1:39463/about",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "User-agent: * Allow: /"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:Googlebot:/about",
+      "severity": "pass",
+      "summary": "Googlebot 可以抓取 /about。",
+      "pageUrl": "http://127.0.0.1:39463/about",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "User-agent: * Allow: /"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:Bingbot:/about",
+      "severity": "pass",
+      "summary": "Bingbot 可以抓取 /about。",
+      "pageUrl": "http://127.0.0.1:39463/about",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "User-agent: * Allow: /"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:OAI-SearchBot:/about",
+      "severity": "pass",
+      "summary": "OAI-SearchBot 可以抓取 /about。",
+      "pageUrl": "http://127.0.0.1:39463/about",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "User-agent: * Allow: /"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:Claude-SearchBot:/about",
+      "severity": "pass",
+      "summary": "Claude-SearchBot 可以抓取 /about。",
+      "pageUrl": "http://127.0.0.1:39463/about",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "User-agent: * Allow: /"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:PerplexityBot:/about",
+      "severity": "pass",
+      "summary": "PerplexityBot 可以抓取 /about。",
+      "pageUrl": "http://127.0.0.1:39463/about",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "User-agent: * Allow: /"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:Kimi-SearchBot:/about",
+      "severity": "pass",
+      "summary": "Kimi-SearchBot 可以抓取 /about。",
+      "pageUrl": "http://127.0.0.1:39463/about",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "User-agent: * Allow: /"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:ChatGPT-User:/about",
+      "severity": "pass",
+      "summary": "ChatGPT-User 没有被 robots.txt 挡住 /about。",
+      "pageUrl": "http://127.0.0.1:39463/about",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "ChatGPT-User"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:Claude-User:/about",
+      "severity": "pass",
+      "summary": "Claude-User 没有被 robots.txt 挡住 /about。",
+      "pageUrl": "http://127.0.0.1:39463/about",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "Claude-User"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:Perplexity-User:/about",
+      "severity": "pass",
+      "summary": "Perplexity-User 没有被 robots.txt 挡住 /about。",
+      "pageUrl": "http://127.0.0.1:39463/about",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "Perplexity-User"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:Kimi-User:/about",
+      "severity": "pass",
+      "summary": "Kimi-User 没有被 robots.txt 挡住 /about。",
+      "pageUrl": "http://127.0.0.1:39463/about",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "Kimi-User"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:GPTBot:/about",
+      "severity": "pass",
+      "summary": "GPTBot 没有被 robots.txt 挡住 /about。",
+      "pageUrl": "http://127.0.0.1:39463/about",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "GPTBot"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:ClaudeBot:/about",
+      "severity": "pass",
+      "summary": "ClaudeBot 没有被 robots.txt 挡住 /about。",
+      "pageUrl": "http://127.0.0.1:39463/about",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "ClaudeBot"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:Google-Extended:/about",
+      "severity": "pass",
+      "summary": "Google-Extended 没有被 robots.txt 挡住 /about。",
+      "pageUrl": "http://127.0.0.1:39463/about",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "Google-Extended"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:KimiBot:/about",
+      "severity": "pass",
+      "summary": "KimiBot 没有被 robots.txt 挡住 /about。",
+      "pageUrl": "http://127.0.0.1:39463/about",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "KimiBot"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "robots:http://127.0.0.1:39463:CCBot:/about",
+      "severity": "pass",
+      "summary": "CCBot 没有被 robots.txt 挡住 /about。",
+      "pageUrl": "http://127.0.0.1:39463/about",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/robots.txt",
+          "finalUrl": "http://127.0.0.1:39463/robots.txt",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "CCBot"
+      }
+    },
+    {
+      "weight": 0,
+      "siteControlled": true,
+      "id": "waf:skipped",
+      "severity": "info",
+      "summary": "这次没有做按 UA 的防火墙检查（--no-probe）。不能据此说没有拦截。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/",
+          "finalUrl": "http://127.0.0.1:39463/",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "--no-probe"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "role-missing:product",
+      "severity": "warn",
+      "summary": "没有从首页链接、sitemap 或可抓取链接里发现「产品或解决方案」页面。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/",
+          "finalUrl": "http://127.0.0.1:39463/",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "发现来源只有首页链接和 sitemap。"
+      }
+    },
+    {
+      "weight": 0,
+      "siteControlled": true,
+      "id": "role-missing:pricing",
+      "severity": "info",
+      "summary": "没有从首页链接、sitemap 或可抓取链接里发现「价格」页面。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/",
+          "finalUrl": "http://127.0.0.1:39463/",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "发现来源只有首页链接和 sitemap。"
+      }
+    },
+    {
+      "weight": 0,
+      "siteControlled": true,
+      "id": "role-missing:docs",
+      "severity": "info",
+      "summary": "没有从首页链接、sitemap 或可抓取链接里发现「文档 / 帮助」页面。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/",
+          "finalUrl": "http://127.0.0.1:39463/",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "发现来源只有首页链接和 sitemap。"
+      }
+    },
+    {
+      "weight": 0,
+      "siteControlled": true,
+      "id": "role-missing:news",
+      "severity": "info",
+      "summary": "没有从首页链接、sitemap 或可抓取链接里发现「新闻 / 公告」页面。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/",
+          "finalUrl": "http://127.0.0.1:39463/",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "发现来源只有首页链接和 sitemap。"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "role-missing:contact",
+      "severity": "warn",
+      "summary": "没有从首页链接、sitemap 或可抓取链接里发现「联系」页面。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/",
+          "finalUrl": "http://127.0.0.1:39463/",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "发现来源只有首页链接和 sitemap。"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "role-missing:legal",
+      "severity": "warn",
+      "summary": "没有从首页链接、sitemap 或可抓取链接里发现「资质 / 法律」页面。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/",
+          "finalUrl": "http://127.0.0.1:39463/",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "excerpt": "发现来源只有首页链接和 sitemap。"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "fact:legal-name",
+      "severity": "pass",
+      "summary": "法定名称出现在正文。",
+      "pageUrl": "http://127.0.0.1:39463/about",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/about",
+          "finalUrl": "http://127.0.0.1:39463/about",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:39463/about",
+            "finalUrl": "http://127.0.0.1:39463/about",
+            "status": 200,
+            "error": null,
+            "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+            "redirects": []
+          }
+        ],
+        "excerpt": "夹具科技有限公司 @ http://127.0.0.1:39463/about"
+      }
+    },
+    {
+      "weight": 1,
+      "siteControlled": true,
+      "id": "fact:brand",
+      "severity": "pass",
+      "summary": "品牌出现在正文，且没有被当成法定名称。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/",
+          "finalUrl": "http://127.0.0.1:39463/",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:39463/",
+            "finalUrl": "http://127.0.0.1:39463/",
+            "status": 200,
+            "error": null,
+            "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+            "redirects": []
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:39463/about",
+            "finalUrl": "http://127.0.0.1:39463/about",
+            "status": 200,
+            "error": null,
+            "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+            "redirects": []
+          }
+        ],
+        "excerpt": "夹具 @ http://127.0.0.1:39463/ | 夹具 @ http://127.0.0.1:39463/about"
+      }
+    },
+    {
+      "weight": 0,
+      "siteControlled": true,
+      "id": "fact:uscc",
+      "severity": "info",
+      "summary": "没有抽出统一社会信用代码。操作者没有给出对照值，所以这不是冲突，只是没看到。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/",
+          "finalUrl": "http://127.0.0.1:39463/",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "requests": [],
+        "excerpt": "没有抽出统一社会信用代码。操作者没有给出对照值，所以这不是冲突，只是没看到。"
+      }
+    },
+    {
+      "weight": 0,
+      "siteControlled": true,
+      "id": "fact:icp",
+      "severity": "info",
+      "summary": "没有抽出ICP 备案号。操作者没有给出对照值，所以这不是冲突，只是没看到。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/",
+          "finalUrl": "http://127.0.0.1:39463/",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "requests": [],
+        "excerpt": "没有抽出ICP 备案号。操作者没有给出对照值，所以这不是冲突，只是没看到。"
+      }
+    },
+    {
+      "weight": 0,
+      "siteControlled": true,
+      "id": "fact:phone",
+      "severity": "info",
+      "summary": "没有抽出电话。操作者没有给出对照值，所以这不是冲突，只是没看到。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/",
+          "finalUrl": "http://127.0.0.1:39463/",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "requests": [],
+        "excerpt": "没有抽出电话。操作者没有给出对照值，所以这不是冲突，只是没看到。"
+      }
+    },
+    {
+      "weight": 0,
+      "siteControlled": true,
+      "id": "fact:address",
+      "severity": "info",
+      "summary": "没有抽出地址。操作者没有给出对照值。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/",
+          "finalUrl": "http://127.0.0.1:39463/",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "requests": [],
+        "excerpt": "没有抽出地址。操作者没有给出对照值。"
+      }
+    },
+    {
+      "weight": 0,
+      "siteControlled": true,
+      "id": "fact:product-spec",
+      "severity": "info",
+      "summary": "操作者没有给出产品规格。工具不从记忆里补规格。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/",
+          "finalUrl": "http://127.0.0.1:39463/",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "requests": [],
+        "excerpt": "操作者没有给出产品规格。工具不从记忆里补规格。"
+      }
+    },
+    {
+      "weight": 0,
+      "siteControlled": true,
+      "id": "fact:price",
+      "severity": "info",
+      "summary": "没有抽出价格，操作者也没有给出价格口径。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/",
+          "finalUrl": "http://127.0.0.1:39463/",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "requests": [],
+        "excerpt": "没有抽出价格，操作者也没有给出价格口径。"
+      }
+    },
+    {
+      "weight": 0,
+      "siteControlled": true,
+      "id": "fact:price-limits",
+      "severity": "info",
+      "summary": "没有价格，也就没有可核对的限制。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/",
+          "finalUrl": "http://127.0.0.1:39463/",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "requests": [],
+        "excerpt": "没有价格，也就没有可核对的限制。"
+      }
+    },
+    {
+      "weight": 0,
+      "siteControlled": true,
+      "id": "fact:credential",
+      "severity": "info",
+      "summary": "没有抽出资质名称或有效期。",
+      "pageUrl": "http://127.0.0.1:39463/",
+      "evidence": {
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:39463/",
+          "finalUrl": "http://127.0.0.1:39463/",
+          "status": 200,
+          "error": null,
+          "userAgent": "Mozilla/5.0 (compatible; geo-doctor-audit/2.0; +https://github.com/Fangx-AI/geo-doctor)",
+          "redirects": []
+        },
+        "requests": [],
+        "excerpt": "没有抽出资质名称或有效期。"
+      }
+    }
+  ],
+  "checklist": [
+    {
+      "field": "legal-name",
+      "label": "法定名称",
+      "status": "present-in-body",
+      "summary": "法定名称出现在正文。",
+      "places": [
+        {
+          "pageUrl": "http://127.0.0.1:39463/about",
+          "where": "body",
+          "value": "夹具科技有限公司"
+        }
+      ],
+      "severity": "pass"
+    },
+    {
+      "field": "brand",
+      "label": "品牌",
+      "status": "present-in-body",
+      "summary": "品牌出现在正文，且没有被当成法定名称。",
+      "places": [
+        {
+          "pageUrl": "http://127.0.0.1:39463/",
+          "where": "body",
+          "value": "夹具"
+        },
+        {
+          "pageUrl": "http://127.0.0.1:39463/about",
+          "where": "body",
+          "value": "夹具"
+        }
+      ],
+      "severity": "pass"
+    },
+    {
+      "field": "uscc",
+      "label": "统一社会信用代码",
+      "status": "not-observed",
+      "summary": "没有抽出统一社会信用代码。操作者没有给出对照值，所以这不是冲突，只是没看到。",
+      "places": [],
+      "severity": "info"
+    },
+    {
+      "field": "icp",
+      "label": "ICP 备案号",
+      "status": "not-observed",
+      "summary": "没有抽出ICP 备案号。操作者没有给出对照值，所以这不是冲突，只是没看到。",
+      "places": [],
+      "severity": "info"
+    },
+    {
+      "field": "phone",
+      "label": "电话",
+      "status": "not-observed",
+      "summary": "没有抽出电话。操作者没有给出对照值，所以这不是冲突，只是没看到。",
+      "places": [],
+      "severity": "info"
+    },
+    {
+      "field": "address",
+      "label": "地址",
+      "status": "not-observed",
+      "summary": "没有抽出地址。操作者没有给出对照值。",
+      "places": [],
+      "severity": "info"
+    },
+    {
+      "field": "product-spec",
+      "label": "产品规格",
+      "status": "not-observed",
+      "summary": "操作者没有给出产品规格。工具不从记忆里补规格。",
+      "places": [],
+      "severity": "info"
+    },
+    {
+      "field": "price",
+      "label": "价格口径",
+      "status": "not-observed",
+      "summary": "没有抽出价格，操作者也没有给出价格口径。",
+      "places": [],
+      "severity": "info"
+    },
+    {
+      "field": "price-limits",
+      "label": "价格限制",
+      "status": "not-observed",
+      "summary": "没有价格，也就没有可核对的限制。",
+      "places": [],
+      "severity": "info"
+    },
+    {
+      "field": "credential",
+      "label": "资质与有效期",
+      "status": "not-observed",
+      "summary": "没有抽出资质名称或有效期。",
+      "places": [],
+      "severity": "info"
+    }
+  ],
+  "blockingCount": 0,
+  "summary": "抽到的页面里，没有发现会挡住不执行 JavaScript 的爬虫的关键问题，也没有发现事实互相冲突。这只说明这些原始 HTML 里有正文，不表示任何引擎会提及或引用。",
+  "boundary": {
+    "canChange": "官网和文档子域上的 robots.txt、HTML 正文、noindex、canonical、与正文一致的 JSON-LD、站内普通链接。",
+    "cannotChange": "元宝、微信公众号等生态渠道通常不经过本站 robots.txt。改官网不能当成那些渠道的开关。本工具不采样任何 AI 的回答，也不承诺提及、推荐或引用。"
+  },
+  "fixpack": {
+    "robotsTxt": "# 仅预览。这个文件没有发布。操作者确认之前，不要覆盖线上 robots.txt。\n# 按 RFC 9309 分组书写。一个爬虫只用一个分组，不从 * 继承规则。\n# https://www.rfc-editor.org/rfc/rfc9309\n\n# 线上 * 分组，原样抄下。\nUser-agent: *\nAllow: /\n\n# 已核实的搜索索引爬虫。依据是厂商文档，核验日 2026-11-29。见 docs/crawlers.md。\n\nUser-agent: Baiduspider\nAllow: /\n\n# 和 Baiduspider 分开。RFC 9309 用最长的产品标记，渲染 UA 需要自己的一组。\nUser-agent: Baiduspider-render\nAllow: /\n\n# 头条站长文档把 Bytespider 写成搜索爬虫（UA、IP 段、反向 DNS）。它不是「只训练、不影响搜索」的开关。\nUser-agent: Bytespider\nAllow: /\n\nUser-agent: Googlebot\nAllow: /\n\nUser-agent: Bingbot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Kimi-SearchBot\nAllow: /\n\n# 已核实的用户触发抓取。厂商页面写明其中几个不一定遵守 robots.txt（ChatGPT-User、Perplexity-User、Kimi-User）。下面只记录意图，不证明对方会遵守。\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\nUser-agent: Perplexity-User\nAllow: /\n\nUser-agent: Kimi-User\nAllow: /\n\n# 训练爬虫与开放抓取库。\n# 操作者还没有选择。这份草稿不把训练爬虫一律放行，也不一律禁止。线上已经点名的分组被抄下来，避免预览稿把它们删掉。抄下来的是现状，不是建议。\n# 若允许：厂商文档里的训练或抓取库用途可以抓公开页。搜索收录是另一个标记。\n# 若禁止：按该厂商文档，这是该用途的退出。它本身不会把使用另一个标记的搜索索引从结果里去掉。\n# 若保持原样：不新写规则。点名分组会取代 *，所以无论新写 Allow 还是 Disallow，都是一次选择。\n\n# 线上文件没有点名训练或抓取库分组。这里没有新增。\n\n# 未核实，可选。这些名字不是必须放行的清单。ai.robots.txt（https://github.com/ai-robots-txt/ai.robots.txt）是它们出现过的一份名单，2026-11-29 核对。它不是厂商文档。下面保持为注释，所以不是规则。\n# DoubaoBot: 在该 ai.robots.txt 快照里。\n# User-agent: DoubaoBot\n# Disallow:\n# DeepSeekBot: 在该 ai.robots.txt 快照里。\n# User-agent: DeepSeekBot\n# Disallow:\n# QwenBot: 在该 ai.robots.txt 快照里。\n# User-agent: QwenBot\n# Disallow:\n# YiyanBot: 在该 ai.robots.txt 快照里。\n# User-agent: YiyanBot\n# Disallow:\n# YuanbaoBot: 不在该 ai.robots.txt 快照里。仍然未核实。 2026-11-29 的 ai.robots.txt robots.json 里没有这个名字。没有厂商文档，仍然只作未核实可选项。\n# User-agent: YuanbaoBot\n# Disallow:\n",
+    "jsonld": [
+      {
+        "url": "http://127.0.0.1:39463/",
+        "data": {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "夹具科技有限公司",
+          "url": "http://127.0.0.1:39463/"
+        }
+      }
+    ],
+    "outlines": [],
+    "llmsTxt": "# 夹具科技有限公司\n\n> 这是给智能体看的站点索引，不是搜索排名文件。\n\nGoogle 面向 Search 生成式 AI 功能的说明，最后更新 2026-07-10 UTC，写明 Google Search（含 AI Overviews 与 AI Mode）不使用 llms.txt。保留这个文件对 Google Search 的可见性或排名没有帮助，也没有伤害，因为 Google Search 会忽略它。\nhttps://developers.google.com/search/docs/fundamentals/ai-optimization-guide\n\n截至 2026-11-29，本工具没有找到百度、字节跳动、月之暗面（Kimi）、腾讯或阿里的公开文档写明它们会读取 llms.txt。没有公开说明，不等于已经证明它们不读。\n\n## Pages\n\n- [夹具公司](http://127.0.0.1:39463/): 关于 这是本地评测夹具，用来确认报告能写出来。它不是任何公司的官网，也不是前后对比案例。页面正文放在 HTML 里，供不执行 JavaScript 的读取使用。\n- [关于](http://127.0.0.1:39463/about): 法定名称：夹具科技有限公司。这是本地夹具页的关于正文，用来让原始 HTML 里有一段可读的说明，而不是一个空壳。\n",
+    "preview": true
+  },
+  "internal": {
+    "score": 97,
+    "note": "内部数字，不是产品结论，报告正文不展示。"
+  },
+  "kind": "fixture",
+  "retest": null
+}

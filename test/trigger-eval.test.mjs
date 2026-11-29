@@ -21,7 +21,7 @@ test('the trigger eval set is internally consistent', () => {
 
 test('every skill has a description long enough to carry a trigger', () => {
   const skills = loadSkills(ROOT);
-  assert.equal(skills.length, 6);
+  assert.equal(skills.length, 1);
   for (const skill of skills) {
     assert.ok(skill.description.length > 120, `${skill.name}: description too short`);
     assert.match(skill.description, /[Uu]se when/, `${skill.name}: description never says when to use it`);

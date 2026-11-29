@@ -4,14 +4,14 @@
     "name": "Fangx-AI"
   },
   "metadata": {
-    "description": "让软件、产品、网站、小程序被豆包、DeepSeek、元宝、千问、文心、Kimi、ChatGPT、Claude、Perplexity、Gemini、Copilot 找到、说对、推荐和引用。每个技能只做一件事，按需安装。"
+    "description": "帮助企业优化自己的官网：看不执行 JavaScript 的爬虫能读到什么，主体事实是否一致，给出只预览的修复包，并用同一批证据再测。不承诺豆包、ChatGPT 或任何引擎会提及或推荐。"
   },
   "plugins": [
     {
       "name": "geo-doctor",
       "source": "./",
-      "description": "让软件、产品、网站、小程序被豆包、DeepSeek、元宝、千问、文心、Kimi、ChatGPT、Claude、Perplexity、Gemini、Copilot 找到、说对、推荐和引用。每个技能只做一件事，按需安装。",
-      "version": "1.8.0"
+      "description": "帮助企业优化自己的官网：看不执行 JavaScript 的爬虫能读到什么，主体事实是否一致，给出只预览的修复包，并用同一批证据再测。不承诺豆包、ChatGPT 或任何引擎会提及或推荐。",
+      "version": "2.0.0"
     }
   ]
 }

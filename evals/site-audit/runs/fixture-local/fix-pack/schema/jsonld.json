@@ -1,0 +1,11 @@
+[
+  {
+    "url": "http://127.0.0.1:39463/",
+    "data": {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "夹具科技有限公司",
+      "url": "http://127.0.0.1:39463/"
+    }
+  }
+]

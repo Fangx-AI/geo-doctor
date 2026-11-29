@@ -1,0 +1,5 @@
+[2026-11-29T21:53:13+0800] CMD: npx -y -p github:Fangx-AI/geo-doctor geo-audit --lang zh --json --report /workspace/geo-doctor-eval-fixture/baselines/geo-audit/huawei/report.md --phrase 华为技术有限公司 https://www.huawei.com/cn/
+phrase=华为技术有限公司
+started_at=2026-11-29T21:53:13+0800
+exit_code=0
+ended_at=2026-11-29T21:53:21+0800

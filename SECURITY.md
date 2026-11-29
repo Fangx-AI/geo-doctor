@@ -12,8 +12,8 @@ Please do not open public issues for security problems. Report privately via [Se
 
 ## 密钥和密码 · Credentials
 
-- `geo-probe` 只从环境变量读 API Key（如 `DEEPSEEK_API_KEY`），`geo-publish` 只从 `GEO_WP_APP_PASSWORD` 读 WordPress 应用密码。它们不会写进任何文件、日志或采样记录。
-- 不要把密钥写进 `geo/` 目录、提交到仓库，或贴进 issue。
+- 当前命令只请求你给出的公开页面、robots.txt 和 sitemap。它不读取 API 密钥，也不该把密钥写进报告。
+- 不要把密钥提交到仓库或贴进 issue。
 - 发现工具把密钥写到了磁盘或输出里，请按上面的方式私下报告。
 
-`geo-probe` reads API keys only from environment variables and `geo-publish` reads the WordPress application password only from `GEO_WP_APP_PASSWORD`; neither writes them to files, logs or run records. If you find a case where a secret leaks to disk or output, report it privately.
+The current command only fetches the public pages, robots.txt, and sitemap you name. It does not read API keys. If you find a case where a secret leaks to disk or output, report it privately.

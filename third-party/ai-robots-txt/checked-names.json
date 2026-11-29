@@ -1,0 +1,13 @@
+{
+  "source": "https://github.com/ai-robots-txt/ai.robots.txt",
+  "file": "robots.json",
+  "checked": "2026-11-29",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2024 ai.robots.txt",
+  "note": "Names checked in that snapshot. Not an allow-authority. Bytespider's upstream function string is recorded so we do not treat it as the vendor's own description.",
+  "present": ["DoubaoBot", "DeepSeekBot", "QwenBot", "YiyanBot"],
+  "absent": ["YuanbaoBot"],
+  "upstreamFunction": {
+    "Bytespider": "LLM training."
+  }
+}
