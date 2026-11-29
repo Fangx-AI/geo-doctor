@@ -38,7 +38,9 @@ export async function request(url, { ua = AUDIT_UA, timeout = 15000, fetchImpl =
     }
     let body = '';
     try { body = await res.text(); } catch (e) { body = ''; }
-    if (body.length > 1_500_000) body = body.slice(0, 1_500_000);
+    // Lenovo's recorded homepage is about 1.6MB; the footer ICP and company
+    // links sit past 1.5MB. Keep a cap so one response cannot grow without bound.
+    if (body.length > 3_000_000) body = body.slice(0, 3_000_000);
     const headers = {};
     for (const [k, v] of res.headers.entries()) headers[k.toLowerCase()] = v;
     return {

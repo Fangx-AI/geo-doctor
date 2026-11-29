@@ -98,17 +98,58 @@ export function canonicalHref(html) {
   return href;
 }
 
-export function isJsShell(html) {
-  const text = visibleText(html);
-  const chars = [...text].length;
+const MOUNT_IDS = ['__next', '__nuxt', 'app', 'root'];
+
+export function emptyMountId(html) {
   const $ = load(html);
   withoutHidden($);
-  let emptyMount = false;
-  for (const id of ['app', 'root', '__next', '__nuxt']) {
+  for (const id of MOUNT_IDS) {
     const el = $(`#${id}`);
-    if (el.length && el.text().trim().length <= 20) emptyMount = true;
+    if (el.length && el.text().trim().length <= 20) return id;
   }
-  return chars < 50 || (emptyMount && chars < 500);
+  return null;
+}
+
+export function isJsShell(html) {
+  const chars = [...visibleText(html)].length;
+  return chars < 50 || (Boolean(emptyMountId(html)) && chars < 500);
+}
+
+// Tencent EdgeOne JS Challenge markers recorded in the 2026-11-29 fixture
+// (www.hikvision.com). A challenge interstitial is not an empty SPA mount.
+const CHALLENGE_MARKERS = ['EOJsChallengeSDK', 'EO-Bot-Js-Token', 'solveChallenge', 'TEOJsChallengeSdk', 'gcaptcha'];
+
+export function jsChallengeMarker(html) {
+  const raw = String(html || '');
+  return CHALLENGE_MARKERS.find((marker) => raw.includes(marker)) || null;
+}
+
+export function hasH1(html) {
+  const $ = load(html);
+  return $('h1').toArray().some((el) => $(el).text().replace(/\s+/g, '').length > 0);
+}
+
+export function metaKeywords(html) {
+  const $ = load(html);
+  const parts = [];
+  $('meta').each((_, el) => {
+    const name = ($(el).attr('name') || '').toLowerCase();
+    if (name === 'keywords') parts.push($(el).attr('content') || '');
+  });
+  return parts.join(',');
+}
+
+export function yearPlaceholder(text) {
+  const match = String(text || '').match(/.{0,28}(?:@year|\{\{\s*year\s*\}\}|\$\{\s*year\s*\}|<%=\s*year\s*%>).{0,28}/i);
+  return match ? match[0].replace(/\s+/g, ' ').trim() : null;
+}
+
+// A single Latin letter glued to a CJK character at the end of <title>,
+// as in the recorded Lenovo title ending "官网A".
+export function strayTitleEnding(title) {
+  const text = String(title || '').trim();
+  if (/[\u4e00-\u9fff][A-Za-z]$/.test(text)) return text;
+  return null;
 }
 
 function asList(value) {
