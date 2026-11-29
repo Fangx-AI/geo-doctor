@@ -1,3 +1,4 @@
+node_modules/
 .workbench/
 __pycache__/
 *.pyc

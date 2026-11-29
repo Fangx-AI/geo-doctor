@@ -1,7 +1,7 @@
 {
   "name": "geo-doctor",
-  "description": "GEO 医生：六个单点技能组成的 GEO（生成式引擎优化）工具集：AI 爬虫体检、AI 可见度实测、事实卡与内容写作、llms.txt 事实站、多平台发布、全流程总纲",
-  "version": "1.8.0",
+  "description": "给定中国企业官网根域名，看不执行 JavaScript 的爬虫能读到什么，以及主体事实是否缺失或互相矛盾。不承诺任何引擎会提及你。",
+  "version": "2.0.0",
   "author": {
     "name": "Fangx-AI"
   },

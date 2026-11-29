@@ -1,0 +1,33 @@
+{
+  "schema": "geo-doctor.site-candidates/1",
+  "recorded": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "note": "候选域名。本文件没有跑过它们，findings 全部是 null。列入不是审计结论，也不是案例。",
+  "laterComparisons": [
+    {
+      "name": "本仓库 v1 的单页 geo-audit",
+      "location": "archive/v1/cli/geo-audit.mjs",
+      "result": null
+    },
+    {
+      "name": "Auriti-Labs/geo-optimizer-skill",
+      "repo": "https://github.com/Auriti-Labs/geo-optimizer-skill",
+      "result": null,
+      "note": "以后对照时不要把它的 0–100 分当成这边的结果。"
+    }
+  ],
+  "sites": [
+    {"domain": "huawei.com", "status": "not_run", "findings": null},
+    {"domain": "mi.com", "status": "not_run", "findings": null},
+    {"domain": "tencent.com", "status": "not_run", "findings": null},
+    {"domain": "alibabagroup.com", "status": "not_run", "findings": null},
+    {"domain": "bytedance.com", "status": "not_run", "findings": null},
+    {"domain": "baidu.com", "status": "not_run", "findings": null},
+    {"domain": "meituan.com", "status": "not_run", "findings": null},
+    {"domain": "jd.com", "status": "not_run", "findings": null},
+    {"domain": "netease.com", "status": "not_run", "findings": null},
+    {"domain": "iflytek.com", "status": "not_run", "findings": null},
+    {"domain": "sensetime.com", "status": "not_run", "findings": null},
+    {"domain": "pddholdings.com", "status": "not_run", "findings": null}
+  ]
+}
