@@ -1,6 +1,6 @@
 # 🌏 Multilingual and Going-Global GEO
 
-> [GEO Playbook](../handbook.md) › By Project › Multilingual
+> [GEO handbook](../handbook.en.md) › By project › Multilingual
 >
 > **中文:** [多语言与出海 GEO](multilingual.md)
 
@@ -18,7 +18,7 @@
 
 ---
 
-**1. Separate market facts from the translation.** Write one fact card per market for the same service, recording language, service region, currency, time window, deliverable languages and exclusions. In the [B2B playbook](b2b.md), the podcast editing example can be split into two rows — `zh-CN / Mainland China / Mandarin transcript` and `en-SG / Singapore / English transcript`; if English review-listening is not offered, write that it is not offered, and do not let the translation invent new capabilities.
+**1. Separate market facts from the translation.** Write one fact card per market for the same service, recording language, service region, currency, time window, deliverable languages and exclusions. In the [B2B playbook](b2b.en.md), the podcast editing example can be split into two rows — `zh-CN / Mainland China / Mandarin transcript` and `en-SG / Singapore / English transcript`; if English review-listening is not offered, write that it is not offered, and do not let the translation invent new capabilities.
 
 **2. Find the questions first, align intent second.** For each market, collect five real enquiries verbatim and note the source; put "播客后期" (podcast post-production) and "podcast editing" in the same intent family while keeping the user's original wording. If you have no real enquiries, use hand-written practice questions and label them as such. Have someone familiar with local usage review terminology, units and service boundaries, then test each market separately; do not compare citation rates across two different question sets and call it a language effect.
 
@@ -35,8 +35,8 @@ When reviewing, check the language switcher, the actual page content, the return
 
 <div align="center">
 
-← [Creator playbook](creator.md) · [🏠 Contents](../handbook.md) · [International platform rules](../platforms/international.md) →
+← [Creator playbook](creator.en.md) · [🏠 Contents](../handbook.en.md) · [International platform rules](../platforms/international.md) (Chinese) →
 
-<sub>If this helped, go back to the [home page](../../README.md) and give it a ⭐ Star; if you spot an error or outdated information, feel free to [open an issue](https://github.com/Fangx-AI/geo-doctor/issues/new/choose).</sub>
+<sub>If this helped, go back to the [home page](../../README.en.md) and give it a ⭐ Star; if you spot an error or outdated information, feel free to [open an issue](https://github.com/Fangx-AI/geo-doctor/issues/new/choose).</sub>
 
 </div>

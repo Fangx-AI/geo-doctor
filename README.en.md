@@ -120,7 +120,7 @@ It checks seven things and scores 0–100: reachability and redirects, robots.tx
 
 <p align="center"><sub>Real output against a local test page: crawlers are allowed, but the raw HTML is an empty <code>&lt;div id="root"&gt;</code>, so crawlers that do not run JavaScript see nothing.</sub></p>
 
-👉 [Quickstart](docs/quickstart.md) · [Run it in GitHub Actions](docs/handbook.md#ci) · [Badges and share cards](docs/badge.md)
+👉 [Quickstart](docs/quickstart.md) · [Run it in GitHub Actions](docs/handbook.en.md#ci) · [Badges and share cards](docs/badge.md)
 
 <a id="faq"></a>
 
@@ -138,7 +138,7 @@ It checks seven things and scores 0–100: reachability and redirects, robots.tx
 
 ## More
 
-- **[The GEO handbook](docs/handbook.md)** (Chinese): every claim carries an official source or study. Playbooks by project type: [website](docs/playbooks/website.md) · [mini-program](docs/playbooks/mini-program.md) · [SaaS / app](docs/playbooks/product.md) · [local business](docs/playbooks/local-business.md) · [e-commerce](docs/playbooks/ecommerce.md) · [B2B](docs/playbooks/b2b.md) · [creators](docs/playbooks/creator.md) · [multilingual](docs/playbooks/multilingual.en.md)
+- **[The GEO handbook](docs/handbook.en.md)**: every claim carries an official source or study. Playbooks by project type: [website](docs/playbooks/website.en.md) · [mini-program](docs/playbooks/mini-program.en.md) · [SaaS / app](docs/playbooks/product.en.md) · [local business](docs/playbooks/local-business.en.md) · [e-commerce](docs/playbooks/ecommerce.en.md) · [B2B](docs/playbooks/b2b.en.md) · [creators](docs/playbooks/creator.en.md) · [multilingual](docs/playbooks/multilingual.en.md)
 - **[AI crawler blocking in China](docs/ai-crawler-leaderboard.md)** (Chinese): 97 well-known Chinese sites, with Zhihu, Xiaohongshu, Weibo, Beike and Mafengwo shutting out ChatGPT search, Perplexity and Claude search
 - **[Contributing](CONTRIBUTING.md)**: Chinese case studies with a public denominator, official docs, and failed experiments are all welcome
 
