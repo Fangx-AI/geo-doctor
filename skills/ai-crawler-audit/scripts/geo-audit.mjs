@@ -9,8 +9,8 @@
 // 只读取公开页面，不向任何第三方发送数据。
 // SPDX-License-Identifier: MIT
 
-import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -622,19 +622,48 @@ export function findBrowser(env = process.env, platform = process.platform, exis
 
 // Headless Chrome's viewport can be shorter than --window-size, so shoot a taller window and keep the top 630 rows.
 // 无头 Chrome 的可视区可能比窗口矮，所以截一张更高的图，再裁出上面 630 行。
+const pause = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+
+// Chrome can still be writing the profile directory after the parent exits, so one
+// rmSync throws ENOTEMPTY and would discard a card that was already saved.
+// 浏览器父进程退出后仍可能在写配置目录，一次删除抛 ENOTEMPTY 会把已经生成的图也丢掉。
+function removeTemp(dir) {
+  for (let i = 0; i < 6; i++) {
+    try { rmSync(dir, { recursive: true, force: true }); return; }
+    catch { pause(50 * (i + 1)); }
+  }
+}
+
+// Headless Chrome writes the screenshot and then sometimes never exits (no D-Bus).
+// Waiting on the process throws away a file that is already on disk.
+// 无头 Chrome 经常截完图不退出（没有 D-Bus）。干等进程结束会把已经写好的图丢掉。
 export function renderPng(svg, file, browser = findBrowser()) {
   if (!browser) return false;
   const dir = mkdtempSync(join(tmpdir(), 'geo-card-'));
+  const shot = join(dir, 'shot.png');
+  let child = null;
   try {
-    const html = join(dir, 'card.html'); const shot = join(dir, 'shot.png');
+    const html = join(dir, 'card.html');
     writeFileSync(html, `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#0b1220}svg{display:block}</style>${svg}`);
-    execFileSync(browser, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
+    child = spawn(browser, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
       `--user-data-dir=${join(dir, 'profile')}`, '--force-device-scale-factor=1', '--window-size=1200,1000',
-      `--screenshot=${shot}`, ...(process.getuid?.() === 0 ? ['--no-sandbox'] : []), pathToFileURL(html).href], { stdio: 'ignore', timeout: 60000 });
-    if (!existsSync(shot)) return false;
+      `--screenshot=${shot}`, ...(process.getuid?.() === 0 ? ['--no-sandbox'] : []), pathToFileURL(html).href], { stdio: 'ignore' });
+    const deadline = Date.now() + 20000;
+    let stable = 0;
+    while (Date.now() < deadline) {
+      let size = 0;
+      try { size = statSync(shot).size; } catch { size = 0; }
+      if (size > 32 && size === stable) break;
+      stable = size;
+      pause(100);
+    }
+    if (!existsSync(shot) || statSync(shot).size < 32) return false;
     writeFileSync(file, cropPngHeight(readFileSync(shot), 630));
     return true;
-  } catch { return false; } finally { rmSync(dir, { recursive: true, force: true }); }
+  } catch { return false; } finally {
+    try { child?.kill('SIGKILL'); } catch { /* already gone */ }
+    removeTemp(dir);
+  }
 }
 
 // Keep the first `height` rows of a non-interlaced PNG. Scanlines only depend on rows above them, so no re-filtering.

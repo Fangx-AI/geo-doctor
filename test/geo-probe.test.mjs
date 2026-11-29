@@ -278,6 +278,19 @@ test('check: a defensible baseline has no failures and covers the shapes', () =>
   assert.ok(r.shapes.every((s) => QUESTION_SHAPES.includes(s)), r.shapes.join('/'));
 });
 
+test('check: the measurement-course sheet is refused instead of reported as empty', () => {
+  const text = readFileSync('toolkit/templates/question-set.csv', 'utf8');
+  const r = checkQuestions(text, { lang: 'zh' });
+  assert.equal(r.rows.length, 0);
+  assert.equal(r.fails.length, 1);
+  assert.match(r.fails[0].msg, /没有「问题」这一列/);
+  assert.match(r.fails[0].msg, /query_text/);
+  assert.match(r.fails[0].msg, /skills\/ai-visibility\/assets\/questions\.csv/);
+  assert.doesNotMatch(r.fails[0].msg, /模板占位题会被跳过/);
+  const en = checkQuestions(text, { lang: 'en' });
+  assert.match(en.fails[0].msg, /No "question" column/);
+});
+
 test('check: template placeholders are skipped and never audited', () => {
   const r = checkQuestions(QUESTIONS, { brands: ['小鹿记账'], lang: 'zh' });
   assert.deepEqual(r.templates, ['Q04']);
