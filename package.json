@@ -1,7 +1,7 @@
 {
   "name": "geo-doctor",
   "version": "2.0.0",
-  "description": "Given a China enterprise official-site domain, report what non-JavaScript crawlers can read, which entity facts are missing or inconsistent, and a preview-only fix pack. Not an AI-mention tracker.",
+  "description": "Help a company optimize its own official website: what non-JavaScript crawlers can read, whether the facts are consistent, a preview-only fix pack, and a same-evidence retest. Not a promise that any engine will mention or recommend the company.",
   "type": "module",
   "bin": {
     "geo-doctor": "cli/geo-audit.mjs",

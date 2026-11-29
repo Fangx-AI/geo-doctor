@@ -1,16 +1,16 @@
 ---
 name: geo-doctor
-description: 'Audit one China enterprise official-site domain (官网根域名) for what non-JavaScript crawlers can read, which facts are missing or inconsistent (法定名称、统一社会信用代码、ICP、价格口径), and a preview-only fix pack. Use when the user gives an official-site domain, asks whether crawlers see a JavaScript shell, asks for robots.txt, or wants a same-evidence retest. Do not use it for AI-answer sampling, social posting, mini programs, or a promise that any model will mention the brand.'
+description: 'Help an enterprise optimize its own official website (官网). Use when the user wants the company site checked for what non-JavaScript crawlers can read, which facts are missing or inconsistent (法定名称、统一社会信用代码、ICP、价格口径), a preview-only fix pack, or a retest on the same evidence. Do not use it to promise that Doubao, ChatGPT, or any other engine will mention or recommend the company, and do not use it for AI-answer sampling, social posting, or mini programs.'
 license: MIT
 metadata:
   version: "2.0.0"
 ---
 
-# 官网爬虫视角
+# 帮企业优化自己的官网
 
-给一个官网根域名。看不执行 JavaScript 的爬虫能读到什么，主体事实缺在哪、哪里互相矛盾。可以给出未发布的修复预览，并用同一次的失败证据再测。
+对象是企业自己的官网，不是采样、发帖或承诺被推荐。给一个官网根域名。看不执行 JavaScript 的爬虫能读到什么，主体事实缺在哪、哪里互相矛盾。可以给出未发布的修复预览，并用同一次的失败证据再测。
 
-不采样任何 AI 的回答。不承诺被提及、推荐或引用。
+不采样任何 AI 的回答。不承诺豆包、ChatGPT 或任何其他引擎会提及或推荐这家公司。
 
 ## 怎么跑
 

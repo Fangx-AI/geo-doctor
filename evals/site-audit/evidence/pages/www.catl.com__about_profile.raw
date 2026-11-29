@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="author" content="上海雍熙信息技术有限公司提供技术支持,http://www.yongsy.com" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="format-detection" content="telephone=no, email=no" />
+    <meta name="renderer" content="webkit">
+    <meta name="description" content="宁德时代新能源科技股份有限公司是全球领先的新能源创新科技公司，致力于为全球新能源应用提供一流解决方案和服务。" />
+    <meta name="keywords" content="catl,宁德,宁德时代,新能源,电池" />
+    <title>企业简介</title>
+    <!-- 关于我们——企业信息 -->
+<link href="/template/1/default/_files/css/bootstrap.min-v3.3.5.css" type="text/css" rel="stylesheet" />
+<link href="/template/1/default/_files/css/slick.css" type="text/css" rel="stylesheet" />
+<link href="/template/1/default/_files/css/slick-theme.css" type="text/css" rel="stylesheet" />
+<link href="/template/1/default/_files/css/animate.min.css" rel="stylesheet">
+<link href="/template/1/default/_files/font/iconfont/iconfont.css" rel="stylesheet">
+<link href="/template/1/default/_files/font/iconfont1/iconfont.css" rel="stylesheet">
+<link href="/template/1/default/_files/css/base-v1.4.css" type="text/css" rel="stylesheet" />
+<link href="/template/1/default/_files/css/mc_base.css" rel="stylesheet">
+<link href="/template/1/default/_files/css/style.css?v=20240810" type="text/css" rel="stylesheet" />
+<link href="/template/1/default/_files/css/style1.css?v=20230911" rel="stylesheet" type="text/css">
+<link rel="stylesheet" href="/template/1/default/_files/css/swiper.min.css">
+<!--HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries-->
+<!--[if lt IE 9]>
+<script src="http://cdn.bootcss.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+<script src="http://cdn.bootcss.com/respond/1.4.2/respond.min.js"></script>
+<![endif]-->
+<!--Favicons-->
+
+
+<script src="/template/1/default/_files/js/jquery-1.12.4.min.js"></script>
+<script src="/template/1/default/_files/js/slick.min.js"></script>
+<script src="/template/1/default/_files/js/wow.min.js"></script>
+<script src="/template/1/default/_files/js/swiper.min.js"></script>
+<script src="/template/1/default/_files/js/mc_util.js"></script>
+<script src="/template/1/default/_files/js/common.js?v=20240810"></script>
+<script src="/template/1/default/_files/js/jquery.cookie.js"></script>
+</head>
+
+<body>
+    <div class="mc_d2 mc_has_innav">
+<!-- pc顶部导航 -->
+<header class="mc_pc_hd">
+    <nav class="mc_navbar">
+        <div class="mc_cont100 clearfix">
+            <!-- logo -->
+            <div class="mc_navbar_l fl clearfix">
+                <!-- logo -->
+                <div class="mc_logo">
+                    <a href="/" class="mc_logobox">
+                        <div class="mc_logo_imgbox mc_list_imgbox">
+                            <img src="/template/1/default/_files/svg/logo_white.svg" alt="" class="mc_logo_def">
+                            <img src="/template/1/default/_files/svg/logo.svg" alt="" class="mc_logo_fixed">
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <!-- en&search -->
+            <div class="mc_navbar_r fr clearfix">
+
+                <div class="mc1_area">
+                    <div class="mc1_area_box">
+                        <div class="mc1_area_imgbox mc_list_imgbox">
+                            <img src="/template/1/default/_files/images/20210702/xtb_globle.png" alt="" class="mc_list_png mc_area_def">
+                            <img src="/template/1/default/_files/images/20210702/xtb_globle_fixed.png" alt="" class="mc_list_img mc_area_fixed">
+                        </div>
+                        <div class="mc1_area_txtbox">
+                            选择区域/语言
+                            <em class="mc1_area_xtb iconfont icon-arrowdown"></em>
+                        </div>
+                    </div>
+                    <!-- 下拉 -->
+                    <div class="mc1_area_second">
+                        <div class="mc_cont100">
+                            <div class="mc1_area_title">选择区域/语言</div>
+                            <div class="mc1_area_list">
+                                <div class="mc1_area_li">
+                                    <a href="/" class="mc1_area_a act">简体中文</a>
+                                </div>
+                                <div class="mc1_area_li">
+                                    <a href="/en/" class="mc1_area_a">English</a>
+                                </div>
+                                <div class="mc1_area_li">
+                                    <a class="mc1_area_a" href="/fr/">Français</a>
+                                </div>
+                                <div class="mc1_area_li">
+                                    <a class="mc1_area_a" href="/de/">Deutsch</a>
+                                </div>
+                                <div class="mc1_area_li">
+                                    <a class="mc1_area_a" href="/en/enterpriseinfoHungary/">Magyar</a>
+                                </div>
+                                <div class="mc1_area_li">
+                                    <a class="mc1_area_a" href="/id/">Bahasa Indonesia</a>
+                                </div>
+                                <div class="mc1_area_li">
+                                    <a class="mc1_area_a" href="/it/">Italiano</a>
+                                </div>
+                                <div class="mc1_area_li">
+                                    <a class="mc1_area_a" href="/jp/">日本語</a>
+                                </div>
+                                <div class="mc1_area_li">
+                                    <a class="mc1_area_a" href="/kr/">한국어</a>
+                                </div>
+                                <div class="mc1_area_li">
+                                    <a class="mc1_area_a" href="/es/">Español</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 搜索 -->
+                <div class="mc_search">
+                    <div class="mc_search_btn">
+                        <i class="iconfont icon-search"></i>
+                    </div>
+                    <!-- 下拉 -->
+                    <div class="mc_search_xl">
+                        <div class="mc_scm_container mc_pos_center">
+                            <div class="mc_scm_form">
+                                <div class="mc_msc_box">
+                                    <input type="text" placeholder="请输入..." id="keywords" class="mc_msc_input" autocomplete="off">
+                                    <input type="button" value="&#xe631;" id="serachs" class="mc_msc_submit iconfont">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- nav -->
+            <div class="mc_navbar_m">
+                <!-- 导航 -->
+                <div class="mc_navbox">
+                    <ul class="mc_nav clearfix">
+                        <li class="mc_nav_li"><a href="/" class="mc_nav_a ">首页</a></li>
+                        <li class="mc_nav_li mc_nav_nor mc_nonav ">
+                            <a href="javascript:;" class="mc_nav_a">解决方案</a>
+                            <!-- 二级下拉 -->
+                            <div class="mc_nav_xl">
+                                <div class="mc_navxl_container clearfix">
+                                    <div class="mc_navxl_l fl clearfix">
+                                        <h2 class="mc_navxl_title fl">解决方案</h2>
+                                        <!-- 二级导航 -->
+                                        <div class="mc_navxl_subnav fl">
+                                            <ul class="mc_subnav clearfix">
+                                                <li class="mc_subnav_li "><a href="/solution/passengerEV/" class="mc_subnav_a">乘用车</a></li>
+                                                <li class="mc_subnav_li "><a href="/solution/commercialEV/" class="mc_subnav_a">商业应用</a></li>
+                                                <li class="mc_subnav_li "><a href="/ess/" class="mc_subnav_a">储能系统</a></li>
+                                                <li class="mc_subnav_li "><a href="/solution/recycling/" class="mc_subnav_a">循环回收</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="mc_navxl_r fr"><h2 class="mc_navxlr_title"><a href>前往服务中心</a></h2><ul class="mc_navxlr_nav list-paddingleft-2"><li><a class="mc_navxlr_a" href="/service/">服务网点</a></li><li><a class="mc_navxlr_a" href="/contactus/">联系我们</a></li><li><a class="mc_navxlr_a" href="/message/customer/">在线留言</a></li></ul></div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="mc_nav_li mc_nav_nor mc_nonav ">
+                            <a href="javascript:;" class="mc_nav_a">研发</a>
+                            <!-- 二级下拉 -->
+                            <div class="mc_nav_xl">
+                                <div class="mc_navxl_container clearfix">
+                                    <div class="mc_navxl_l fl clearfix">
+                                        <h2 class="mc_navxl_title fl">研发</h2>
+                                        <!-- 二级导航 -->
+                                        <div class="mc_navxl_subnav fl">
+                                            <ul class="mc_subnav clearfix">
+                                                <li class="mc_subnav_li "><a href="/research/concept/" class="mc_subnav_a">创新理念</a></li>
+                                                <li class="mc_subnav_li "><a href="/research/technology/" class="mc_subnav_a">前沿技术</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="mc_navxl_r fr">
+                                        <div class="mc_navxlr_imgbox mc_list_imgbox">
+                                            <img src="/template/1/default/_files/images/e1s1_lispng.png" alt="" class="mc_list_png">
+                                            <img src="/template/1/default/_files/images/e1s1_p9.jpg" alt="" class="mc_list_img">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="mc_nav_li mc_nav_nor  ">
+                            <a href="/news/" class="mc_nav_a">新闻</a>
+                        </li>
+                        <li class="mc_nav_li mc_nav_nor mc_nonav ">
+                            <a href="javascript:;" class="mc_nav_a">品牌</a>
+                            <!-- 二级下拉 -->
+                            <div class="mc_nav_xl">
+                                <div class="mc_navxl_container clearfix">
+                                    <div class="mc_navxl_l fl clearfix">
+                                        <h2 class="mc_navxl_title fl">品牌</h2>
+                                        <!-- 二级导航 -->
+                                        <div class="mc_navxl_subnav fl">
+                                            <ul class="mc_subnav clearfix">
+                                                <li class="mc_subnav_li "><a href="/brand/technologybrand/" class="mc_subnav_a">技术品牌</a></li>
+                                                <li class="mc_subnav_li "><a href="/brand/servicebrand/" class="mc_subnav_a">服务品牌</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="mc_navxl_r fr">
+                                        <div class="mc_navxlr_imgbox mc_list_imgbox">
+                                            <img src="/template/1/default/_files/images/e1s1_lispng.png" alt="" class="mc_list_png">
+                                            <img src="/template/1/default/_files/images/e1s1_p9.jpg" alt="" class="mc_list_img">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="mc_nav_li mc_nav_nor mc_nonav  yxnav_active1">
+                            <a href="javascript:;" class="mc_nav_a">关于我们</a>
+                            <!-- 二级下拉 -->
+                            <div class="mc_nav_xl">
+                                <div class="mc_navxl_container clearfix">
+                                    <div class="mc_navxl_l fl clearfix">
+                                        <h2 class="mc_navxl_title fl">关于我们</h2>
+                                        <!-- 二级导航 -->
+                                        <div class="mc_navxl_subnav fl">
+                                            <ul class="mc_subnav clearfix">
+                                                <li class="mc_subnav_li "><a href="/about/philosophy/" class="mc_subnav_a">企业文化</a></li>
+                                                <li class="mc_subnav_li "><a href="/about/strategy/" class="mc_subnav_a">企业战略</a></li>
+                                                <li class="mc_subnav_li  yxnav_active2"><a href="/about/profile/" class="mc_subnav_a">企业简介</a></li>
+                                                <li class="mc_subnav_li "><a href="/about/sustainability/" class="mc_subnav_a">可持续发展</a></li>
+                                                <li class="mc_subnav_li "><a href="/zeroScience/" class="mc_subnav_a">零碳科普</a></li>
+                                                <li class="mc_subnav_li "><a href="https://talent.catl.com/social-recruitment/catlhr/96144/#/" target="_blank" rel="noopenner noreferrer" class="mc_subnav_a">加入我们</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="mc_navxl_r fr">
+                                        <div class="mc_navxlr_imgbox mc_list_imgbox">
+                                            <img src="/template/1/default/_files/images/e1s1_lispng.png" alt="" class="mc_list_png">
+                                            <img src="/template/1/default/_files/images/e1s1_p9.jpg" alt="" class="mc_list_img">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="mc_nav_li mc_nav_nor mc_nonav ">
+                            <a href="/message/customer" class="mc_nav_a">联系我们</a>
+                        </li>
+                        <li class="mc_nav_li mc_nav_nor mc_nonav ">
+                            <a href="https://catlqbj.com/?userFrom=official" class="mc_nav_a">线上商城</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 08.05 -->
+                <!-- 下拉后的导航 -->
+                <div class="mc_navbox_inner">
+                    <div class="mc_innav_hd">
+                        <a class="mc_nav_a" href="/"><span class="iconfont iconhome"></span></a>
+                        <span class="mc_nav_a mc_innav_fg">/</span>
+                        <li class="mc_nav_li">
+                            <a href="javascript:;" class="mc_nav_a">解决方案</a>
+                        </li>
+                        <li class="mc_nav_li mc_nav_nor ">
+                            <a href="javascript:;" class="mc_nav_a">研发</a>
+                        </li>
+                        <li class="mc_nav_li mc_nav_nor ">
+                            <a href="/news/" class="mc_nav_a">新闻</a>
+                        </li>
+                        <li class="mc_nav_li mc_nav_nor ">
+                            <a href="javascript:;" class="mc_nav_a">品牌</a>
+                        </li>
+                        <li class="mc_nav_li mc_nav_nor  yxnav_active1">
+                            <a href="javascript:;" class="mc_nav_a">关于我们</a>
+                        </li>
+                        <li class="mc_nav_li mc_nav_nor ">
+                            <a href="/message/customer" class="mc_nav_a">联系我们</a>
+                        </li>
+                        <li class="mc_nav_li mc_nav_nor ">
+                            <a href="https://catlqbj.com/?userFrom=official" class="mc_nav_a">线上商城</a>
+                        </li>
+                        <!-- 
+	                        <a class="mc_nav_a" href="javascript:;">关于我们</a>
+ -->
+                    </div>
+                    <div class="mc_innav_xl clearfix">
+                        <div class="mc_innav_li ">
+
+                            <a href="/about/philosophy/" class="mc_innav_a">企业文化</a>
+                        </div>
+                        <div class="mc_innav_li ">
+
+                            <a href="/about/strategy/" class="mc_innav_a">企业战略</a>
+                        </div>
+                        <div class="mc_innav_li  yxnav_active2">
+
+                            <a href="/about/profile/" class="mc_innav_a">企业简介</a>
+                        </div>
+                        <div class="mc_innav_li ">
+
+                            <a href="/about/sustainability/" class="mc_innav_a">可持续发展</a>
+                        </div>
+                        <div class="mc_innav_li ">
+
+                            <a href="/zeroScience/" class="mc_innav_a">零碳科普</a>
+                        </div>
+                        <div class="mc_innav_li ">
+
+                            <a href="https://talent.catl.com/social-recruitment/catlhr/96144/#/" class="mc_innav_a">加入我们</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 08.05 -->
+
+            </div>
+        </div>
+    </nav>
+</header>
+<!-- ph顶部导航 -->
+<header class="mc_ph_hd clearfix">
+    <!-- 手机导航条 -->
+    <nav class="mc_ph_navbar clearfix">
+
+        <!-- g_phlogo -->
+        <div class="mc_ph_logo fl">
+            <a href="/"><img src="/template/1/default/_files/svg/logo.svg"></a>
+        </div>
+        <div class="mc_ph_nav_r fr clearfix">
+            <div class="mc_ph_search fl">
+                <a href="/search/"><i class="iconfont icon-search"></i></a>
+            </div>
+            <!-- 菜单 -->
+            <div class="mc_ph_menu fl">
+                <div class="mc_phmenubox clearfix" id="mc_phmenubox">
+                    <div class="point" id="mbtn">
+                        <span class="nav_btn"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- ph下拉 -->
+    <div class="phxia">
+        <div class="xialaph">
+            <ul class="ul1">
+                <li>
+                    <div class="container_s">
+                        <h4>
+                            <a class="g_phnav1 yxnav_active1" href="/" target="_self">首页</a>
+                        </h4>
+                    </div>
+                </li>
+                <li class="">
+                    <!-- mc_phnav_hasnosub -->
+                    <div class="container_s">
+                        <h4>
+                            <a class="g_phnav1" href="javascript:;" target="_self">解决方案</a>
+                            <i class="img_s iconfont icon-arrowdown"></i>
+                        </h4>
+                        <!-- 二级 -->
+                        <ul class="ul2">
+                            <div class="container_s">
+                                <li>
+                                    <h5><a class="g_phnav2" href="/solution/passengerEV/" target="_self">乘用车</a></h5>
+                                </li>
+                                <li>
+                                    <h5><a class="g_phnav2" href="/solution/commercialEV/" target="_self">商业应用</a></h5>
+                                </li>
+                                <li>
+                                    <h5><a class="g_phnav2" href="/ess/" target="_self">储能系统</a></h5>
+                                </li>
+                                <li>
+                                    <h5><a class="g_phnav2" href="/solution/recycling/" target="_self">循环回收</a></h5>
+                                </li>
+                            </div>
+                        </ul>
+                    </div>
+                </li>
+                <li class="">
+                    <!-- mc_phnav_hasnosub -->
+                    <div class="container_s">
+                        <h4>
+                            <a class="g_phnav1" href="javascript:;" target="_self">研发</a>
+                            <i class="img_s iconfont icon-arrowdown"></i>
+                        </h4>
+                        <!-- 二级 -->
+                        <ul class="ul2">
+                            <div class="container_s">
+                                <li>
+                                    <h5><a class="g_phnav2" href="/research/concept/" target="_self">创新理念</a></h5>
+                                </li>
+                                <li>
+                                    <h5><a class="g_phnav2" href="/research/technology/" target="_self">前沿技术</a></h5>
+                                </li>
+                            </div>
+                        </ul>
+                    </div>
+                </li>
+                <li class="">
+                    <!-- mc_phnav_hasnosub -->
+                    <div class="container_s">
+                        <h4>
+                            <a class="g_phnav1" href="/news/" target="_self">新闻</a>
+                            <i class="img_s iconfont icon-arrowdown"></i>
+                        </h4>
+                        <!-- 二级 -->
+                        <ul class="ul2">
+                            <div class="container_s">
+                            </div>
+                        </ul>
+                    </div>
+                </li>
+                <li class="">
+                    <!-- mc_phnav_hasnosub -->
+                    <div class="container_s">
+                        <h4>
+                            <a class="g_phnav1" href="javascript:;" target="_self">品牌</a>
+                            <i class="img_s iconfont icon-arrowdown"></i>
+                        </h4>
+                        <!-- 二级 -->
+                        <ul class="ul2">
+                            <div class="container_s">
+                                <li>
+                                    <h5><a class="g_phnav2" href="/brand/technologybrand/" target="_self">技术品牌</a></h5>
+                                </li>
+                                <li>
+                                    <h5><a class="g_phnav2" href="/brand/servicebrand/" target="_self">服务品牌</a></h5>
+                                </li>
+                            </div>
+                        </ul>
+                    </div>
+                </li>
+                <li class="">
+                    <!-- mc_phnav_hasnosub -->
+                    <div class="container_s">
+                        <h4>
+                            <a class="g_phnav1" href="/manufacture/" target="_self">制造</a>
+                            <i class="img_s iconfont icon-arrowdown"></i>
+                        </h4>
+                        <!-- 二级 -->
+                        <ul class="ul2">
+                            <div class="container_s">
+                            </div>
+                        </ul>
+                    </div>
+                </li>
+                <li class="">
+                    <!-- mc_phnav_hasnosub -->
+                    <div class="container_s">
+                        <h4>
+                            <a class="g_phnav1" href="https://www.ningservice.com/" target="_self"> 宁家服务</a>
+                            <i class="img_s iconfont icon-arrowdown"></i>
+                        </h4>
+                        <!-- 二级 -->
+                        <ul class="ul2">
+                            <div class="container_s">
+                            </div>
+                        </ul>
+                    </div>
+                </li>
+                <li class="">
+                    <!-- mc_phnav_hasnosub -->
+                    <div class="container_s">
+                        <h4>
+                            <a class="g_phnav1" href="/inverelations/" target="_self">投资者关系</a>
+                            <i class="img_s iconfont icon-arrowdown"></i>
+                        </h4>
+                        <!-- 二级 -->
+                        <ul class="ul2">
+                            <div class="container_s">
+                            </div>
+                        </ul>
+                    </div>
+                </li>
+                <li class="">
+                    <!-- mc_phnav_hasnosub -->
+                    <div class="container_s">
+                        <h4>
+                            <a class="g_phnav1" href="javascript:;" target="_self">关于我们</a>
+                            <i class="img_s iconfont icon-arrowdown"></i>
+                        </h4>
+                        <!-- 二级 -->
+                        <ul class="ul2">
+                            <div class="container_s">
+                                <li>
+                                    <h5><a class="g_phnav2" href="/about/philosophy/" target="_self">企业文化</a></h5>
+                                </li>
+                                <li>
+                                    <h5><a class="g_phnav2" href="/about/strategy/" target="_self">企业战略</a></h5>
+                                </li>
+                                <li>
+                                    <h5><a class="g_phnav2" href="/about/profile/" target="_self">企业简介</a></h5>
+                                </li>
+                                <li>
+                                    <h5><a class="g_phnav2" href="/about/sustainability/" target="_self">可持续发展</a></h5>
+                                </li>
+                                <li>
+                                    <h5><a class="g_phnav2" href="/zeroScience/" target="_self">零碳科普</a></h5>
+                                </li>
+                                <li>
+                                    <h5><a class="g_phnav2" href="https://talent.catl.com/social-recruitment/catlhr/96144/#/" target="_self">加入我们</a></h5>
+                                </li>
+                            </div>
+                        </ul>
+                    </div>
+                </li>
+                <li class="">
+                    <!-- mc_phnav_hasnosub -->
+                    <div class="container_s">
+                        <h4>
+                            <a class="g_phnav1" href="/contactus/" target="_self">联系我们</a>
+                            <i class="img_s iconfont icon-arrowdown"></i>
+                        </h4>
+                        <!-- 二级 -->
+                        <ul class="ul2">
+                            <div class="container_s">
+                            </div>
+                        </ul>
+                    </div>
+                </li>
+                <li class="">
+                    <!-- mc_phnav_hasnosub -->
+                    <div class="container_s">
+                        <h4>
+                            <a class="g_phnav1" href="/message/customer" target="_self">联系我们</a>
+                            <i class="img_s iconfont icon-arrowdown"></i>
+                        </h4>
+                        <!-- 二级 -->
+                        <ul class="ul2">
+                            <div class="container_s">
+                            </div>
+                        </ul>
+                    </div>
+                </li>
+                <li class="">
+                    <!-- mc_phnav_hasnosub -->
+                    <div class="container_s">
+                        <h4>
+                            <a class="g_phnav1" href="/b2b/" target="_self">B2B隐私协议</a>
+                            <i class="img_s iconfont icon-arrowdown"></i>
+                        </h4>
+                        <!-- 二级 -->
+                        <ul class="ul2">
+                            <div class="container_s">
+                            </div>
+                        </ul>
+                    </div>
+                </li>
+                <li class="">
+                    <!-- mc_phnav_hasnosub -->
+                    <div class="container_s">
+                        <h4>
+                            <a class="g_phnav1" href="https://catlqbj.com/?userFrom=official" target="_self">线上商城</a>
+                            <i class="img_s iconfont icon-arrowdown"></i>
+                        </h4>
+                        <!-- 二级 -->
+                        <ul class="ul2">
+                            <div class="container_s">
+                            </div>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <div class="container_s">
+                        <h4>
+                            <a class="g_phnav1" href="https://dsrm-supplier.catl.com" target="_blank" rel="noopenner noreferrer">供应商入口</a>
+                        </h4>
+                    </div>
+                </li>
+                <li>
+                    <div class="container_s">
+                        <h4>
+                            <a class="g_phnav1" href="/supporting_vehicle/">配套车型查询</a>
+                        </h4>
+                    </div>
+                </li>
+            </ul>
+            <div class="xialaph_bot clearfix">
+                <div class="mc1_area">
+                    <div class="mc1_area_box">
+                        <div class="mc1_area_imgbox mc_list_imgbox">
+                            <img src="/template/1/default/_files/images/20210702/xtb_globle_fixed.png" alt="">
+                        </div>
+                        <div class="mc1_area_txtbox">
+                            选择区域/语言
+                        </div>
+                    </div>
+                    <!-- 下拉 -->
+                    <div class="mc1_area_second">
+                        <div class="mc1_area_back">
+                            <em class="iconfont iconjiantouzuoleft"></em>
+                            返回主菜单
+                        </div>
+                        <div class="mc1_area_title">选择区域/语言</div>
+                        <div class="mc1_area_list">
+                            <div class="mc1_area_li">
+                                <a href="/" class="mc1_area_a act">简体中文</a>
+                            </div>
+                            <div class="mc1_area_li">
+                                <a href="/en/" class="mc1_area_a">English</a>
+                            </div>
+                            <div class="mc1_area_li">
+                                <a class="mc1_area_a" href="/fr/">Français</a>
+                            </div>
+                            <div class="mc1_area_li">
+                                <a class="mc1_area_a" href="/de/">Deutsch</a>
+                            </div>
+                            <div class="mc1_area_li">
+                                <a class="mc1_area_a" href="/en/enterpriseinfoHungary/">Magyar</a>
+                            </div>
+                            <div class="mc1_area_li">
+                                <a class="mc1_area_a" href="/id/">Bahasa Indonesia</a>
+                            </div>
+                            <div class="mc1_area_li">
+                                <a class="mc1_area_a" href="/it/">Italiano</a>
+                            </div>
+                            <div class="mc1_area_li">
+                                <a class="mc1_area_a" href="/jp/">日本語</a>
+                            </div>
+                            <div class="mc1_area_li">
+                                <a class="mc1_area_a" href="/kr/">한국어</a>
+                            </div>
+                            <div class="mc1_area_li">
+                                <a class="mc1_area_a" href="/es/">Español</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+        <!-- banner区 -->
+        <div class="mc_banner_inner">
+            <div class="mc_ban_box">
+                <!-- <a href=""> -->
+                <div class="mc_ban_imgbox">
+                    <div class="mc_ban_pc">
+                        <!-- 图片 -->
+                        <img class="mc_ban_img" src="/uploads/1/image/public/202009/20200912090043_w0ibftx9ql.jpg" alt="">
+                    </div>
+                    <div class="mc_ban_ph">
+                        <img class="mc_ban_img" src="/uploads/1/image/public/202009/20200908133302_3oo1dxpylf.jpg" alt="">
+                    </div>
+                </div>
+                <div class="mc_cont1360 mc_pos_bot mc_ban_contianer">
+                    <h2 class="mc_inban_title">企业简介</h2>
+                </div>
+                <!-- </a> -->
+                <!-- 面包屑 -->
+                <div class="mc_mbxbox">
+                    <div class="mc_cont1360">
+                        <ul class="mc_mbx_list clearfix">
+                            <li class="mc_mbx_li">
+                                <a href="/" class="mc_mbx_a">首页</a>
+                            </li>
+                            <li class="mc_mbx_li">
+                                <a href="javascript:;" class="mc_mbx_a">关于我们</a>
+                            </li>
+                            <li class="mc_mbx_li on">
+                                <a href="/about/profile/" class="mc_mbx_a">企业简介</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 主体内容 -->
+        <div class="mc_main">
+            <div class="mc_f1_top" style="display: none;">
+                <div class="mc_cont1360">
+                    <ul class="mc_h2s1_nav clearfix">
+                        <li class="mc_h2s1_li ">
+                            <a href="/about/philosophy/" class="mc_h2s1_a">企业文化</a>
+                        </li>
+                        <li class="mc_h2s1_li ">
+                            <a href="/about/strategy/" class="mc_h2s1_a">企业战略</a>
+                        </li>
+                        <li class="mc_h2s1_li  on">
+                            <a href="/about/profile/" class="mc_h2s1_a">企业简介</a>
+                        </li>
+                        <li class="mc_h2s1_li ">
+                            <a href="/about/sustainability/" class="mc_h2s1_a">可持续发展</a>
+                        </li>
+                        <li class="mc_h2s1_li ">
+                            <a href="/zeroScience/" class="mc_h2s1_a">零碳科普</a>
+                        </li>
+                        <li class="mc_h2s1_li ">
+                            <a href="https://talent.catl.com/social-recruitment/catlhr/96144/#/" class="mc_h2s1_a">加入我们</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!-- 公司简介 -->
+            <section class="mc_section mc_d2s1 he_d1bxli" data-num="1" style="background: url(/template/1/default/_files/images/d2s1_bg.png) center / cover no-repeat;">
+                <div class="mc_cont1360" >
+                    <h3 class="mc_title40 mc_d2s1_title">公司简介</h3><div class="mc_d2s1_content clearfix"><div class="mc_d2s1_txt mc_txt2436"><p>宁德时代新能源科技股份有限公司是全球领先的零碳新能源科技公司，致力于为全球新能源应用提供一流解决方案和服务，以全域增量战略构建零碳能源生态，推动能源转型与可持续发展。</p></div></div>
+                    <div class="mc_d2s1_videobox">
+                        <!-- 没有视频时显示img不显示video 有视频时显示video不显示img -->
+                        <!-- <img src="/template/1/default/_files/images/202111/a3img1.jpg" alt=""> -->
+                                 <video src="https://video.catl.com/video/LOGO-宁德时代愿景片.mp4" poster="https://www.catl.com/uploads/1/image/public/202112/20211216122602_mul9wi9wou.jpg" controls></video>
+                    </div>
+                </div>
+                <div class="mc_d2s1_bg">
+                    <img src="/uploads/1/image/public/202008/20200818161807_q641cuoh2y.png" alt="">
+                </div>
+            </section>
+            <!-- 发展历程 -->
+            <section class="mc_section mc_d2s2">
+                <div class="mc_cont1360">
+                    <h3 class="mc_title40 mc_d2s2_title">
+                        发展历程
+                    </h3>
+                    <div class="mc_d2s2_content clearfix">
+                        <div class="swiper-container mc_d2s2_swiper">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <div class="mc_d2s2_lisbox">
+                                        <div class="mc_d2s2_year">2025</div>
+                                        <div class="mc_d2s2_txt">
+                                            <p><strong>动力电池使用量连续九年全球第一，储能电池出货量连续五年全球第一</strong><br/></p><p><strong>发布骁遥双核电池, 安全续航双突破</strong></p><p>面向欧洲市场推出神行 pro 电池, 首发 NP3 . 0技术平台</p><p>发布钠新电池, 实现钠离子电池大规模量产</p><p>发布全球首个&quot;船-岸-云&quot; 一体化解决方案</p><p>将全球20座电池工厂打造为零碳工厂, 实现核心运营碳中和</p><p>于香港联交所挂牌上市(港股代码03750. HK) , 构建A+H全球化资本平台</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="mc_d2s2_lisbox">
+                                        <div class="mc_d2s2_year">2024</div>
+                                        <div class="mc_d2s2_txt">
+                                            <p><strong>发布天恒储能系统、 天行商用动力电池、 骁遥超级增混电池、 磐石底盘等产品品牌</strong><br/></p><p><strong>发布宁家服务后市场品牌</strong></p><p>发布 &quot;巧克力换电&quot; 整体解决方案</p><p>累计3个工厂被世界经济论坛评选为灯塔工厂:宁德基地、 宜宾基地、溧阳基地</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="mc_d2s2_lisbox">
+                                        <div class="mc_d2s2_year">2023</div>
+                                        <div class="mc_d2s2_txt">
+                                            <p>发布神行超充电池</p><p>发布零碳战略，2025年达成核心运营碳中和, 2035年达成价值链碳中和<br/></p><p>发布凝聚态电池, 最高能量密度500wh/kg, 可应用于民用电动载人飞机</p><p>发布自研一站式重卡底盘换电解决方案——骐骥换电</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="mc_d2s2_lisbox">
+                                        <div class="mc_d2s2_year">2022</div>
+                                        <div class="mc_d2s2_txt">
+                                            <p style="white-space: normal;">发布第三代CTP技术——麒麟电池</p><p style="white-space: normal;">牵头完成&quot;十三五&quot; 国家重点研发计划中新能源汽车专项</p><p></p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="mc_d2s2_lisbox">
+                                        <div class="mc_d2s2_year">2021</div>
+                                        <div class="mc_d2s2_txt">
+                                            <p>宁德工厂被世界经济论坛评为灯塔工厂</p><p>宜宾、临港生产基地投产</p><p>与中国华电、国家电投、三峡集团、国家能源集团、中国能建等电网电力集团战略合作</p><p>参与建设欧洲最大的电网侧单体电池储能电站——英国门迪储能电站</p><p>美国德州220MWh液冷储能项目并网，液冷储能解决方案首次在全球大规模应用</p><p>与中科院物理所成立联合实验室</p><p>与厦门大学共建厦门时代新能源研究院</p><p>在上海布局创新中心、未来能源研究院</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="mc_d2s2_lisbox">
+                                        <div class="mc_d2s2_year">2020</div>
+                                        <div class="mc_d2s2_txt">
+                                            <p style="white-space: normal;">交付晋江百兆瓦时级储能电站, 完成&quot;十三五&quot; 国家重点科技项目</p><p style="white-space: normal;">成立福建省能源器件科学与技术创新实验室(21C创新实验室)</p><p></p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="mc_d2s2_lisbox">
+                                        <div class="mc_d2s2_year">2019</div>
+                                        <div class="mc_d2s2_txt">
+                                            <p>设立电化学储能技术国家工程研究中心</p><p></p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="mc_d2s2_lisbox">
+                                        <div class="mc_d2s2_year">2018</div>
+                                        <div class="mc_d2s2_txt">
+                                            <p style="white-space: normal;"><strong>在深交所挂牌上市(股票代码300750)</strong></p><p></p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="mc_d2s2_lisbox">
+                                        <div class="mc_d2s2_year">2017</div>
+                                        <div class="mc_d2s2_txt">
+                                            <p>在法、美、加、日设立全资子公司</p><p>与上汽集团成立合资公司</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="mc_d2s2_lisbox">
+                                        <div class="mc_d2s2_year">2016</div>
+                                        <div class="mc_d2s2_txt">
+                                            <p>宁德时代新能源院士专家工作站正式揭牌</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="mc_d2s2_lisbox">
+                                        <div class="mc_d2s2_year">2015</div>
+                                        <div class="mc_d2s2_txt">
+                                            <p>收购邦普循环, 布局电池回收和再生产业链</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="mc_d2s2_lisbox">
+                                        <div class="mc_d2s2_year">2014</div>
+                                        <div class="mc_d2s2_txt">
+                                            <p>在德国设立全资子公司</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="mc_d2s2_lisbox">
+                                        <div class="mc_d2s2_year">2013</div>
+                                        <div class="mc_d2s2_txt">
+                                            <p style="white-space: normal;">西宁基地建成</p><p style="white-space: normal;">为全球最大客车厂宇通开发客车动力电池</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="mc_d2s2_lisbox">
+                                        <div class="mc_d2s2_year">2012</div>
+                                        <div class="mc_d2s2_txt">
+                                            <p>与德国宝马集团战略合作, 成为其动力电池核心供应商</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="mc_d2s2_lisbox">
+                                        <div class="mc_d2s2_year">2011</div>
+                                        <div class="mc_d2s2_txt">
+                                            <p style="white-space: normal;">创始团队二次创业, 创立宁德时代(CATL)</p><p></p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="mc_d2s2_lisbox">
+                                        <div class="mc_d2s2_year">1999</div>
+                                        <div class="mc_d2s2_txt">
+                                            <p>创始团队创办ATL，将其打造为消费类锂离子电池全球龙头企业<br/></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-pagination"></div>
+                            <!-- Add Arrows -->
+                            <div class="swiper-button-next"></div>
+                            <div class="swiper-button-prev"></div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="mc_d2s2_tip">
+                    <p>*排名信息来源：SNE Research及ICCSINO</p>
+                </div>
+            </section>
+            <!-- 全球布局 -->
+            <section class="mc_section mc_d2s3">
+                <div class="mc_cont1360">
+                    <div class="mc_d2s3_hd">
+                        <h3 class="mc_title40 mc_d2s3_title">
+                            全球布局
+                        </h3>
+                        <h4 class="mc_d2s3_subtitle"></h4>
+                    </div>
+                    <div class="mc_d2s3_content clearfix">
+                        <div class="mc_d2s3_map">
+                            <!-- 背景图和左下 -->
+                            <div class="mc_d2s3m_imgbox">
+
+                                <!-- 背景图 -->
+                                <img src="https://www.catl.com/uploads/1/image/public/202603/20260330222550_jhm5a52o9i.png" alt="" class="d2s3_map_pc">
+                                <img src="https://www.catl.com/uploads/1/image/public/202603/20260330222550_jhm5a52o9i.png" alt="" class="d2s3_map_ph">
+                                <!-- 左下角地图提示 -->
+                                <div class="mc_d2s3m_zb">
+                                    <p>
+                                        <i class="iconfont iconliubianxing"></i>
+                                        <span>总部</span>
+                                    </p>
+                                    <p>
+                                        <i class="iconfont iconfangkuai"></i>
+                                        <span>研发中心</span>
+                                    </p>
+                                    <p>
+                                        <i class="iconfont iconcircle"></i>
+                                        <span>生产基地</span>
+                                    </p>
+                                    <p>
+                                        <i class="iconfont iconsanjiao"></i>
+                                        <span>全资/控股子公司</span>
+                                    </p>
+                                </div>
+                            </div>
+                            <!-- 数据 -->
+                            <ul class="mc_d2s3_list">
+                                <!-- 中国 -->
+                                <li class="mc_d2s3_li mc_d2s3_chn" style="left: 390px; bottom: 340px;">
+                                    <h4 class="mc_d2s3_country">中国</h4>
+                                    <div class="mc_d2s3sub_box clearfix">
+                                        <!-- 每8个多一个ul -->
+                                    </div>
+                                </li>
+                                <!-- 日本 -->
+                                <li class="mc_d2s3_li mc_d2s3_jpn mc_d2s3_li_top" style="left: 480px; bottom: 276px;">
+                                    <h4 class="mc_d2s3_country">日本</h4>
+                                    <div class="mc_d2s3sub_box clearfix">
+                                        <!-- 每8个多一个ul -->
+                                    </div>
+                                </li>
+                                <!-- 法国 -->
+                                <li class="mc_d2s3_li mc_d2s3_fr" style="left: 57px; bottom: 382px;">
+                                    <h4 class="mc_d2s3_country">法国</h4>
+                                    <div class="mc_d2s3sub_box clearfix">
+                                        <!-- 每8个多一个ul -->
+                                    </div>
+                                </li>
+                                <!-- 德国 -->
+                                <li class="mc_d2s3_li mc_d2s3_ger" style="left: 85px; bottom: 405px;">
+                                    <h4 class="mc_d2s3_country">德国</h4>
+                                    <div class="mc_d2s3sub_box clearfix">
+                                        <!-- 每8个多一个ul -->
+                                    </div>
+                                </li>
+                                <!-- 加拿大 -->
+                                <li class="mc_d2s3_li mc_d2s3_can" style="left: 830px; bottom: 415px;">
+                                    <h4 class="mc_d2s3_country">加拿大</h4>
+                                    <div class="mc_d2s3sub_box clearfix">
+                                        <!-- 每8个多一个ul -->
+                                    </div>
+                                </li>
+                                <!-- 美国 -->
+                                <li class="mc_d2s3_li mc_d2s3_usa" style="left: 980px; bottom: 345px;">
+                                    <h4 class="mc_d2s3_country">美国</h4>
+                                    <div class="mc_d2s3sub_box clearfix">
+                                        <!-- 每8个多一个ul -->
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- 企业文化 -->
+            <section class="mc_section mc_d2s4" style="display: none;">
+                <div class="mc_cont1360">
+                    <h3 class="mc_title40 mc_d2s4_title">
+                        企业文化
+                    </h3>
+                    <div class="mc_d2s4_content clearfix">
+                        <ul class="mc_d2s4_list">
+                            <li class="mc_d2s4_li">
+                                <div class="mc_d2s4_lisbox clearfix">
+                                    <div class="mc_d2s4_txtbox fl">
+                                        <h4>愿景</h4>
+                                        <p>立足中华文化、包容全球文化</p><p>打造世界一流创新科技公司</p><p>为人类新能源事业做出卓越贡献</p><p>为员工谋求精神和物质的福祉提供奋斗平台</p>
+                                    </div>
+                                    <div class="mc_d2s4_imgbox fl mc_list_imgbox">
+                                        <img src="/template/1/default/_files/images/d2s4_lispng.png" alt="" class="mc_list_png">
+                                        <img src="/uploads/1/image/public/202007/20200710104234_97bgqoh1gq.jpg" alt="" class="mc_list_img">
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="mc_d2s4_li">
+                                <div class="mc_d2s4_lisbox clearfix">
+                                    <div class="mc_d2s4_txtbox fl">
+                                        <h4>使命</h4>
+                                        <p>以创新成就客户，让生活充满正能量</p>
+                                    </div>
+                                    <div class="mc_d2s4_imgbox fl mc_list_imgbox">
+                                        <img src="/template/1/default/_files/images/d2s4_lispng.png" alt="" class="mc_list_png">
+                                        <img src="/uploads/1/image/public/202007/20200710104339_dswylvsixd.jpg" alt="" class="mc_list_img">
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="mc_d2s4_li">
+                                <div class="mc_d2s4_lisbox clearfix">
+                                    <div class="mc_d2s4_txtbox fl">
+                                        <h4>核心价值观</h4>
+                                        <p>修己&nbsp;&nbsp; 达人&nbsp;&nbsp; 奋斗&nbsp;&nbsp; 创新</p>
+                                    </div>
+                                    <div class="mc_d2s4_imgbox fl mc_list_imgbox">
+                                        <img src="/template/1/default/_files/images/d2s4_lispng.png" alt="" class="mc_list_png">
+                                        <img src="/uploads/1/image/public/202007/20200710104423_7y713igvss.jpg" alt="" class="mc_list_img">
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+<footer class="mc_ft">
+    <div class="mc_ft1">
+        <div class="mc_cont1520 clearfix">
+            <!-- logo -->
+            <div class="mc_ft1_l fl">
+                <div class="mc_ft1_logo">
+                    <a href="">
+                        <img src="/template/1/default/_files/svg/logo.svg" alt="">
+                    </a>
+                </div>
+                <!-- 二维码 -->
+                <div class="mc_ft1_qrcode clearfix">
+                    <div class="mc_ft1_qrbox mc_ft1_qrwb">
+                        <i class="iconfont iconweibo"></i>
+                        <div class="mc_ft1_qrxl">
+                            <img src="/uploads/1/image/public/202007/20200715223247_m4xtlvw5nf.png" alt="">
+                        </div>
+                    </div>
+                    <div class="mc_ft1_qrbox mc_ft1_qrwx">
+                        <i class="iconfont iconweixin"></i>
+                        <div class="mc_ft1_qrxl">
+                            <img src="/uploads/1/image/public/202007/20200715223242_hy2umln4ex.jpg" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- 导航 -->
+                 <div class="mc_ft1_navbox fl">
+                <ul class="mc_ft1_nav clearfix">
+                    <li class="mc_ft1_li mc_ft1_li1">
+                        <a href="javascript:;" class="mc_ft1_a">解决方案</a>
+                        <ul class="mc_ft1_subnav clearfix">
+                            <li class="mc_ft1_subli"><a href="/solution/passengerEV/" class="mc_ft1_suba">乘用车</a></li>
+                            <li class="mc_ft1_subli"><a href="/solution/commercialEV/" class="mc_ft1_suba">商业应用</a></li>
+                            <li class="mc_ft1_subli"><a href="/ess/" class="mc_ft1_suba">储能系统</a></li>
+                            <li class="mc_ft1_subli"><a href="/solution/recycling/" class="mc_ft1_suba">循环回收</a></li>
+                        </ul>
+                    </li>
+                    <li class="mc_ft1_li ">
+                        <a href="javascript:;" class="mc_ft1_a">研发</a>
+                        <ul class="mc_ft1_subnav clearfix">
+                            <li class="mc_ft1_subli"><a href="/research/concept/" class="mc_ft1_suba">创新理念</a></li>
+                            <li class="mc_ft1_subli"><a href="/research/technology/" class="mc_ft1_suba">前沿技术</a></li>
+                        </ul>
+                    </li>
+                    <li class="mc_ft1_li ">
+                        <a href="javascript:;" class="mc_ft1_a">品牌</a>
+                        <ul class="mc_ft1_subnav clearfix">
+                            <li class="mc_ft1_subli"><a href="/brand/technologybrand/" class="mc_ft1_suba">技术品牌</a></li>
+                            <li class="mc_ft1_subli"><a href="/brand/servicebrand/" class="mc_ft1_suba">服务品牌</a></li>
+                        </ul>
+                    </li>
+                    <li class="mc_ft1_li mc_ft1_li1">
+                        <a href="javascript:;" class="mc_ft1_a">关于我们</a>
+                        <ul class="mc_ft1_subnav clearfix">
+                            <li class="mc_ft1_subli"><a href="/about/philosophy/" class="mc_ft1_suba">企业文化</a></li>
+                            <li class="mc_ft1_subli"><a href="/about/strategy/" class="mc_ft1_suba">企业战略</a></li>
+                            <li class="mc_ft1_subli"><a href="/about/profile/" class="mc_ft1_suba">企业简介</a></li>
+                            <li class="mc_ft1_subli"><a href="/about/sustainability/" class="mc_ft1_suba">可持续发展</a></li>
+                            <li class="mc_ft1_subli"><a href="/zeroScience/" class="mc_ft1_suba">零碳科普</a></li>
+                            <li class="mc_ft1_subli"><a href="https://talent.catl.com/social-recruitment/catlhr/96144/#/" target="_blank" rel="noopenner noreferrer"
+                                    class="mc_ft1_suba">加入我们</a></li>
+                        </ul>
+                    </li>
+                    <li class="mc_ft1_li">
+                        <a href="/news/" class="mc_ft1_a">新闻</a>
+                        <a href="/manufacture/" class="mc_ft1_a">制造</a>
+                        <a href="https://www.ningservice.com/" class="mc_ft1_a"> 宁家服务</a>
+                        <a href="/inverelations/" class="mc_ft1_a">投资者关系</a>
+                        <a href="/contactus/" class="mc_ft1_a">联系我们</a>
+                        <a href="https://catlqbj.com/?userFrom=official" class="mc_ft1_a">线上商城</a>
+                        <a href="/agent_terms/" class="mc_ft1_a">服务代理商申请</a>
+                        <a class="mc_ft1_a" href="https://dsrm-supplier.catl.com" target="_blank" rel="noopenner noreferrer">供应商入口</a>
+                        <a href="/supporting_vehicle/" class="mc_ft1_a">配套车型查询</a>
+                        <a href="/contactus/" class="mc_ft1_a">购买咨询</a>
+                        <a href="" class="mc_ft1_a">售后服务</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="mc_ft2">
+        <div class="mc_cont100 clearfix"><div class="mc_ft_copyright fl"><p><span class="ft_copyright">Copyright © 2020-2023 Contemporary Amperex Technology Co., Limited. All Rights Reserved.</span><a class="ft_address" href="http://beian.miit.gov.cn/" target="_blank">闽ICP备14008486号-3</a><a target="_blank" rel="noopenner noreferrer" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=35090202000349"><img src="/template/1/default/_files/images/gongan.png" alt="" style="display: inline;width: 18px;transform: translateY(-1px);"/>闽公网安备 35090202000349号</a><a class="mc_pby" target="_blank"></a></p><p class="mc_cnzz" style="display: none;">&nbsp;</p></div><div class="mc_ft2_nav fr"><p><a href="/privacy/">隐私政策</a></p><p><a href="/b2b/">B2B隐私协议</a></p><p><a href="/legal/">法律声明</a></p><p><a href="/terminations/">除名查询</a></p></div></div><script>var _hmt = _hmt || [];
+    (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?85581f8cde4d7458db2ff4ea38053423";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+    })();</script>
+    </div>
+</footer>
+    </div>
+    <link rel="stylesheet" href="/template/1/default/_files/css/jquery.mCustomScrollbar.min.css">
+    <script src="/template/1/default/_files/js/jquery.mCustomScrollbar.concat.min.js"></script>
+    <script>
+
+        $(window).on("load",function () {
+            var top = 120;
+            if($(window).width()<1025){
+                top = 64;
+            }
+            var test = (window.location.href).split('?tp');
+            if (!isNaN(test[1])) {
+                $("html,body").animate({
+                    scrollTop: $('.he_d1bxli[data-num="' + test[1] + '"]').offset().top - top
+                }, 700);
+
+            }
+        })
+        $(function () {
+            historyInit();
+            facImgShow();
+        })
+        // 发展历程轮播
+        function historyInit() {
+            var swiper = new Swiper('.swiper-container', {
+                // autoplay: true, //自动滑动
+                speed: 500,
+                slidesPerView: 'auto',
+                // centeredSlides: true,
+                pagination: {
+                    el: '.swiper-pagination',
+                    type: 'progressbar',
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+
+            });
+
+
+            // 滚动条
+            $(".mc_d2s2_swiper .swiper-slide").mCustomScrollbar({
+                axis: "y",
+                scrollbarPosition: "outside",
+                theme: "dark-2"
+            });
+
+        }
+
+        //全球手机端图片
+        function facImgShow() {
+            if ($(window).width() < 1200) {
+                $(".mc_d2s3sub_li").click(function (e) {
+                    e.stopPropagation();
+                    var target = $(this).find(".mc_d2s3sub_imgbox");
+                    $(".mc_d2s3sub_imgbox").not(target).stop().hide();
+                    $(this).find(".mc_d2s3sub_imgbox").stop().fadeToggle();
+                })
+                $("body").click(function () {
+                    $(".mc_d2s3sub_imgbox").stop().hide();
+                });
+            }
+            if ($(window).width() < 768) {
+                $(".mc_d2s3_list").slick({
+                    dots: true
+                })
+            }
+        }
+    </script>
+</body>
+
+</html>

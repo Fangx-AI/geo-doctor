@@ -1,8 +1,8 @@
 # GEO Doctor
 
-Give it the root domain of a Chinese enterprise's official site. It shows what a crawler that does not run JavaScript can actually read, which entity facts are missing, and which statements disagree.
+For companies that want to optimize their own official website. Give it the site's root domain. It shows what a crawler that does not run JavaScript can actually read, whether the company's facts are missing or inconsistent, then writes a preview-only fix pack and retests against the same evidence.
 
-It does not promise that Doubao, DeepSeek, ChatGPT, Claude, or any other engine will mention, recommend, or cite you. A readable page is not a mention.
+It does not promise that Doubao, ChatGPT, or any other engine will mention or recommend the company. A readable page is not a mention.
 
 [![test](https://github.com/Fangx-AI/geo-doctor/actions/workflows/test.yml/badge.svg)](https://github.com/Fangx-AI/geo-doctor/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)

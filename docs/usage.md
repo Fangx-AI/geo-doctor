@@ -1,6 +1,6 @@
 # 用法
 
-一条命令，一个官网根域名。
+给企业优化自己的官网。一条命令，一个官网根域名。它看不执行 JavaScript 的爬虫能读到什么，主体事实是否缺失或互相矛盾，并给出只预览的修复包。它不承诺豆包、ChatGPT 或任何其他引擎会提及或推荐这家公司。
 
 ```bash
 npx github:Fangx-AI/geo-doctor example.com

@@ -1,0 +1,5 @@
+[2026-11-29T21:51:43+0800] CMD: npx -y -p github:Fangx-AI/geo-doctor geo-audit --lang zh --json --report /workspace/geo-doctor-eval-fixture/baselines/geo-audit/lenovo/report.md --phrase 联想 https://www.lenovo.com.cn/
+phrase=联想
+started_at=2026-11-29T21:51:43+0800
+exit_code=0
+ended_at=2026-11-29T21:52:44+0800

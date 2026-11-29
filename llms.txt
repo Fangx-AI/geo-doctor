@@ -1,6 +1,6 @@
 # GEO 医生
 
-> 给定一个中国企业官网根域名，看不执行 JavaScript 的爬虫能读到什么，哪些主体事实缺失或互相矛盾。这是给智能体的仓库索引，不是搜索排名文件。
+> 帮助企业优化自己的官网：看不执行 JavaScript 的爬虫能读到什么，主体事实是否一致，并给出只预览的修复包。不承诺豆包、ChatGPT 或任何引擎会提及或推荐。这是给智能体的仓库索引，不是搜索排名文件。
 
 Google 在 2026-07-10 更新的说明写明 Google Search（含 AI Overviews 与 AI Mode）会忽略 llms.txt。https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 
@@ -12,6 +12,6 @@ Google 在 2026-07-10 更新的说明写明 Google Search（含 AI Overviews 与
 - [用法](https://github.com/Fangx-AI/geo-doctor/blob/master/docs/usage.md): 参数、训练爬虫立场、复查
 - [爬虫名单](https://github.com/Fangx-AI/geo-doctor/blob/master/docs/crawlers.md): 厂商文档、未核实名字、来源链接
 - [用了哪些现成部分](https://github.com/Fangx-AI/geo-doctor/blob/master/docs/sources.md): 改编和依赖
-- [评测夹具](https://github.com/Fangx-AI/geo-doctor/blob/master/evals/site-audit/README.md): 怎么重跑；候选站还没有结果
+- [评测夹具](https://github.com/Fangx-AI/geo-doctor/blob/master/evals/site-audit/README.md): 2026-11-29 的 12 个官网、27 条有证据的问题，以及两份基线。不证明已经领先
 
 以前的六技能流程在 `archive/v1/`，不是当前用法。

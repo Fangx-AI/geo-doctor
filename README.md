@@ -1,8 +1,8 @@
 # GEO 医生
 
-给定一个中国企业的官网根域名，看不执行 JavaScript 的爬虫实际能读到什么，缺了哪些主体事实，哪些说法互相矛盾。
+帮企业优化自己的官网。给定公司自己的官网根域名，看不执行 JavaScript 的爬虫实际能读到什么，主体事实缺了没有、前后是否一致，再给出一份只预览、不发布的修复包，并用同一批证据再测一次。
 
-它不承诺豆包、DeepSeek、ChatGPT、Claude 或任何其他引擎会提及、推荐或引用你。读得到页面，不是被提到。
+它不承诺豆包、ChatGPT 或任何其他引擎会提及或推荐你们。读得到页面，不是被提到。
 
 [![test](https://github.com/Fangx-AI/geo-doctor/actions/workflows/test.yml/badge.svg)](https://github.com/Fangx-AI/geo-doctor/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)

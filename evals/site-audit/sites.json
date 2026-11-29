@@ -1,33 +1,224 @@
 {
-  "schema": "geo-doctor.site-candidates/1",
-  "recorded": "2026-11-29",
+  "run_date": "2026-11-29",
   "timezone": "Asia/Shanghai",
-  "note": "候选域名。本文件没有跑过它们，findings 全部是 null。列入不是审计结论，也不是案例。",
-  "laterComparisons": [
+  "selection_policy": "只纳入当日可公开访问、拥有独立域名的中国内地企业官网。样本同时覆盖：知名品牌（技术可读性预期较高）以及中型/JS 重型或模板化营销站。不纳入纯微信公众号或仅有小程序的主体，不纳入虚构演示站。抓取限于公开页面，不登录、不提交表单，串行请求并间隔等待；遇 403/证书错误/死循环跳转/持续 500 则记录后剔除。",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 GeoDoctorEvalFixture/1.0",
+  "sites": [
     {
-      "name": "本仓库 v1 的单页 geo-audit",
-      "location": "archive/v1/cli/geo-audit.mjs",
-      "result": null
+      "id": "lenovo",
+      "domain": "www.lenovo.com.cn",
+      "brand": "联想",
+      "industry": "计算机与消费电子",
+      "segment": "well-known-brand",
+      "inclusion_reason": "联想集团官网。知名电脑品牌，首页原始 HTML 正文充实（约 2 万字可见文本），作为「大品牌、技术 GEO/可读性分数预期较高」的对照。",
+      "homepage": "https://www.lenovo.com.cn/",
+      "key_pages": [
+        "https://www.lenovo.com.cn/",
+        "https://www.lenovo.com.cn/robots.txt",
+        "http://appserver.lenovo.com.cn/About/Introduction.html",
+        "https://brand.lenovo.com.cn/about/indroduction.html"
+      ]
     },
     {
-      "name": "Auriti-Labs/geo-optimizer-skill",
-      "repo": "https://github.com/Auriti-Labs/geo-optimizer-skill",
-      "result": null,
-      "note": "以后对照时不要把它的 0–100 分当成这边的结果。"
+      "id": "huawei",
+      "domain": "www.huawei.com",
+      "brand": "华为",
+      "industry": "ICT / 通信设备",
+      "segment": "well-known-brand",
+      "inclusion_reason": "华为技术有限公司中文官网。知名 ICT 品牌，首页有较完整导航、版权主体和 JSON-LD legalName，作为高技术完备度对照。",
+      "homepage": "https://www.huawei.com/cn/",
+      "key_pages": [
+        "https://www.huawei.com/cn/",
+        "https://www.huawei.com/robots.txt",
+        "https://www.huawei.com/cn/corporate-information",
+        "https://www.huawei.com/cn/contact-us"
+      ]
+    },
+    {
+      "id": "byd",
+      "domain": "www.byd.com",
+      "brand": "比亚迪",
+      "industry": "汽车制造 / 新能源汽车",
+      "segment": "well-known-brand",
+      "inclusion_reason": "比亚迪汽车官网。知名制造业品牌，首页原始 HTML 有较完整营销正文、法定名称与 ICP，作为制造类大品牌对照。",
+      "homepage": "https://www.byd.com/cn",
+      "key_pages": [
+        "https://www.byd.com/cn",
+        "https://www.byd.com/robots.txt",
+        "https://www.byd.com/cn/contact-us"
+      ]
+    },
+    {
+      "id": "catl",
+      "domain": "www.catl.com",
+      "brand": "宁德时代",
+      "industry": "动力电池制造",
+      "segment": "well-known-brand",
+      "inclusion_reason": "宁德时代新能源科技股份有限公司官网。知名制造企业，首页能读到法定名称与 ICP；同时可检验 robots.txt 是否真正可用。",
+      "homepage": "https://www.catl.com/",
+      "key_pages": [
+        "https://www.catl.com/",
+        "https://www.catl.com/robots.txt",
+        "https://www.catl.com/about/profile/",
+        "https://www.catl.com/contactus/"
+      ]
+    },
+    {
+      "id": "dji",
+      "domain": "www.dji.com",
+      "brand": "大疆创新",
+      "industry": "无人机制造 / 消费电子",
+      "segment": "well-known-brand",
+      "inclusion_reason": "DJI 大疆创新中文官网。知名制造品牌，首页正文与 ICP 可见，用来对照「品牌名在、法定全称是否在原始 HTML 里」。",
+      "homepage": "https://www.dji.com/cn",
+      "key_pages": [
+        "https://www.dji.com/cn",
+        "https://www.dji.com/robots.txt",
+        "https://www.dji.com/cn/company",
+        "https://www.dji.com/cn/contact"
+      ]
+    },
+    {
+      "id": "yonyou",
+      "domain": "www.yonyou.com",
+      "brand": "用友",
+      "industry": "企业软件 / ERP",
+      "segment": "well-known-brand",
+      "inclusion_reason": "用友集团官网。知名企业软件厂商，首页与公司介绍页原始 HTML 正文较丰富且有法定名称、ICP，作为软件行业大品牌对照。",
+      "homepage": "https://www.yonyou.com/",
+      "key_pages": [
+        "https://www.yonyou.com/",
+        "https://www.yonyou.com/robots.txt",
+        "https://www.yonyou.com/about/company.html"
+      ]
+    },
+    {
+      "id": "inovance",
+      "domain": "www.inovance.com",
+      "brand": "汇川技术",
+      "industry": "工业自动化 / 智能制造装备",
+      "segment": "js-heavy-mid-large",
+      "inclusion_reason": "汇川技术官网。工业自动化上市公司的官方站点，原始 HTML 为典型空的 <div id=\"app\"></div> 壳，不执行 JavaScript 时几乎只剩标题。纳入作为 JS 重型营销站，而非虚构演示。",
+      "homepage": "https://www.inovance.com/",
+      "key_pages": [
+        "https://www.inovance.com/",
+        "https://www.inovance.com/robots.txt"
+      ]
+    },
+    {
+      "id": "jushuitan",
+      "domain": "www.jushuitan.com",
+      "brand": "聚水潭",
+      "industry": "电商 ERP / SaaS",
+      "segment": "sme-js-heavy",
+      "inclusion_reason": "聚水潭官网。中型电商 ERP 软件企业独立域名站点。Next.js 空 #__next 壳，且 /robots.txt 也返回同一套 HTML 空壳。纳入作为中型 JS 重型站点。",
+      "homepage": "https://www.jushuitan.com/",
+      "key_pages": [
+        "https://www.jushuitan.com/",
+        "https://www.jushuitan.com/robots.txt"
+      ]
+    },
+    {
+      "id": "yingdao",
+      "domain": "www.yingdao.com",
+      "brand": "影刀",
+      "industry": "企业服务 / RPA 与 AI Agent 软件",
+      "segment": "sme-software",
+      "inclusion_reason": "影刀（杭州分叉智能科技有限公司）官网。中型企业服务软件站，Umi/React 技术栈，但首页原始 HTML 并非空壳，能读到法定名称、ICP、地址与邮箱。用来对照「中型软件站里，壳与主体信息并不总是一起缺失」。",
+      "homepage": "https://www.yingdao.com/",
+      "key_pages": [
+        "https://www.yingdao.com/",
+        "https://www.yingdao.com/robots.txt",
+        "https://www.yingdao.com/about_us/",
+        "https://www.yingdao.com/contactus/"
+      ]
+    },
+    {
+      "id": "chanjet",
+      "domain": "www.chanjet.com",
+      "brand": "畅捷通",
+      "industry": "中小企业财税 / 进销存软件",
+      "segment": "sme-software",
+      "inclusion_reason": "畅捷通官网。面向中小企业的独立软件品牌站点（非微信号），Nuxt 页面有一定服务端正文、法定名称与 ICP，用来代表中型企业服务软件官网。",
+      "homepage": "https://www.chanjet.com/",
+      "key_pages": [
+        "https://www.chanjet.com/",
+        "https://www.chanjet.com/robots.txt",
+        "https://www.chanjet.com/about/"
+      ]
+    },
+    {
+      "id": "xiaomi",
+      "domain": "www.mi.com",
+      "brand": "小米",
+      "industry": "消费电子",
+      "segment": "well-known-but-js-thin-homepage",
+      "inclusion_reason": "小米官网。知名消费电子品牌，但首页原始 HTML 可见文本极薄，产品与公司主体信息主要依赖脚本。纳入是为了检验大品牌首页在无 JS 爬虫视角下是否可读，不是把它当作中小企业站。",
+      "homepage": "https://www.mi.com/",
+      "key_pages": [
+        "https://www.mi.com/",
+        "https://www.mi.com/robots.txt",
+        "https://www.mi.com/about"
+      ]
+    },
+    {
+      "id": "hikvision",
+      "domain": "www.hikvision.com",
+      "brand": "海康威视",
+      "industry": "安防设备制造",
+      "segment": "well-known-waf-js-challenge",
+      "inclusion_reason": "海康威视中文官网。知名安防制造品牌。对普通 HTTP 客户端返回腾讯边缘 JS Challenge，几乎无正文；但 robots.txt 可正常读取。纳入作为「WAF/JS 挑战挡住非渲染爬虫」的真实案例，不是空 Vue 壳，也不是演示站。",
+      "homepage": "https://www.hikvision.com/cn/",
+      "key_pages": [
+        "https://www.hikvision.com/cn/",
+        "https://www.hikvision.com/robots.txt"
+      ]
     }
   ],
-  "sites": [
-    {"domain": "huawei.com", "status": "not_run", "findings": null},
-    {"domain": "mi.com", "status": "not_run", "findings": null},
-    {"domain": "tencent.com", "status": "not_run", "findings": null},
-    {"domain": "alibabagroup.com", "status": "not_run", "findings": null},
-    {"domain": "bytedance.com", "status": "not_run", "findings": null},
-    {"domain": "baidu.com", "status": "not_run", "findings": null},
-    {"domain": "meituan.com", "status": "not_run", "findings": null},
-    {"domain": "jd.com", "status": "not_run", "findings": null},
-    {"domain": "netease.com", "status": "not_run", "findings": null},
-    {"domain": "iflytek.com", "status": "not_run", "findings": null},
-    {"domain": "sensetime.com", "status": "not_run", "findings": null},
-    {"domain": "pddholdings.com", "status": "not_run", "findings": null}
+  "dropped_candidates": [
+    {
+      "url": "https://www.midea.com/cn",
+      "reason": "跳转到 http://www.midea.com.cn/zh 后 HTTP 500，当日不可用。"
+    },
+    {
+      "url": "https://www.midea.com.cn/",
+      "reason": "同样跳转后 HTTP 500。"
+    },
+    {
+      "url": "https://www.haier.com/cn/",
+      "reason": "重定向循环（302 Moved Temporarily），未能得到稳定最终页。"
+    },
+    {
+      "url": "https://www.zwsoft.cn/",
+      "reason": "读取超时，当日未能取得响应。"
+    },
+    {
+      "url": "https://www.esign.cn/",
+      "reason": "TLS 握手失败（UNEXPECTED_EOF_WHILE_READING）。"
+    },
+    {
+      "url": "https://www.estun.com/",
+      "reason": "重定向循环。"
+    },
+    {
+      "url": "https://www.goodwe.com.cn/",
+      "reason": "TLS 证书主机名不匹配。"
+    },
+    {
+      "url": "http://www.farwaytec.com/",
+      "reason": "HTTP 500；https://www.farwaytec.com/ 证书主机名不匹配。先前可被检索到的中型制造站当日不可靠，故剔除，不编造替代案例。"
+    },
+    {
+      "url": "https://www.siasun.com/",
+      "reason": "HTTP 403 Forbidden，站点明确拒绝本次请求。"
+    },
+    {
+      "url": "https://www.dobot.cn/",
+      "reason": "TLS UNEXPECTED_EOF。"
+    },
+    {
+      "url": "https://www.kingdee.com/",
+      "reason": "从本出口访问被送到 /global 英文全球站；中文站 https://www.kingdee.com/cn 可访问，但样本已有用友、畅捷通等软件站，不再扩 bulk 抓取。不计入正式 12 站，仅作探测记录。"
+    }
   ]
 }

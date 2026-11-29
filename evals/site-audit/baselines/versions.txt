@@ -1,0 +1,5 @@
+time=2026-11-29T21:51:36+0800
+=== geo-audit --version ===
+1.8.0
+=== geo-optimizer --version ===
+geo-optimizer, version 4.31.0
