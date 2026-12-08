@@ -1,47 +1,48 @@
-# GEO 医生
+# geo-doctor
 
-帮企业优化自己的官网。给定公司自己的官网根域名，看不执行 JavaScript 的爬虫实际能读到什么，主体事实缺了没有、前后是否一致，再给出一份只预览、不发布的修复包，并用同一批证据再测一次。
+零外部依赖的企业官网 GEO 深度体检 Skill（Node 18+ 开箱即跑，无需 `npm install`）。
 
-它不承诺豆包、ChatGPT 或任何其他引擎会提及或推荐你们。读得到页面，不是被提到。
+## 解决什么问题
 
-[![test](https://github.com/Fangx-AI/geo-doctor/actions/workflows/test.yml/badge.svg)](https://github.com/Fangx-AI/geo-doctor/actions/workflows/test.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+用不执行 JavaScript 的爬虫真实视角抓取企业官网原始 HTML，定位官网在 AI 搜索时代的真实可读性短板，由 Agent 结合语义理解输出一份老板和技术都能立刻照着改的 **P0 / P1 / P2 官网整改清单**：
 
-[English](README.en.md)
+- **技术可读性**：HTTPS/状态码、根域名回退（如 `example.com` 无法直连而 `www.` 可达）、SPA/JS 空壳、纯图切图站（图片多而文字极少）、`robots.txt`、`sitemap.xml`、`noindex`、`canonical`；
+- **品牌实体与核心事实**：由 Agent 读原始正文语义核对品牌名、法定主体、一句话定位、核心产品、联系方式与跨页一致性（不依赖易漏检的死板正则）；
+- **AI 抽取友好度**：首屏实体定义力、H1/H2 语义层级、`JSON-LD`、`llms.txt`，并提供可直接复制使用的修复草稿；
+- **能力边界透明**：只说实测能验证的话，不打虚构的 0–100 分，也不承诺改完官网就能被豆包/DeepSeek 推荐。
 
-## 用法
-
-安装 [Node.js](https://nodejs.org/) 18 或以上：
-
-```bash
-npx github:Fangx-AI/geo-doctor example.com
-```
-
-可选的法定名称、品牌、统一社会信用代码、产品规格和价格口径只用来核对，不会被编进页面。训练爬虫允许、只放行搜索与用户触发、或保持原样，由你选择；不选时工具不替你一律放行或一律禁止。
+## 一键安装
 
 ```bash
-npx github:Fangx-AI/geo-doctor example.com \
-  --legal-name "例示科技有限公司" \
-  --brand "例示" \
-  --training unchanged \
-  --out geo-run
+npx -y skills add Fangx-AI/geo-doctor -g --all
 ```
 
-`geo-run/report.md` 是中文报告。`geo-run/fix-pack/` 是未发布的预览。下次用 `--baseline geo-run/evidence.json` 按上次的失败项逐条对照。
+本 Skill 也已同步收录在合集主仓 [Fangx-AI/fangxin-skills](https://github.com/Fangx-AI/fangxin-skills)。
 
-报告覆盖首页、关于、产品或解决方案、价格、文档（含文档子域）、新闻公告、联系和资质。每一页记下最终 URL、状态、跳转、原始 HTML 里的事实、是不是 JavaScript 空壳，以及 robots、noindex、canonical 和按 UA 字符串看到的拦截。主体清单分开写：正文里有、只在图片或 PDF 里、还是跨页冲突。
+## 仓库结构
 
-官网改得了 robots.txt 和页面正文。元宝、微信公众号这类渠道通常不经过本站 robots.txt，报告把它们写在改不了的一边。
+```text
+geo-doctor/
+├── LICENSE
+├── README.md
+└── skills/
+    └── geo-doctor/
+        ├── LICENSE
+        ├── SKILL.md
+        ├── scripts/inspect-site.mjs
+        └── references/diagnostic-rubric.md
+```
 
-说明：[用法](docs/usage.md) · [爬虫名单](docs/crawlers.md) · [用了哪些现成部分](docs/sources.md) · [评测夹具](evals/site-audit/README.md)
+## 最短使用示例
 
-## 不做什么
+> 使用 `geo-doctor` 帮我体检一下官网 `example.com`，输出 P0/P1/P2 整改清单。
 
-- 不采样 AI 回答，不统计推荐次数
-- 不发社交媒体，不运营小程序、地图或电商
-- 不把未核实的 UA（包括 DoubaoBot、DeepSeekBot、QwenBot、YiyanBot、YuanbaoBot）写进必须放行的规则
-- 不用 0–100 分当作结果
+也可以直接运行底层零依赖抓站脚本查看原始证据 JSON：
 
-以前的六步技能、采样、多平台发布和「给 AI 的事实站」在 `archive/v1/`，不是现在的用法。
+```bash
+node skills/geo-doctor/scripts/inspect-site.mjs example.com --max-pages 8
+```
 
-代码 [MIT](LICENSE)。原创文字 [CC BY 4.0](LICENSE-docs.md)。
+## 运行依赖
+
+仅需 **Node.js 18+**（纯原生 `fetch`，零第三方 npm 包依赖）。

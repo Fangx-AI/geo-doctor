@@ -1,58 +1,52 @@
 ---
 name: geo-doctor
-description: 'Help an enterprise optimize its own official website (官网). Use when the user wants the company site checked for what non-JavaScript crawlers can read, which facts are missing or inconsistent (法定名称、统一社会信用代码、ICP、价格口径), a preview-only fix pack, or a retest on the same evidence. Do not use it to promise that Doubao, ChatGPT, or any other engine will mention or recommend the company, and do not use it for AI-answer sampling, social posting, or mini programs.'
+description: 诊断企业官网在 AI 搜索与不执行 JavaScript 的爬虫视角下的真实可读性与 GEO 基础健康度。检查原始 HTML 抓取、JS 空壳/纯图切图、robots.txt、sitemap、实体事实完整度与 JSON-LD，输出带证据的 P0/P1/P2 官网整改清单与可直接复制的修复文案/代码。用户要求体检官网、做官网 GEO 诊断或查爬虫能不能读懂官网时使用；不承诺任何 AI 平台推荐，不负责外部媒体批量发文或竞品监控采样。
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
 ---
 
-# 帮企业优化自己的官网
+# geo-doctor：企业官网 GEO 深度体检
 
-对象是企业自己的官网，不是采样、发帖或承诺被推荐。给一个官网根域名。看不执行 JavaScript 的爬虫能读到什么，主体事实缺在哪、哪里互相矛盾。可以给出未发布的修复预览，并用同一次的失败证据再测。
+把“诊断企业官网”这一件事做到极致：用零外部依赖的抓站脚本取得**不执行 JavaScript 的真实原始 HTML 证据**，再由 Agent 结合语义理解完成 4 维体检，交出一份老板和技术都能立刻照着改的 **P0 / P1 / P2 官网整改报告**。
 
-不采样任何 AI 的回答。不承诺豆包、ChatGPT 或任何其他引擎会提及或推荐这家公司。
+## 核心原则
 
-## 怎么跑
+1. **先抓真实证据，再下诊断结论**：绝不凭印象或浏览器渲染后的画面臆测爬虫能读到什么，必须先运行 `scripts/inspect-site.mjs` 拿到原始抓取快照。
+2. **脚本抓硬事实，Agent 做语义判断**：脚本只负责 HTTP 状态、跳转链、robots/sitemap、JS 空壳、纯图切图和原始正文提取；品牌实体、产品口径、事实缺失与改写建议由 Agent 读完原始正文后用语义判断，不被死板正则卡死。
+3. **只说能验证的话，给能直接用的改法**：每一条问题必须附实测 URL、状态码或正文摘录；绝不编造官网里没有且用户未提供的公司数字或法定信息（缺项用 `[待填入]` 标明）；不打虚构的 0–100 分，也不承诺改完官网就能被豆包/DeepSeek 推荐。
 
-在本技能目录：
+## 执行流程（3 步）
 
-```bash
-node scripts/geo-audit.mjs example.com --out geo-run
-```
+### 第 1 步：运行零依赖抓站脚本（Node 18+ 开箱即跑，无需 npm install）
 
-已确认的值只用于核对：
-
-```bash
-node scripts/geo-audit.mjs example.com \
-  --legal-name "例示科技有限公司" \
-  --brand "例示" \
-  --uscc "91310000XXXXXXXX" \
-  --product "产品名:规格写在正文里的那句" \
-  --price "价格口径，含限制"
-```
-
-训练爬虫不要替用户选。问清楚再用 `--training allow`、`--training search-fetch` 或 `--training unchanged`。用户没选时不要加这个参数。
-
-再次检查：
+在当前技能目录下执行：
 
 ```bash
-node scripts/geo-audit.mjs example.com --baseline geo-run/evidence.json --out geo-run-2
+node scripts/inspect-site.mjs <官网域名或URL> --max-pages 8 --out <输出路径>/snapshot.json
 ```
 
-## 交付
+（若只需直接读取，可省略 `--out` 直接读取标准输出 JSON。）
 
-- `report.md`：中文。逐页的最终 URL、状态、跳转、原始 HTML 事实、是否 JavaScript 空壳、robots / noindex / canonical / UA 字符串拦截。然后是主体清单。
-- `fix-pack/`：预览。不要说已经发布。JSON-LD 只用正文里看得到的句子。
-- 对照时，没再抽到的失败项写成「没抽到」，不写成「已修好」。
+### 第 2 步：按 4 维标准做深度体检
 
-官网能改的是 robots.txt 和页面正文。元宝、微信公众号等渠道通常不经过这份 robots.txt，写进报告的「改不了」一节，不要当成这次能修的项。
+读取 [references/diagnostic-rubric.md](references/diagnostic-rubric.md)，对照抓取到的 `snapshot.json` 逐项审视以下 4 个维度：
+1. **技术可读性**：HTTPS/状态码/跳转链、是否 SPA/JS 空壳、是否全站切图（图片多而文字极少）、`robots.txt` 是否误杀搜索或 AI 爬虫、`sitemap.xml`、`canonical`、`noindex`。
+2. **品牌实体与核心事实完整度**：首页与核心页正文里是否清楚交代了品牌名与法定主体名、一句话业务定位、核心产品/服务、价格或合作门槛、联系方式/地址/备案号，以及跨页是否存在口径矛盾。
+3. **AI 抽取友好度**：首页前 300 字能否让大模型一眼读懂“你是谁、做什么、服务谁、有什么规模/背书”；H1/H2 结构是否清晰；是否配置了 `Organization` / `FAQPage` 等 JSON-LD；是否有 `llms.txt`。
+4. **官网能力边界**：明确区分“官网改得了的（代码、robots、正文实体定义、结构化数据）”与“官网改不了的（豆包/元宝/DeepSeek 等外部高权重媒体信源与口碑覆盖）”。
 
-## 规则
+### 第 3 步：交付一页看懂的 P0 / P1 / P2 整改报告
 
-- 每条问题都要带这次请求的证据：URL、状态、摘录。
-- 有 critical 时，开头不能写成「爬虫已经能读到」。
-- 未核实的 UA（DoubaoBot、DeepSeekBot、QwenBot、YiyanBot、YuanbaoBot 等）只出现在 robots 草稿的注释里。
-- Bytespider 按头条搜索文档归搜索索引，不是「只训练、不影响搜索」。Baiduspider-render 单独一组。Kimi 的三个标记分开：KimiBot、Kimi-SearchBot、Kimi-User。
-- 不打 0–100 分作为结论。
+严格按 [references/diagnostic-rubric.md](references/diagnostic-rubric.md) 的报告模板输出中文诊断报告：
+- **核心结论（3 句话定性）**：直接说清当前官网对爬虫“能不能读、读得全不全、最卡脖子的 1 个问题是什么”；
+- **P0 致命阻断（立刻修）**：会直接导致爬虫读不到内容或无法索引的问题（附实测 URL、状态码/摘录、明确责任角色[前端/运维]与改法）；
+- **P1 核心事实与结构缺失（本周补齐）**：直接提供**可直接复制使用的修复草稿**（如首页 60 字实体定义段、`Organization` JSON-LD 草稿、干净无废话的 `robots.txt` 建议；官网和用户均未提供的字段留 `[待填入]`）；
+- **P2 进阶优化（可选）**：如 `llms.txt`、核心业务 FAQ 区块、图片 `alt` 补全；
+- **官网改得了 vs 改不了**：客观说明修好官网只是建好官方权威底座，不等于 AI 必然推荐；
+- **实测抓取页面明细表**：列出本次实际抓到的页面 URL、状态、正文字数、JS 空壳/纯图标记。
 
-名单和来源在 [references/crawlers.md](references/crawlers.md)。字段怎么读在 [references/report.md](references/report.md)。
+## 停止条件
+
+- 用户未提供官网域名或 URL 时，先请用户提供目标域名再执行；
+- 目标域名完全无法连通（超时/DNS 失败）时，如实报告网络错误信息并停止，不凭记忆编造诊断结论。

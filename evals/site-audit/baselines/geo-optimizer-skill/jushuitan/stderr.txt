@@ -1,2 +1,0 @@
-
-❌ Unsafe URL: URL points to a non-public address. Please use a public URL (e.g., https://example.com).
