@@ -3,7 +3,7 @@ name: geo-doctor
 description: 诊断企业官网在 AI 搜索与不执行 JavaScript 的爬虫视角下的真实可读性与 GEO 基础健康度。检查原始 HTML 抓取、JS 空壳/纯图切图、robots.txt、sitemap、实体事实完整度与 JSON-LD，输出带证据的 P0/P1/P2 官网整改清单与可直接复制的修复文案/代码。用户要求体检官网、做官网 GEO 诊断或查爬虫能不能读懂官网时使用；不承诺任何 AI 平台推荐，不负责外部媒体批量发文或竞品监控采样。
 license: MIT
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 
 # geo-doctor：企业官网 GEO 深度体检
@@ -31,10 +31,10 @@ node scripts/inspect-site.mjs <官网域名或URL> --max-pages 8 --out <输出�
 ### 第 2 步：按 4 维标准做深度体检
 
 读取 [references/diagnostic-rubric.md](references/diagnostic-rubric.md)，对照抓取到的 `snapshot.json` 逐项审视以下 4 个维度：
-1. **技术可读性**：HTTPS/状态码/跳转链、是否 SPA/JS 空壳、是否全站切图（图片多而文字极少）、`robots.txt` 是否误杀搜索或 AI 爬虫、`sitemap.xml`、`canonical`、`noindex`。
+1. **技术可读性与 WAF 实测**：HTTPS/状态码/跳转链、是否 SPA/JS 空壳、是否全站切图（图片多而文字极少）、`robots.txt` 声明与 **5 大爬虫 UA（`Baiduspider`、`Bytespider`、`OAI-SearchBot`、`PerplexityBot`、`GPTBot`）WAF 实际放行结果**、`sitemap.xml`、`canonical`、`noindex`。
 2. **品牌实体与核心事实完整度**：首页与核心页正文里是否清楚交代了品牌名与法定主体名、一句话业务定位、核心产品/服务、价格或合作门槛、联系方式/地址/备案号，以及跨页是否存在口径矛盾。
-3. **AI 抽取友好度**：首页前 300 字能否让大模型一眼读懂“你是谁、做什么、服务谁、有什么规模/背书”；H1/H2 结构是否清晰；是否配置了 `Organization` / `FAQPage` 等 JSON-LD；是否有 `llms.txt`。
-4. **官网能力边界**：明确区分“官网改得了的（代码、robots、正文实体定义、结构化数据）”与“官网改不了的（豆包/元宝/DeepSeek 等外部高权重媒体信源与口碑覆盖）”。
+3. **RAG 盲答压力测试（核心）**：**严格只看 `snapshot.json` 里的 `visibleTextPreview`**（禁止带入任何外部记忆），现场试答 5 个客户最常问的问题（是谁、卖什么、怎么收费/合作、有什么规模背书、怎么联系），暴露官网原文的真实语义盲区。
+4. **AI 抽取友好度与边界**：首页前 300 字定义力、H1/H2 结构、`JSON-LD`、`llms.txt`，并明确区分“官网改得了的”与“官网改不了的”。
 
 ### 第 3 步：交付一页看懂的 P0 / P1 / P2 整改报告
 

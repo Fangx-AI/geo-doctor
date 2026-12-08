@@ -5,9 +5,17 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
-const VERSION = '3.0.0';
-const DEFAULT_UA = 'Mozilla/5.0 (compatible; GeoDoctor/3.0; +https://github.com/Fangx-AI/fangxin-skills)';
+const VERSION = '3.1.0';
+const DEFAULT_UA = 'Mozilla/5.0 (compatible; GeoDoctor/3.1; +https://github.com/Fangx-AI/geo-doctor)';
 const TIMEOUT_MS = 12000;
+
+const UA_PROBES = [
+  ['Baiduspider', 'Mozilla/5.0 (compatible; Baiduspider/2.0; +http://www.baidu.com/search/spider.html)'],
+  ['Bytespider', 'Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; spider-feedback@bytedance.com)'],
+  ['OAI-SearchBot', 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot'],
+  ['PerplexityBot', 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)'],
+  ['GPTBot', 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.1; +https://openai.com/gptbot'],
+];
 
 const TRACKED_BOTS = [
   'Baiduspider', 'Bytespider', 'Googlebot', 'Bingbot',
@@ -18,14 +26,15 @@ const KEY_PAGE_RE = /\/(about|company|intro|brand|product|products|service|servi
 const KEY_TEXT_RE = /(关于|简介|品牌|产品|服务|方案|价格|报价|加盟|合作|联系|帮助|文档|常见问题)/;
 
 function parseArgs(argv) {
-  const opts = { target: null, maxPages: 8, out: null };
+  const opts = { target: null, maxPages: 8, out: null, probe: true };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--max-pages') opts.maxPages = Math.min(20, Math.max(1, Number(argv[++i]) || 8));
     else if (a === '--out') opts.out = argv[++i];
+    else if (a === '--no-probe') opts.probe = false;
     else if (a === '-v' || a === '--version') { console.log(VERSION); process.exit(0); }
     else if (a === '-h' || a === '--help') {
-      console.log('Usage: node scripts/inspect-site.mjs <domain-or-url> [--max-pages 8] [--out snapshot.json]');
+      console.log('Usage: node scripts/inspect-site.mjs <domain-or-url> [--max-pages 8] [--no-probe] [--out snapshot.json]');
       process.exit(0);
     } else if (!a.startsWith('-') && !opts.target) {
       opts.target = a;
@@ -41,7 +50,7 @@ function normalizeStartUrl(input) {
   return `https://${s.replace(/^\/+/, '')}`;
 }
 
-async function fetchWithRedirects(startUrl, maxRedirects = 6) {
+async function fetchWithRedirects(startUrl, maxRedirects = 6, ua = DEFAULT_UA) {
   let url = startUrl;
   const redirects = [];
   for (let i = 0; i <= maxRedirects; i++) {
@@ -53,7 +62,7 @@ async function fetchWithRedirects(startUrl, maxRedirects = 6) {
         redirect: 'manual',
         signal: ctrl.signal,
         headers: {
-          'User-Agent': DEFAULT_UA,
+          'User-Agent': ua,
           'Accept': 'text/html,application/xhtml+xml,text/plain,application/xml;q=0.9,*/*;q=0.8',
           'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
         },
@@ -295,9 +304,23 @@ async function run() {
   const homeParsed = parseHtmlPage(homeRes);
   const origin = new URL(homeParsed.finalUrl).origin;
 
-  const [robotsRes, llmsRes] = await Promise.all([
+  const [robotsRes, llmsRes, uaProbes] = await Promise.all([
     fetchWithRedirects(`${origin}/robots.txt`),
     fetchWithRedirects(`${origin}/llms.txt`),
+    opts.probe && homeRes.ok
+      ? Promise.all(UA_PROBES.map(async ([bot, ua]) => {
+          const r = await fetchWithRedirects(homeParsed.finalUrl, 4, ua);
+          const challenge = /cf-browser-verification|Just a moment|Checking your browser|安全验证|人机验证/i.test(r.body || '') && (r.body || '').length < 8000;
+          const blocked = !r.ok || [401, 403, 406, 429, 444, 451].includes(r.status) || challenge;
+          return {
+            bot,
+            status: r.status,
+            blockedByWaf: blocked,
+            challenge,
+            error: r.error || null,
+          };
+        }))
+      : Promise.resolve([]),
   ]);
 
   const robotsValid = robotsRes.ok && robotsRes.status === 200 && /user-agent:/i.test(robotsRes.body);
@@ -332,6 +355,7 @@ async function run() {
     input: opts.target,
     origin,
     fallbackNotes,
+    uaProbes,
     robots,
     sitemap: { url: sitemapTarget, found: sitemapUrls.length > 0, urlCount: sitemapUrls.length, sampleUrls: sitemapUrls.slice(0, 10) },
     llmsTxt: {
