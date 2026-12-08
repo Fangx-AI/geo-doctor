@@ -5,8 +5,8 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
-const VERSION = '3.1.0';
-const DEFAULT_UA = 'Mozilla/5.0 (compatible; GeoDoctor/3.1; +https://github.com/Fangx-AI/geo-doctor)';
+const VERSION = '3.2.0';
+const DEFAULT_UA = 'Mozilla/5.0 (compatible; GeoDoctor/3.2; +https://github.com/Fangx-AI/geo-doctor)';
 const TIMEOUT_MS = 12000;
 
 const UA_PROBES = [
@@ -50,12 +50,33 @@ function normalizeStartUrl(input) {
   return `https://${s.replace(/^\/+/, '')}`;
 }
 
+function decodeBody(buf, contentType) {
+  const bytes = new Uint8Array(buf);
+  const ctMatch = String(contentType || '').match(/charset=([^\s;]+)/i);
+  let charset = ctMatch ? ctMatch[1].replace(/["']/g, '').toLowerCase() : '';
+  if (!charset) {
+    const headAscii = new TextDecoder('latin1').decode(bytes.subarray(0, 1500));
+    const metaMatch = headAscii.match(/charset=["']?\s*([a-z0-9_-]+)/i);
+    if (metaMatch) charset = metaMatch[1].toLowerCase();
+  }
+  const useGb = /^gb(k|2312|18030)$/i.test(charset);
+  try {
+    return {
+      text: new TextDecoder(useGb ? 'gb18030' : 'utf-8', { fatal: false }).decode(bytes),
+      charset: useGb ? charset : (charset || 'utf-8'),
+    };
+  } catch {
+    return { text: new TextDecoder('utf-8', { fatal: false }).decode(bytes), charset: 'utf-8' };
+  }
+}
+
 async function fetchWithRedirects(startUrl, maxRedirects = 6, ua = DEFAULT_UA) {
   let url = startUrl;
   const redirects = [];
   for (let i = 0; i <= maxRedirects; i++) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+    const t0 = Date.now();
     try {
       const res = await fetch(url, {
         method: 'GET',
@@ -67,6 +88,7 @@ async function fetchWithRedirects(startUrl, maxRedirects = 6, ua = DEFAULT_UA) {
           'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
         },
       });
+      const ttfbMs = Date.now() - t0;
       clearTimeout(timer);
       const status = res.status;
       const loc = res.headers.get('location');
@@ -78,14 +100,15 @@ async function fetchWithRedirects(startUrl, maxRedirects = 6, ua = DEFAULT_UA) {
       }
       const contentType = res.headers.get('content-type') || '';
       const xRobotsTag = res.headers.get('x-robots-tag') || '';
-      const body = await res.text();
-      return { ok: true, status, finalUrl: url, redirects, contentType, xRobotsTag, body };
+      const buf = await res.arrayBuffer();
+      const { text: body, charset } = decodeBody(buf, contentType);
+      return { ok: true, status, ttfbMs, charset, finalUrl: url, redirects, contentType, xRobotsTag, body };
     } catch (err) {
       clearTimeout(timer);
-      return { ok: false, status: 0, finalUrl: url, redirects, error: err?.name === 'AbortError' ? 'timeout' : String(err?.message || err), body: '' };
+      return { ok: false, status: 0, ttfbMs: Date.now() - t0, charset: '', finalUrl: url, redirects, error: err?.name === 'AbortError' ? 'timeout' : String(err?.message || err), body: '' };
     }
   }
-  return { ok: false, status: 0, finalUrl: url, redirects, error: 'too-many-redirects', body: '' };
+  return { ok: false, status: 0, ttfbMs: 0, charset: '', finalUrl: url, redirects, error: 'too-many-redirects', body: '' };
 }
 
 function decodeEntities(str) {
@@ -171,6 +194,8 @@ function parseHtmlPage(res) {
 
   return {
     status: res.status,
+    ttfbMs: res.ttfbMs || 0,
+    charset: res.charset || 'utf-8',
     finalUrl: res.finalUrl,
     redirects: res.redirects,
     error: res.error || null,
@@ -304,9 +329,10 @@ async function run() {
   const homeParsed = parseHtmlPage(homeRes);
   const origin = new URL(homeParsed.finalUrl).origin;
 
-  const [robotsRes, llmsRes, uaProbes] = await Promise.all([
+  const [robotsRes, llmsRes, soft404Res, uaProbes] = await Promise.all([
     fetchWithRedirects(`${origin}/robots.txt`),
     fetchWithRedirects(`${origin}/llms.txt`),
+    fetchWithRedirects(`${origin}/__geo_doctor_not_found_404__`),
     opts.probe && homeRes.ok
       ? Promise.all(UA_PROBES.map(async ([bot, ua]) => {
           const r = await fetchWithRedirects(homeParsed.finalUrl, 4, ua);
@@ -355,6 +381,11 @@ async function run() {
     input: opts.target,
     origin,
     fallbackNotes,
+    soft404: {
+      detected: soft404Res.ok && soft404Res.status === 200 && /<html/i.test(soft404Res.body || ''),
+      status: soft404Res.status,
+      testUrl: `${origin}/__geo_doctor_not_found_404__`,
+    },
     uaProbes,
     robots,
     sitemap: { url: sitemapTarget, found: sitemapUrls.length > 0, urlCount: sitemapUrls.length, sampleUrls: sitemapUrls.slice(0, 10) },
