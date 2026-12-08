@@ -1,9 +1,9 @@
 ---
 name: geo-doctor
-description: 诊断企业官网在 AI 搜索与不执行 JavaScript 的爬虫视角下的真实可读性与 GEO 基础健康度。检查原始 HTML 抓取、JS 空壳/纯图切图、robots.txt、sitemap、实体事实完整度与 JSON-LD，输出带证据的 P0/P1/P2 官网整改清单与可直接复制的修复文案/代码。用户要求体检官网、做官网 GEO 诊断或查爬虫能不能读懂官网时使用；不承诺任何 AI 平台推荐，不负责外部媒体批量发文或竞品监控采样。
+description: 'Zero-dependency official website GEO audit & AI crawler diagnostics (官网 GEO 体检). Inspects non-JS raw HTML, SPA/image-heavy traps, 5-bot WAF probes (Baiduspider, Bytespider, OAI-SearchBot, PerplexityBot, GPTBot), GBK/TTFB/Soft-404, robots.txt, sitemap, llms.txt, and JSON-LD; runs a RAG blind-QA stress test and outputs a P0/P1/P2 action report plus an optional shareable geo-report.html. Does not promise AI platform rankings or handle external social posting.'
 license: MIT
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
 ---
 
 # geo-doctor：企业官网 GEO 深度体检
@@ -23,10 +23,10 @@ metadata:
 在当前技能目录下执行：
 
 ```bash
-node scripts/inspect-site.mjs <官网域名或URL> --max-pages 8 --out <输出路径>/snapshot.json
+node scripts/inspect-site.mjs <官网域名或URL> --max-pages 8 --out <输出路径>/snapshot.json --html <输出路径>/geo-report.html
 ```
 
-（若只需直接读取，可省略 `--out` 直接读取标准输出 JSON。）
+（若只需直接读取，可省略 `--out` 与 `--html` 直接读取标准输出 JSON；加上 `--html` 会同时生成一张可直接浏览器打开、截图分享的单文件高颜值体检卡片。）
 
 ### 第 2 步：按 4 维标准做深度体检
 
@@ -45,6 +45,12 @@ node scripts/inspect-site.mjs <官网域名或URL> --max-pages 8 --out <输出�
 - **P2 进阶优化（可选）**：如 `llms.txt`、核心业务 FAQ 区块、图片 `alt` 补全；
 - **官网改得了 vs 改不了**：客观说明修好官网只是建好官方权威底座，不等于 AI 必然推荐；
 - **实测抓取页面明细表**：列出本次实际抓到的页面 URL、状态、正文字数、JS 空壳/纯图标记。
+
+### 第 4 步（可选）：本地官网代码一键修复与复测闭环
+
+若当前工作区正是该官网的源代码仓库，交付体检报告后可主动询问用户：**「是否需要我直接把 P0/P1 修复项（如 `robots.txt`、`llms.txt`、`JSON-LD` 或首页实体定义段）写入当前项目代码？」**
+- 必须等待用户明确确认后再修改任何本地项目文件；
+- 改动上线或本地预览后，再次运行 `inspect-site.mjs` 并对比上次 `snapshot.json`，输出「已修复 / 仍存在 / 新增」验收对照表。
 
 ## 停止条件
 
