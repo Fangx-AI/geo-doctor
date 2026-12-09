@@ -1,20 +1,21 @@
 #!/usr/bin/env node
-// geo-doctor v3.0 · Zero-dependency official website crawler-view inspector (Node 18+)
+// geo-doctor v3.4 · Zero-dependency official website GEO & crawler-view inspector (Node 18+)
 // SPDX-License-Identifier: MIT
 
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
-const VERSION = '3.3.0';
-const DEFAULT_UA = 'Mozilla/5.0 (compatible; GeoDoctor/3.3; +https://github.com/Fangx-AI/geo-doctor)';
+const VERSION = '3.4.0';
+const DEFAULT_UA = 'Mozilla/5.0 (compatible; GeoDoctor/3.4; +https://github.com/Fangx-AI/geo-doctor)';
 const TIMEOUT_MS = 12000;
+const CONCURRENCY = 3;
 
 const UA_PROBES = [
-  ['Baiduspider', 'Mozilla/5.0 (compatible; Baiduspider/2.0; +http://www.baidu.com/search/spider.html)'],
-  ['Bytespider', 'Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; spider-feedback@bytedance.com)'],
-  ['OAI-SearchBot', 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot'],
-  ['PerplexityBot', 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)'],
-  ['GPTBot', 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.1; +https://openai.com/gptbot'],
+  ['Baiduspider', 'search', 'Mozilla/5.0 (compatible; Baiduspider/2.0; +http://www.baidu.com/search/spider.html)'],
+  ['Bytespider', 'search', 'Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; spider-feedback@bytedance.com)'],
+  ['OAI-SearchBot', 'search', 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot'],
+  ['PerplexityBot', 'search', 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)'],
+  ['GPTBot', 'training', 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.1; +https://openai.com/gptbot'],
 ];
 
 const TRACKED_BOTS = [
@@ -22,8 +23,17 @@ const TRACKED_BOTS = [
   'OAI-SearchBot', 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'Kimi-SearchBot',
 ];
 
-const KEY_PAGE_RE = /\/(about|company|intro|brand|product|products|service|services|solution|price|pricing|join|franchise|contact|help|faq|docs|news|guanyu|chanpin|jiameng|lianxi)/i;
-const KEY_TEXT_RE = /(关于|简介|品牌|产品|服务|方案|价格|报价|加盟|合作|联系|帮助|文档|常见问题)/;
+const SKIP_EXT_RE = /\.(jpg|jpeg|png|gif|webp|avif|ico|svg|pdf|zip|rar|7z|mp4|mp3|wav|webm|css|js|mjs|json|xml|gz|rss|atom|woff2?|ttf|eot)$/i;
+const TRACKING_PARAMS = new Set(['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'fbclid', 'gclid', 'spm', 'from', 'ref']);
+
+const BUCKET_RULES = [
+  { name: 'about', pathRe: /\/(about|company|intro|brand|team|story|guanyu|jianjie)/i, textRe: /(关于|简介|品牌|团队|我们)/ },
+  { name: 'product', pathRe: /\/(product|products|service|services|solution|solutions|feature|features|skills|database|atlas|map|wiki|guides|chanpin|fuwu|fangan)/i, textRe: /(产品|服务|方案|功能|资料库|地图|攻略|百科|Skill)/i },
+  { name: 'pricing', pathRe: /\/(price|pricing|plan|plans|join|franchise|buy|jiameng|baojia)/i, textRe: /(价格|定价|报价|套餐|加盟|合作|招商)/ },
+  { name: 'contact', pathRe: /\/(contact|support|lianxi)/i, textRe: /(联系|客服|咨询|地址)/ },
+  { name: 'docs_faq', pathRe: /\/(faq|help|docs|doc|guide|manual|question|wenti|bangzhu)/i, textRe: /(常见问题|FAQ|帮助|文档|指南)/i },
+  { name: 'news', pathRe: /\/(news|blog|journal|article|articles|post|posts|press|xinwen|dongtai|zixun)/i, textRe: /(新闻|动态|博客|日志|资讯|文章)/ },
+];
 
 function parseArgs(argv) {
   const opts = { target: null, maxPages: 8, out: null, html: null, probe: true };
@@ -51,6 +61,23 @@ function normalizeStartUrl(input) {
   return `https://${s.replace(/^\/+/, '')}`;
 }
 
+async function mapLimit(items, limit, fn) {
+  const results = new Array(items.length);
+  let idx = 0;
+  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (idx < items.length) {
+      const cur = idx++;
+      results[cur] = await fn(items[cur], cur);
+    }
+  });
+  await Promise.all(workers);
+  return results;
+}
+
+function sleep(ms) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
 function decodeBody(buf, contentType) {
   const bytes = new Uint8Array(buf);
   const ctMatch = String(contentType || '').match(/charset=([^\s;]+)/i);
@@ -71,7 +98,7 @@ function decodeBody(buf, contentType) {
   }
 }
 
-async function fetchWithRedirects(startUrl, maxRedirects = 6, ua = DEFAULT_UA) {
+async function fetchWithRedirectsOnce(startUrl, maxRedirects = 6, ua = DEFAULT_UA) {
   let url = startUrl;
   const redirects = [];
   for (let i = 0; i <= maxRedirects; i++) {
@@ -90,10 +117,11 @@ async function fetchWithRedirects(startUrl, maxRedirects = 6, ua = DEFAULT_UA) {
         },
       });
       const ttfbMs = Date.now() - t0;
-      clearTimeout(timer);
       const status = res.status;
       const loc = res.headers.get('location');
       if (status >= 300 && status < 400 && loc) {
+        try { await res.body?.cancel(); } catch {}
+        clearTimeout(timer);
         const nextUrl = new URL(loc, url).href;
         redirects.push({ status, from: url, to: nextUrl });
         url = nextUrl;
@@ -102,14 +130,33 @@ async function fetchWithRedirects(startUrl, maxRedirects = 6, ua = DEFAULT_UA) {
       const contentType = res.headers.get('content-type') || '';
       const xRobotsTag = res.headers.get('x-robots-tag') || '';
       const buf = await res.arrayBuffer();
+      clearTimeout(timer);
       const { text: body, charset } = decodeBody(buf, contentType);
       return { ok: true, status, ttfbMs, charset, finalUrl: url, redirects, contentType, xRobotsTag, body };
     } catch (err) {
       clearTimeout(timer);
-      return { ok: false, status: 0, ttfbMs: Date.now() - t0, charset: '', finalUrl: url, redirects, error: err?.name === 'AbortError' ? 'timeout' : String(err?.message || err), body: '' };
+      return {
+        ok: false,
+        status: 0,
+        ttfbMs: Date.now() - t0,
+        charset: '',
+        finalUrl: url,
+        redirects,
+        error: err?.name === 'AbortError' ? 'timeout' : String(err?.message || err),
+        body: '',
+      };
     }
   }
   return { ok: false, status: 0, ttfbMs: 0, charset: '', finalUrl: url, redirects, error: 'too-many-redirects', body: '' };
+}
+
+async function fetchWithRedirects(startUrl, maxRedirects = 6, ua = DEFAULT_UA, retries = 1) {
+  let res = await fetchWithRedirectsOnce(startUrl, maxRedirects, ua);
+  for (let attempt = 0; attempt < retries && !res.ok; attempt++) {
+    await sleep(400);
+    res = await fetchWithRedirectsOnce(startUrl, maxRedirects, ua);
+  }
+  return res;
 }
 
 function decodeEntities(str) {
@@ -129,11 +176,42 @@ function stripTags(html) {
 }
 
 function extractMeta(html, nameOrProp) {
-  const re = new RegExp(`<meta[^>]+(?:name|property)=["']${nameOrProp}["'][^>]*>`, 'i');
+  const escaped = nameOrProp.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(`<meta[^>]+(?:name|property)=["']${escaped}["'][^>]*>`, 'i');
   const m = html.match(re);
   if (!m) return '';
   const c = m[0].match(/content=["']([^"']*)["']/i);
   return c ? decodeEntities(c[1]).trim() : '';
+}
+
+function flattenJsonLdItems(parsed) {
+  const out = [];
+  const walk = (node) => {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) {
+      for (const x of node) walk(x);
+      return;
+    }
+    if (Array.isArray(node['@graph'])) {
+      for (const g of node['@graph']) walk(g);
+      if (node['@type']) {
+        const clone = { ...node };
+        delete clone['@graph'];
+        out.push(clone);
+      }
+      return;
+    }
+    out.push(node);
+  };
+  walk(parsed);
+  return out;
+}
+
+function toStringArray(v) {
+  if (!v) return [];
+  if (Array.isArray(v)) return v.map((x) => String(x || '').trim()).filter(Boolean);
+  const s = String(v).trim();
+  return s ? [s] : [];
 }
 
 function parseHtmlPage(res) {
@@ -148,17 +226,43 @@ function parseHtmlPage(res) {
   const canonical = canonMatch ? ((canonMatch[0].match(/href=["']([^"']+)["']/i) || [])[1] || '') : '';
 
   const jsonLd = [];
+  const sameAsSet = new Set();
+  let ldPublished = '';
+  let ldModified = '';
+
   for (const m of html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     try {
       const parsed = JSON.parse(m[1].trim());
-      const items = Array.isArray(parsed) ? parsed : [parsed];
+      const items = flattenJsonLdItems(parsed);
       for (const it of items) {
-        jsonLd.push({ type: it['@type'] || 'Unknown', name: it.name || '', rawPreview: JSON.stringify(it).slice(0, 300) });
+        const rawType = it['@type'];
+        const type = Array.isArray(rawType) ? rawType.join(',') : (rawType || 'Unknown');
+        const sameAs = toStringArray(it.sameAs).slice(0, 8);
+        for (const s of sameAs) sameAsSet.add(s);
+        if (!ldPublished && it.datePublished) ldPublished = String(it.datePublished).trim();
+        if (!ldModified && it.dateModified) ldModified = String(it.dateModified).trim();
+        const entry = {
+          type,
+          name: typeof it.name === 'string' ? decodeEntities(it.name).trim() : '',
+        };
+        const altNames = toStringArray(it.alternateName).slice(0, 4);
+        if (altNames.length) entry.alternateName = altNames;
+        if (sameAs.length) entry.sameAs = sameAs;
+        if (it.dateModified) entry.dateModified = String(it.dateModified).trim();
+        else if (it.datePublished) entry.datePublished = String(it.datePublished).trim();
+        entry.rawPreview = JSON.stringify(it).slice(0, 300);
+        jsonLd.push(entry);
       }
     } catch {
-      jsonLd.push({ type: 'InvalidJSON', rawPreview: m[1].trim().slice(0, 120) });
+      jsonLd.push({ type: 'InvalidJSON', name: '', rawPreview: m[1].trim().slice(0, 120) });
     }
   }
+
+  const timeTagMatch = html.match(/<time[^>]+datetime=["']([^"']+)["']/i);
+  const dates = {
+    published: ldPublished || extractMeta(html, 'article:published_time') || (timeTagMatch ? timeTagMatch[1].trim() : '') || '',
+    modified: ldModified || extractMeta(html, 'article:modified_time') || extractMeta(html, 'og:updated_time') || '',
+  };
 
   const h1 = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi)].map((m) => stripTags(m[1])).filter(Boolean).slice(0, 5);
   const h2 = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gi)].map((m) => stripTags(m[1])).filter(Boolean).slice(0, 12);
@@ -168,19 +272,46 @@ function parseHtmlPage(res) {
   const imgWithAlt = imgMatches.filter((m) => /alt=["'][^"']+["']/i.test(m[0])).length;
   const scriptCount = (html.match(/<script\b/gi) || []).length;
 
-  const cleaned = html
+  const baseCleaned = html
+    .replace(/<head\b[\s\S]*?<\/head>/gi, ' ')
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
     .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, ' ')
     .replace(/<svg\b[\s\S]*?<\/svg>/gi, ' ');
-  const visibleText = stripTags(cleaned);
-  const visibleChars = visibleText.replace(/\s+/g, '').length;
+
+  const footerMatches = [...baseCleaned.matchAll(/<footer\b[\s\S]*?<\/footer>/gi)];
+  const footerExtracted = footerMatches.map((m) => stripTags(m[0])).filter(Boolean).join(' | ');
+
+  const fullVisibleText = stripTags(baseCleaned);
+  const visibleChars = fullVisibleText.replace(/\s+/g, '').length;
+
+  // Prefer main body without <nav> noise when enough body content remains
+  const noNavHtml = baseCleaned
+    .replace(/<nav\b[\s\S]*?<\/nav>/gi, ' ')
+    .replace(/<footer\b[\s\S]*?<\/footer>/gi, ' ');
+  const noNavText = stripTags(noNavHtml);
+  const primaryText = noNavText.replace(/\s+/g, '').length >= 120 ? noNavText : fullVisibleText;
+  const visibleTextPreview = primaryText.slice(0, 2400);
+
+  let footerTextPreview = footerExtracted.slice(0, 600);
+  if (!footerTextPreview && fullVisibleText.length > 2400) {
+    footerTextPreview = fullVisibleText.slice(-500);
+  }
 
   const hasEmptyMount = /<div[^>]+id=["'](app|root|__next|__nuxt)["'][^>]*>\s*<\/div>/i.test(html);
-  const jsShell = res.status >= 200 && res.status < 300 && (hasEmptyMount || (visibleChars < 120 && scriptCount >= 3));
+  const jsShell = res.status >= 200 && res.status < 300 && visibleChars < 120 && (hasEmptyMount || scriptCount >= 3);
   const jsChallenge = /cf-browser-verification|Just a moment|Checking your browser|安全验证|人机验证/i.test(html) && visibleChars < 300;
   const imageHeavy = res.status >= 200 && res.status < 300 && !jsShell && imgCount >= 6 && visibleChars < 250;
+
+  const citability = {
+    h2Count: h2.length,
+    hasTable: /<table\b/i.test(baseCleaned),
+    hasList: /<(ul|ol)\b/i.test(noNavHtml),
+    hasFaqSchema: jsonLd.some((j) => /FAQPage/i.test(j.type)),
+    hasSameAs: sameAsSet.size > 0,
+    hasDateSignal: Boolean(dates.published || dates.modified),
+  };
 
   const links = [];
   for (const m of html.matchAll(/<a\b[^>]+href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
@@ -215,8 +346,11 @@ function parseHtmlPage(res) {
     visibleChars,
     h1,
     h2,
+    dates,
+    citability,
     jsonLd,
-    visibleTextPreview: visibleText.slice(0, 2200),
+    visibleTextPreview,
+    footerTextPreview,
     links,
   };
 }
@@ -244,22 +378,36 @@ function parseRobots(text) {
     }
   }
 
-  const checkBot = (bot) => {
+  const getActiveRules = (bot) => {
     const lower = bot.toLowerCase();
     const matched = groups.filter((g) => g.agents.includes(lower));
     const active = matched.length ? matched : groups.filter((g) => g.agents.includes('*'));
-    if (!active.length) return 'allowed (no matching rule)';
-    const rules = active.flatMap((g) => g.rules);
-    if (rules.some((r) => !r.allow && r.path === '/')) {
-      if (rules.some((r) => r.allow && r.path === '/')) return 'mixed (Disallow:/ + Allow:/)';
-      return 'blocked (Disallow: /)';
+    return active.flatMap((g) => g.rules);
+  };
+
+  const checkBot = (bot) => {
+    const rules = getActiveRules(bot);
+    if (!rules.length) return 'allowed (no matching rule)';
+    const disallowsAll = rules.some((r) => !r.allow && (r.path === '/' || r.path === '/*'));
+    const allowsRoot = rules.some((r) => r.allow && (r.path === '/' || r.path === '/*'));
+    if (disallowsAll) {
+      return allowsRoot ? 'mixed (Disallow:/ + Allow:/)' : 'blocked (Disallow: /)';
     }
+    const partialDisallows = rules.filter((r) => !r.allow && r.path && r.path !== '/');
+    if (partialDisallows.length) return `allowed (${partialDisallows.length} path rules)`;
     return 'allowed';
   };
 
   const botStatus = {};
   for (const b of ['*', ...TRACKED_BOTS]) botStatus[b] = checkBot(b);
-  return { sitemaps, botStatus, rawPreview: String(text || '').slice(0, 1200) };
+
+  const disallowedPaths = [...new Set(
+    getActiveRules('*')
+      .filter((r) => !r.allow && r.path)
+      .map((r) => r.path)
+  )].slice(0, 12);
+
+  return { sitemaps, botStatus, disallowedPaths, rawPreview: String(text || '').slice(0, 1200) };
 }
 
 function sameSiteHost(a, b) {
@@ -267,43 +415,147 @@ function sameSiteHost(a, b) {
   return stripWww(a) === stripWww(b);
 }
 
+function normalizeCandidateUrl(rawUrl) {
+  const u = new URL(rawUrl);
+  u.hash = '';
+  for (const key of [...u.searchParams.keys()]) {
+    if (TRACKING_PARAMS.has(key.toLowerCase())) u.searchParams.delete(key);
+  }
+  const cleanSearch = u.searchParams.toString();
+  const full = u.origin + u.pathname + (cleanSearch ? `?${cleanSearch}` : '');
+  const norm = full.replace(/\/$/, '');
+  return { url: full, norm, pathname: u.pathname, hostname: u.hostname };
+}
+
+function classifyBucket(pathname, text) {
+  for (const b of BUCKET_RULES) {
+    if (b.pathRe.test(pathname) || (text && b.textRe.test(text))) return b.name;
+  }
+  return 'other';
+}
+
 function selectKeyUrls(homePage, sitemapUrls, maxPages) {
+  const limit = Math.max(0, maxPages - 1);
+  if (limit === 0) return [];
   const homeHost = new URL(homePage.finalUrl).hostname;
-  const seen = new Set([homePage.finalUrl.replace(/\/$/, '')]);
+  const seen = new Set([normalizeCandidateUrl(homePage.finalUrl).norm]);
   const candidates = [];
 
-  for (const l of homePage.links || []) {
+  const addCandidate = (rawUrl, text, fromSitemap) => {
     try {
-      const u = new URL(l.url);
-      if (!sameSiteHost(u.hostname, homeHost)) continue;
-      if (/\.(jpg|jpeg|png|gif|webp|svg|pdf|zip|mp4|css|js)$/i.test(u.pathname)) continue;
-      const norm = (u.origin + u.pathname).replace(/\/$/, '');
-      if (seen.has(norm)) continue;
-      seen.add(norm);
-      const score = (KEY_PAGE_RE.test(u.pathname) ? 3 : 0) + (KEY_TEXT_RE.test(l.text) ? 3 : 0) + (u.pathname.split('/').filter(Boolean).length <= 2 ? 1 : 0);
-      candidates.push({ url: u.origin + u.pathname, text: l.text, score });
+      const c = normalizeCandidateUrl(rawUrl);
+      if (!sameSiteHost(c.hostname, homeHost)) return;
+      if (SKIP_EXT_RE.test(c.pathname)) return;
+      if (seen.has(c.norm)) return;
+      seen.add(c.norm);
+      const bucket = classifyBucket(c.pathname, fromSitemap ? '' : text);
+      const depth = c.pathname.split('/').filter(Boolean).length;
+      const isCore = bucket !== 'other' && bucket !== 'news';
+      const score = (isCore ? 5 : bucket === 'news' ? 2 : 1)
+        + (!fromSitemap && text ? 1 : 0)
+        + (depth <= 2 ? 1 : 0);
+      candidates.push({ url: c.url, text, bucket, score });
     } catch {}
+  };
+
+  for (const l of homePage.links || []) addCandidate(l.url, l.text, false);
+  for (const su of sitemapUrls) addCandidate(su, '(sitemap)', true);
+
+  // Group by bucket and sort within each bucket
+  const byBucket = new Map();
+  for (const c of candidates) {
+    if (!byBucket.has(c.bucket)) byBucket.set(c.bucket, []);
+    byBucket.get(c.bucket).push(c);
+  }
+  for (const arr of byBucket.values()) arr.sort((a, b) => b.score - a.score);
+
+  const selected = [];
+  const coreOrder = ['about', 'product', 'pricing', 'contact', 'docs_faq'];
+
+  // Pass 1: take 1 top page from each core bucket first for balanced GEO coverage
+  for (const b of coreOrder) {
+    const arr = byBucket.get(b);
+    if (arr?.length && selected.length < limit) selected.push(arr.shift());
+  }
+  // Pass 2: take up to 1 more from each core bucket
+  for (const b of coreOrder) {
+    const arr = byBucket.get(b);
+    if (arr?.length && selected.length < limit) selected.push(arr.shift());
+  }
+  // Pass 3: allow up to 2 news/article pages + other pages
+  const newsArr = byBucket.get('news') || [];
+  let newsTaken = 0;
+  while (newsArr.length && newsTaken < 2 && selected.length < limit) {
+    selected.push(newsArr.shift());
+    newsTaken++;
+  }
+  // Pass 4: fill remaining slots from other -> core -> news
+  const leftovers = [
+    ...(byBucket.get('other') || []),
+    ...coreOrder.flatMap((b) => byBucket.get(b) || []),
+    ...newsArr,
+  ];
+  for (const c of leftovers) {
+    if (selected.length >= limit) break;
+    selected.push(c);
+  }
+  return selected;
+}
+
+async function fetchSitemapUrls(sitemapTarget) {
+  const sitemapRes = await fetchWithRedirects(sitemapTarget);
+  if (!sitemapRes.ok || sitemapRes.status !== 200 || !/<loc>/i.test(sitemapRes.body)) {
+    return { url: sitemapTarget, found: false, isIndex: false, childSitemaps: [], urlCount: 0, sampleUrls: [] };
+  }
+  const locs = [];
+  for (const m of sitemapRes.body.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)) {
+    locs.push(decodeEntities(m[1].trim()));
+    if (locs.length >= 60) break;
   }
 
-  for (const su of sitemapUrls) {
-    try {
-      const u = new URL(su);
-      if (!sameSiteHost(u.hostname, homeHost)) continue;
-      const norm = (u.origin + u.pathname).replace(/\/$/, '');
-      if (seen.has(norm)) continue;
-      seen.add(norm);
-      const score = KEY_PAGE_RE.test(u.pathname) ? 4 : 1;
-      candidates.push({ url: u.origin + u.pathname, text: '(sitemap)', score });
-    } catch {}
+  const isIndex = /<sitemapindex\b/i.test(sitemapRes.body) || (locs.length > 0 && locs.every((u) => /\.xml(\.gz)?(\?|$)/i.test(u)));
+  if (!isIndex) {
+    const pageUrls = locs.filter((u) => !SKIP_EXT_RE.test(new URL(u).pathname)).slice(0, 50);
+    return { url: sitemapTarget, found: pageUrls.length > 0, isIndex: false, childSitemaps: [], urlCount: pageUrls.length, sampleUrls: pageUrls.slice(0, 10), allUrls: pageUrls };
   }
 
-  candidates.sort((a, b) => b.score - a.score);
-  return candidates.slice(0, Math.max(0, maxPages - 1));
+  // Prioritize default/page/Chinese child sitemaps and expand up to 3
+  const childCandidates = locs
+    .filter((u) => /\.xml(\?|$)/i.test(u))
+    .sort((a, b) => {
+      const score = (u) => (/(page|zh|cn|sitemap[-_]?0|sitemap1)/i.test(u) ? 2 : 0) + (/(post|news)/i.test(u) ? 1 : 0);
+      return score(b) - score(a);
+    })
+    .slice(0, 3);
+
+  const expandedUrls = [];
+  await mapLimit(childCandidates, CONCURRENCY, async (childUrl) => {
+    const r = await fetchWithRedirects(childUrl);
+    if (!r.ok || r.status !== 200 || !/<loc>/i.test(r.body)) return;
+    for (const m of r.body.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)) {
+      const u = decodeEntities(m[1].trim());
+      try {
+        if (!SKIP_EXT_RE.test(new URL(u).pathname)) expandedUrls.push(u);
+      } catch {}
+      if (expandedUrls.length >= 80) break;
+    }
+  });
+
+  const uniqueUrls = [...new Set(expandedUrls)].slice(0, 50);
+  return {
+    url: sitemapTarget,
+    found: uniqueUrls.length > 0 || childCandidates.length > 0,
+    isIndex: true,
+    childSitemaps: locs.slice(0, 8),
+    urlCount: uniqueUrls.length,
+    sampleUrls: uniqueUrls.slice(0, 10),
+    allUrls: uniqueUrls,
+  };
 }
 
 async function run() {
   const opts = parseArgs(process.argv.slice(2));
-  let startUrl = normalizeStartUrl(opts.target);
+  const startUrl = normalizeStartUrl(opts.target);
 
   let homeRes = await fetchWithRedirects(startUrl);
   const fallbackNotes = [];
@@ -330,48 +582,47 @@ async function run() {
   const homeParsed = parseHtmlPage(homeRes);
   const origin = new URL(homeParsed.finalUrl).origin;
 
-  const [robotsRes, llmsRes, soft404Res, uaProbes] = await Promise.all([
+  const [robotsRes, llmsRes, soft404Res] = await Promise.all([
     fetchWithRedirects(`${origin}/robots.txt`),
     fetchWithRedirects(`${origin}/llms.txt`),
     fetchWithRedirects(`${origin}/__geo_doctor_not_found_404__`),
-    opts.probe && homeRes.ok
-      ? Promise.all(UA_PROBES.map(async ([bot, ua]) => {
-          const r = await fetchWithRedirects(homeParsed.finalUrl, 4, ua);
-          const challenge = /cf-browser-verification|Just a moment|Checking your browser|安全验证|人机验证/i.test(r.body || '') && (r.body || '').length < 8000;
-          const blocked = !r.ok || [401, 403, 406, 429, 444, 451].includes(r.status) || challenge;
-          return {
-            bot,
-            status: r.status,
-            blockedByWaf: blocked,
-            challenge,
-            error: r.error || null,
-          };
-        }))
-      : Promise.resolve([]),
   ]);
+
+  const uaProbes = opts.probe && homeRes.ok
+    ? await mapLimit(UA_PROBES, CONCURRENCY, async ([bot, botType, ua]) => {
+        const r = await fetchWithRedirects(homeParsed.finalUrl, 4, ua);
+        const challenge = r.ok && /cf-browser-verification|Just a moment|Checking your browser|安全验证|人机验证/i.test(r.body || '') && (r.body || '').length < 8000;
+        const networkError = !r.ok;
+        const blockedByWaf = r.ok && ([401, 403, 406, 429, 444, 451].includes(r.status) || challenge);
+        return {
+          bot,
+          botType,
+          status: r.status,
+          blockedByWaf,
+          networkError,
+          challenge,
+          error: r.error || null,
+        };
+      })
+    : [];
 
   const robotsValid = robotsRes.ok && robotsRes.status === 200 && /user-agent:/i.test(robotsRes.body);
   const robots = robotsValid
     ? { found: true, status: robotsRes.status, ...parseRobots(robotsRes.body) }
-    : { found: false, status: robotsRes.status, error: robotsRes.error || 'missing-or-invalid', sitemaps: [], botStatus: {} };
+    : { found: false, status: robotsRes.status, error: robotsRes.error || 'missing-or-invalid', sitemaps: [], botStatus: {}, disallowedPaths: [] };
 
-  const sitemapTarget = robots.sitemaps[0] || `${origin}/sitemap.xml`;
-  const sitemapRes = await fetchWithRedirects(sitemapTarget);
-  const sitemapUrls = [];
-  if (sitemapRes.ok && sitemapRes.status === 200 && /<loc>/i.test(sitemapRes.body)) {
-    for (const m of sitemapRes.body.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)) {
-      sitemapUrls.push(decodeEntities(m[1].trim()));
-      if (sitemapUrls.length >= 50) break;
-    }
-  }
+  const xmlSitemap = robots.sitemaps.find((u) => !/llms\.txt$/i.test(u)) || `${origin}/sitemap.xml`;
+  const sitemapData = await fetchSitemapUrls(xmlSitemap);
+  const sitemapUrls = sitemapData.allUrls || [];
+  delete sitemapData.allUrls;
 
   const nextTargets = homeRes.ok ? selectKeyUrls(homeParsed, sitemapUrls, opts.maxPages) : [];
-  const subPages = await Promise.all(nextTargets.map(async (t) => {
+  const subPages = await mapLimit(nextTargets, CONCURRENCY, async (t) => {
     const r = await fetchWithRedirects(t.url);
     const p = parseHtmlPage(r);
     delete p.links;
-    return { discoveredFrom: t.text, ...p };
-  }));
+    return { discoveredFrom: t.text, bucket: t.bucket, ...p };
+  });
 
   const homeSummary = { ...homeParsed, internalLinkCount: homeParsed.links.length };
   delete homeSummary.links;
@@ -389,13 +640,14 @@ async function run() {
     },
     uaProbes,
     robots,
-    sitemap: { url: sitemapTarget, found: sitemapUrls.length > 0, urlCount: sitemapUrls.length, sampleUrls: sitemapUrls.slice(0, 10) },
+    sitemap: sitemapData,
     llmsTxt: {
       found: llmsRes.ok && llmsRes.status === 200 && !/<html/i.test(llmsRes.body) && llmsRes.body.trim().length > 20,
       status: llmsRes.status,
+      error: llmsRes.ok ? null : (llmsRes.error || 'network-error'),
       preview: llmsRes.ok && llmsRes.status === 200 && !/<html/i.test(llmsRes.body) ? llmsRes.body.slice(0, 600) : '',
     },
-    pages: [{ discoveredFrom: '(homepage)', ...homeSummary }, ...subPages],
+    pages: [{ discoveredFrom: '(homepage)', bucket: 'homepage', ...homeSummary }, ...subPages],
   };
 
   const json = JSON.stringify(snapshot, null, 2);
@@ -421,15 +673,27 @@ function escHtml(s) {
 function renderHtmlReport(s) {
   const okPages = s.pages.filter((p) => p.status >= 200 && p.status < 300);
   const avgTtfb = okPages.length ? Math.round(okPages.reduce((a, b) => a + (b.ttfbMs || 0), 0) / okPages.length) : 0;
-  const wafPassed = (s.uaProbes || []).filter((u) => !u.blockedByWaf).length;
-  const wafTotal = (s.uaProbes || []).length;
-  const jsonLdPages = s.pages.filter((p) => (p.jsonLd || []).length > 0).length;
+  const searchProbes = (s.uaProbes || []).filter((u) => u.botType !== 'training');
+  const wafPassed = searchProbes.filter((u) => !u.blockedByWaf && !u.networkError).length;
+  const wafTotal = searchProbes.length;
+  const jsonLdPages = s.pages.filter((p) => (p.jsonLd || []).some((j) => j.type !== 'InvalidJSON')).length;
 
   const alerts = [];
-  if (s.pages[0]?.jsShell) alerts.push({ level: 'P0', text: `首页疑似 SPA / JS 空壳（原始可见字数仅 ${s.pages[0].visibleChars} 字），不执行 JS 的 AI 爬虫几乎读不到内容。` });
-  if (s.pages[0]?.imageHeavy) alerts.push({ level: 'P0', text: `首页为纯图切图站（${s.pages[0].imgCount} 张图，仅 ${s.pages[0].visibleChars} 字），AI 无法直接读取海报图片内的文字。` });
+  for (const p of s.pages) {
+    const label = p.bucket === 'homepage' ? '首页' : `内页 ${p.finalUrl}`;
+    if (p.jsShell) alerts.push({ level: 'P0', text: `${label} 疑似 SPA / JS 空壳（原始可见字数仅 ${p.visibleChars} 字），不执行 JS 的 AI 爬虫几乎读不到内容。` });
+    if (p.imageHeavy) alerts.push({ level: 'P0', text: `${label} 为纯图切图页（${p.imgCount} 张图，仅 ${p.visibleChars} 字），AI 无法直接读取海报图片内的文字。` });
+    if (p.noindex) alerts.push({ level: 'P0', text: `${label} 存在 noindex 标记，搜索与 AI 索引爬虫会跳过收录。` });
+    if (p.jsChallenge) alerts.push({ level: 'P0', text: `${label} 触发了 JS 人机验证拦截，爬虫无法获取正文。` });
+  }
   for (const u of s.uaProbes || []) {
-    if (u.blockedByWaf) alerts.push({ level: 'P0', text: `${u.bot} 被服务器/WAF 拦截（HTTP ${u.status || 'timeout'}），AI 爬虫无法抓取首页。` });
+    if (u.blockedByWaf && u.botType !== 'training') {
+      alerts.push({ level: 'P0', text: `搜索/RAG 爬虫 ${u.bot} 被服务器/WAF 拦截（HTTP ${u.status}），会影响对应 AI 联网检索抓取（海外站屏蔽国内爬虫可按目标市场豁免）。` });
+    } else if (u.blockedByWaf && u.botType === 'training') {
+      alerts.push({ level: 'P2', text: `训练爬虫 ${u.bot} 被拦截（HTTP ${u.status}）：属于训练策略选择，不计入 P0 阻断。` });
+    } else if (u.networkError) {
+      alerts.push({ level: 'P1', text: `${u.bot} 探测出现网络超时/抖动（${u.error || 'network-error'}），不直接判定为 WAF 拦截，建议复测确认。` });
+    }
   }
   for (const n of s.fallbackNotes || []) alerts.push({ level: 'P1', text: n });
   if (s.soft404?.detected) alerts.push({ level: 'P1', text: `存在假 200（Soft-404）：不存在路径返回 HTTP 200 HTML，容易导致爬虫抓取大量重复页面。` });
@@ -437,12 +701,17 @@ function renderHtmlReport(s) {
   if (!s.robots?.found) alerts.push({ level: 'P1', text: `未检测到有效 robots.txt 文件。` });
   if (!s.sitemap?.found) alerts.push({ level: 'P1', text: `未检测到有效 sitemap.xml，影响核心业务页发现效率。` });
   if (jsonLdPages === 0) alerts.push({ level: 'P1', text: `抓取页面均未配置 JSON-LD 结构化数据（Organization / Product / FAQPage）。` });
-  if (!s.llmsTxt?.found) alerts.push({ level: 'P2', text: `未配置 /llms.txt（推荐为 AI/科技/B2B 站点补充）。` });
+  const anySameAs = s.pages.some((p) => p.citability?.hasSameAs);
+  if (jsonLdPages > 0 && !anySameAs) alerts.push({ level: 'P1', text: `已配置 JSON-LD，但未声明 sameAs 跨平台官方账号绑定，建议补全以增强 AI 实体消歧。` });
+  const anyDate = s.pages.some((p) => p.citability?.hasDateSignal);
+  if (!anyDate) alerts.push({ level: 'P2', text: `未检测到 datePublished / dateModified 时效信号，价格/产品/攻略页建议补充明确更新时间。` });
+  if (!s.llmsTxt?.found && !s.llmsTxt?.error) alerts.push({ level: 'P2', text: `未配置 /llms.txt（推荐为 AI/科技/B2B/资料站补充）。` });
 
   const botPills = (s.uaProbes || []).map((u) => {
-    const cls = u.blockedByWaf ? 'pill-bad' : 'pill-ok';
-    const icon = u.blockedByWaf ? '✕' : '✓';
-    return `<span class="pill ${cls}">${icon} ${escHtml(u.bot)} · ${u.status || 'ERR'}</span>`;
+    const cls = u.blockedByWaf ? (u.botType === 'training' ? 'pill-warn' : 'pill-bad') : u.networkError ? 'pill-warn' : 'pill-ok';
+    const icon = u.blockedByWaf ? '✕' : u.networkError ? '!' : '✓';
+    const tag = u.botType === 'training' ? ' [训练]' : '';
+    return `<span class="pill ${cls}">${icon} ${escHtml(u.bot)}${tag} · ${u.status || 'NET_ERR'}</span>`;
   }).join('');
 
   const alertHtml = alerts.length
@@ -455,7 +724,9 @@ function renderHtmlReport(s) {
     if (p.jsShell) flags.push('<span class="tag tag-red">JS空壳</span>');
     if (p.imageHeavy) flags.push('<span class="tag tag-red">纯图切图</span>');
     if (p.noindex) flags.push('<span class="tag tag-red">noindex</span>');
+    if (p.jsChallenge) flags.push('<span class="tag tag-red">人机拦截</span>');
     if ((p.jsonLd || []).length) flags.push(`<span class="tag tag-green">JSON-LD (${p.jsonLd.length})</span>`);
+    if (p.citability?.hasDateSignal) flags.push('<span class="tag tag-blue">含时效</span>');
     if (!flags.length) flags.push('<span class="tag tag-muted">标准HTML</span>');
     return `<tr>
       <td><div class="url">${escHtml(p.finalUrl)}</div><div class="sub">${escHtml(p.title || '(无标题)')}</div></td>
@@ -488,7 +759,7 @@ function renderHtmlReport(s) {
   .card h2{margin:0 0 14px;font-size:16px}
   .pills{display:flex;flex-wrap:wrap;gap:8px}
   .pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600}
-  .pill-ok{background:var(--ok-bg);color:var(--ok)} .pill-bad{background:var(--bad-bg);color:var(--bad)}
+  .pill-ok{background:var(--ok-bg);color:var(--ok)} .pill-bad{background:var(--bad-bg);color:var(--bad)} .pill-warn{background:var(--warn-bg);color:var(--warn)}
   .alert{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:10px;margin-bottom:8px;font-size:13px}
   .alert-p0{background:var(--bad-bg);color:#7f1d1d} .alert-p1{background:var(--warn-bg);color:#78350f} .alert-p2{background:var(--blue-bg);color:#1e3a8a} .alert-ok{background:var(--ok-bg);color:#14532d}
   .badge{padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700;flex-shrink:0}
@@ -496,7 +767,7 @@ function renderHtmlReport(s) {
   table{width:100%;border-collapse:collapse;font-size:13px} th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
   th{color:var(--muted);font-weight:600;font-size:12px} .url{font-weight:600;word-break:break-all} .sub{color:var(--muted);font-size:12px}
   .tag{display:inline-block;padding:2px 6px;border-radius:5px;font-size:11px;font-weight:600;margin-right:4px}
-  .tag-red{background:var(--bad-bg);color:var(--bad)} .tag-green{background:var(--ok-bg);color:var(--ok)} .tag-muted{background:#f1f5f9;color:var(--muted)}
+  .tag-red{background:var(--bad-bg);color:var(--bad)} .tag-green{background:var(--ok-bg);color:var(--ok)} .tag-blue{background:var(--blue-bg);color:var(--blue)} .tag-muted{background:#f1f5f9;color:var(--muted)}
   .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
   @media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
@@ -509,12 +780,12 @@ function renderHtmlReport(s) {
   </div>
   <div class="grid">
     <div class="kpi"><div class="label">成功抓取页面</div><div class="val">${okPages.length} / ${s.pages.length}</div></div>
-    <div class="kpi"><div class="label">5 大爬虫 WAF 放行</div><div class="val">${wafPassed} / ${wafTotal}</div></div>
+    <div class="kpi"><div class="label">搜索/RAG 爬虫放行</div><div class="val">${wafPassed} / ${wafTotal}</div></div>
     <div class="kpi"><div class="label">平均响应 TTFB</div><div class="val">${avgTtfb} ms</div></div>
     <div class="kpi"><div class="label">结构化 JSON-LD 页</div><div class="val">${jsonLdPages} / ${s.pages.length}</div></div>
   </div>
   <div class="card">
-    <h2>5 大搜索 / AI 爬虫首页 WAF 实测</h2>
+    <h2>搜索 / RAG 与训练爬虫首页实测</h2>
     <div class="pills">${botPills || '<span class="tag tag-muted">已跳过探针</span>'}</div>
   </div>
   <div class="card">
