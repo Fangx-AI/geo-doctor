@@ -405,7 +405,9 @@ function parseRobots(text) {
     const disallowsAll = rules.some((r) => !r.allow && (r.path === '/' || r.path === '/*'));
     const allowsRoot = rules.some((r) => r.allow && (r.path === '/' || r.path === '/*'));
     if (disallowsAll) {
-      return allowsRoot ? 'mixed (Disallow:/ + Allow:/)' : 'blocked (Disallow: /)';
+      if (allowsRoot) return 'mixed (Disallow:/ + Allow:/)';
+      if (rules.some((r) => r.allow && r.path)) return 'mixed (path exceptions)';
+      return 'blocked (Disallow: /)';
     }
     const partialDisallows = rules.filter((r) => !r.allow && r.path && r.path !== '/');
     if (partialDisallows.length) return `allowed (${partialDisallows.length} path rules)`;
@@ -712,7 +714,18 @@ function renderHtmlReport(s) {
   for (const n of s.fallbackNotes || []) alerts.push({ level: 'P1', text: n });
   if (s.soft404?.detected) alerts.push({ level: 'P1', text: `存在假 200（Soft-404）：不存在路径返回 HTTP 200 HTML，容易导致爬虫抓取大量重复页面。` });
   if (avgTtfb > 2500) alerts.push({ level: 'P1', text: `平均首字节耗时（TTFB）偏高（${avgTtfb}ms），AI 联网爬虫超时风险较高。` });
-  if (!s.robots?.found) alerts.push({ level: 'P1', text: `未检测到有效 robots.txt 文件。` });
+  if (!s.robots?.found) {
+    alerts.push({ level: 'P1', text: '未检测到有效 robots.txt 文件，抓取规则未知。' });
+  } else {
+    const statuses = Object.entries(s.robots.botStatus);
+    const blocked = statuses.filter(([, status]) => status.startsWith('blocked')).map(([bot]) => bot);
+    const limited = statuses.filter(([, status]) => status.includes('path rules') || status.startsWith('mixed')).map(([bot]) => bot);
+    if (blocked.length) {
+      const all = blocked.length === statuses.length;
+      alerts.push({ level: 'P0', text: `robots.txt 声明禁止抓取：${all ? '全部受检爬虫' : blocked.join('、')}。HTTP 可读取不代表允许抓取，请按站点意图核对。` });
+    }
+    if (limited.length) alerts.push({ level: 'P1', text: `robots.txt 含路径限制或例外规则：${limited.join('、')}。请逐项核对目标路径。` });
+  }
   if (!s.sitemap?.found) alerts.push({ level: 'P1', text: `未检测到有效 sitemap.xml，影响核心业务页发现效率。` });
   if (okPages.length && jsonLdPages === 0) alerts.push({ level: 'P1', text: `抓取页面均未配置 JSON-LD 结构化数据（Organization / Product / FAQPage）。` });
   const anySameAs = s.pages.some((p) => p.citability?.hasSameAs);
