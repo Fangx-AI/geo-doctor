@@ -6,7 +6,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 const VERSION = '3.4.0';
-const DEFAULT_UA = 'Mozilla/5.0 (compatible; GeoDoctor/3.4; +https://github.com/Fangx-AI/geo-doctor)';
+const DEFAULT_UA = 'Mozilla/5.0 (compatible; GeoDoctor/3.4; +https://github.com/Fangx-AI/fangxin-skills/tree/main/skills/geo-doctor)';
 const TIMEOUT_MS = 12000;
 const CONCURRENCY = 3;
 
@@ -214,6 +214,19 @@ function toStringArray(v) {
   return s ? [s] : [];
 }
 
+// A completed HTTP request can still return an error or a page without readable text.
+function readingStatus(res, { visibleChars, jsChallenge, jsShell }) {
+  if (!res.ok) return '网络错误';
+  if ([401, 403, 406, 429, 444, 451].includes(res.status)) return '访问受限';
+  if (res.status >= 500) return '服务异常';
+  if (res.status === 404 || res.status === 410) return '链接失效';
+  if (res.status < 200 || res.status >= 300) return 'HTTP 异常';
+  if (jsChallenge) return '需要验证';
+  if (jsShell) return 'JS 空壳';
+  if (!visibleChars) return '无可读正文';
+  return '可读取';
+}
+
 function parseHtmlPage(res) {
   const html = res.body || '';
   const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
@@ -326,6 +339,7 @@ function parseHtmlPage(res) {
 
   return {
     status: res.status,
+    readingStatus: readingStatus(res, { visibleChars, jsChallenge, jsShell }),
     ttfbMs: res.ttfbMs || 0,
     charset: res.charset || 'utf-8',
     finalUrl: res.finalUrl,
@@ -579,6 +593,7 @@ async function run() {
     }
   }
 
+  if (!homeRes.ok) throw new Error(homeRes.error || "无法连接官网，请检查网址和网络。");
   const homeParsed = parseHtmlPage(homeRes);
   const origin = new URL(homeParsed.finalUrl).origin;
 
@@ -591,16 +606,15 @@ async function run() {
   const uaProbes = opts.probe && homeRes.ok
     ? await mapLimit(UA_PROBES, CONCURRENCY, async ([bot, botType, ua]) => {
         const r = await fetchWithRedirects(homeParsed.finalUrl, 4, ua);
-        const challenge = r.ok && /cf-browser-verification|Just a moment|Checking your browser|安全验证|人机验证/i.test(r.body || '') && (r.body || '').length < 8000;
-        const networkError = !r.ok;
-        const blockedByWaf = r.ok && ([401, 403, 406, 429, 444, 451].includes(r.status) || challenge);
+        const page = parseHtmlPage(r);
         return {
           bot,
           botType,
           status: r.status,
-          blockedByWaf,
-          networkError,
-          challenge,
+          readingStatus: page.readingStatus,
+          blockedByWaf: ['访问受限', '需要验证'].includes(page.readingStatus),
+          networkError: !r.ok,
+          challenge: page.jsChallenge,
           error: r.error || null,
         };
       })
@@ -671,56 +685,58 @@ function escHtml(s) {
 }
 
 function renderHtmlReport(s) {
-  const okPages = s.pages.filter((p) => p.status >= 200 && p.status < 300);
+  const okPages = s.pages.filter((p) => p.readingStatus === '可读取');
   const avgTtfb = okPages.length ? Math.round(okPages.reduce((a, b) => a + (b.ttfbMs || 0), 0) / okPages.length) : 0;
   const searchProbes = (s.uaProbes || []).filter((u) => u.botType !== 'training');
-  const wafPassed = searchProbes.filter((u) => !u.blockedByWaf && !u.networkError).length;
+  const wafPassed = searchProbes.filter((u) => u.readingStatus === '可读取').length;
   const wafTotal = searchProbes.length;
-  const jsonLdPages = s.pages.filter((p) => (p.jsonLd || []).some((j) => j.type !== 'InvalidJSON')).length;
+  const jsonLdPages = okPages.filter((p) => (p.jsonLd || []).some((j) => j.type !== 'InvalidJSON')).length;
 
   const alerts = [];
   for (const p of s.pages) {
     const label = p.bucket === 'homepage' ? '首页' : `内页 ${p.finalUrl}`;
+    if (!['可读取', 'JS 空壳', '需要验证'].includes(p.readingStatus)) {
+      alerts.push({ level: p.bucket === 'homepage' ? 'P0' : 'P1', text: `${label} ${p.readingStatus}（${p.status || 'NET_ERR'}），请核对页面地址与返回正文。` });
+      continue;
+    }
     if (p.jsShell) alerts.push({ level: 'P0', text: `${label} 疑似 SPA / JS 空壳（原始可见字数仅 ${p.visibleChars} 字），不执行 JS 的 AI 爬虫几乎读不到内容。` });
     if (p.imageHeavy) alerts.push({ level: 'P0', text: `${label} 为纯图切图页（${p.imgCount} 张图，仅 ${p.visibleChars} 字），AI 无法直接读取海报图片内的文字。` });
     if (p.noindex) alerts.push({ level: 'P0', text: `${label} 存在 noindex 标记，搜索与 AI 索引爬虫会跳过收录。` });
     if (p.jsChallenge) alerts.push({ level: 'P0', text: `${label} 触发了 JS 人机验证拦截，爬虫无法获取正文。` });
   }
   for (const u of s.uaProbes || []) {
-    if (u.blockedByWaf && u.botType !== 'training') {
-      alerts.push({ level: 'P0', text: `搜索/RAG 爬虫 ${u.bot} 被服务器/WAF 拦截（HTTP ${u.status}），会影响对应 AI 联网检索抓取（海外站屏蔽国内爬虫可按目标市场豁免）。` });
-    } else if (u.blockedByWaf && u.botType === 'training') {
-      alerts.push({ level: 'P2', text: `训练爬虫 ${u.bot} 被拦截（HTTP ${u.status}）：属于训练策略选择，不计入 P0 阻断。` });
-    } else if (u.networkError) {
-      alerts.push({ level: 'P1', text: `${u.bot} 探测出现网络超时/抖动（${u.error || 'network-error'}），不直接判定为 WAF 拦截，建议复测确认。` });
-    }
+    if (u.readingStatus === '可读取') continue;
+    const level = u.botType === 'training' ? 'P2' : u.blockedByWaf ? 'P0' : 'P1';
+    alerts.push({ level, text: `${u.bot} 模拟请求：${u.readingStatus}（${u.status || 'NET_ERR'}）。请核对响应，不据此推断实际收录。` });
   }
   for (const n of s.fallbackNotes || []) alerts.push({ level: 'P1', text: n });
   if (s.soft404?.detected) alerts.push({ level: 'P1', text: `存在假 200（Soft-404）：不存在路径返回 HTTP 200 HTML，容易导致爬虫抓取大量重复页面。` });
   if (avgTtfb > 2500) alerts.push({ level: 'P1', text: `平均首字节耗时（TTFB）偏高（${avgTtfb}ms），AI 联网爬虫超时风险较高。` });
   if (!s.robots?.found) alerts.push({ level: 'P1', text: `未检测到有效 robots.txt 文件。` });
   if (!s.sitemap?.found) alerts.push({ level: 'P1', text: `未检测到有效 sitemap.xml，影响核心业务页发现效率。` });
-  if (jsonLdPages === 0) alerts.push({ level: 'P1', text: `抓取页面均未配置 JSON-LD 结构化数据（Organization / Product / FAQPage）。` });
+  if (okPages.length && jsonLdPages === 0) alerts.push({ level: 'P1', text: `抓取页面均未配置 JSON-LD 结构化数据（Organization / Product / FAQPage）。` });
   const anySameAs = s.pages.some((p) => p.citability?.hasSameAs);
   if (jsonLdPages > 0 && !anySameAs) alerts.push({ level: 'P1', text: `已配置 JSON-LD，但未声明 sameAs 跨平台官方账号绑定，建议补全以增强 AI 实体消歧。` });
   const anyDate = s.pages.some((p) => p.citability?.hasDateSignal);
-  if (!anyDate) alerts.push({ level: 'P2', text: `未检测到 datePublished / dateModified 时效信号，价格/产品/攻略页建议补充明确更新时间。` });
+  if (okPages.length && !anyDate) alerts.push({ level: 'P2', text: `未检测到 datePublished / dateModified 时效信号，价格/产品/攻略页建议补充明确更新时间。` });
   if (!s.llmsTxt?.found && !s.llmsTxt?.error) alerts.push({ level: 'P2', text: `未配置 /llms.txt（推荐为 AI/科技/B2B/资料站补充）。` });
 
   const botPills = (s.uaProbes || []).map((u) => {
-    const cls = u.blockedByWaf ? (u.botType === 'training' ? 'pill-warn' : 'pill-bad') : u.networkError ? 'pill-warn' : 'pill-ok';
-    const icon = u.blockedByWaf ? '✕' : u.networkError ? '!' : '✓';
+    const passed = u.readingStatus === '可读取';
+    const cls = passed ? 'pill-ok' : u.blockedByWaf && u.botType !== 'training' ? 'pill-bad' : 'pill-warn';
+    const icon = passed ? '✓' : '!';
     const tag = u.botType === 'training' ? ' [训练]' : '';
-    return `<span class="pill ${cls}">${icon} ${escHtml(u.bot)}${tag} · ${u.status || 'NET_ERR'}</span>`;
+    return `<span class="pill ${cls}">${icon} ${escHtml(u.bot)}${tag} · ${u.status || 'NET_ERR'} · ${u.readingStatus}</span>`;
   }).join('');
 
   const alertHtml = alerts.length
     ? alerts.map((a) => `<div class="alert alert-${a.level.toLowerCase()}"><span class="badge badge-${a.level.toLowerCase()}">${a.level}</span><span>${escHtml(a.text)}</span></div>`).join('')
-    : `<div class="alert alert-ok"><span class="badge badge-ok">PASS</span><span>未发现明显技术阻断，爬虫可顺畅读取原始 HTML。</span></div>`;
+    : `<div class="alert alert-ok"><span class="badge badge-ok">PASS</span><span>本次抽查未发现明显技术阻断，实际收录仍需另行核对。</span></div>`;
 
   const rowsHtml = s.pages.map((p) => {
-    const stCls = p.status >= 200 && p.status < 300 ? 'pill-ok' : 'pill-bad';
+    const stCls = p.readingStatus === '可读取' ? 'pill-ok' : 'pill-bad';
     const flags = [];
+    if (p.readingStatus !== '可读取') flags.push(`<span class="tag tag-red">${p.readingStatus}</span>`);
     if (p.jsShell) flags.push('<span class="tag tag-red">JS空壳</span>');
     if (p.imageHeavy) flags.push('<span class="tag tag-red">纯图切图</span>');
     if (p.noindex) flags.push('<span class="tag tag-red">noindex</span>');
@@ -749,13 +765,13 @@ function renderHtmlReport(s) {
   *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;padding:28px 16px}
   .wrap{max-width:960px;margin:0 auto}
   .hero{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border-radius:16px;padding:28px 32px;margin-bottom:20px}
-  .hero h1{margin:0 0 6px;font-size:24px;letter-spacing:-0.01em}
+  .hero h1{overflow-wrap:anywhere;margin:0 0 6px;font-size:24px;letter-spacing:-0.01em}
   .hero .meta{color:#94a3b8;font-size:13px}
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
   .kpi .label{color:var(--muted);font-size:12px;margin-bottom:4px}
   .kpi .val{font-size:22px;font-weight:700}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:16px}
+  .card{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:16px}
   .card h2{margin:0 0 14px;font-size:16px}
   .pills{display:flex;flex-wrap:wrap;gap:8px}
   .pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600}
@@ -779,13 +795,13 @@ function renderHtmlReport(s) {
     <div class="meta">检测时间：${escHtml(s.checkedAt)} ｜ 工具版本：${escHtml(s.tool)} ｜ 抓取页数：${s.pages.length} 页</div>
   </div>
   <div class="grid">
-    <div class="kpi"><div class="label">成功抓取页面</div><div class="val">${okPages.length} / ${s.pages.length}</div></div>
-    <div class="kpi"><div class="label">搜索/RAG 爬虫放行</div><div class="val">${wafPassed} / ${wafTotal}</div></div>
+    <div class="kpi"><div class="label">可读取页面</div><div class="val">${okPages.length} / ${s.pages.length}</div></div>
+    <div class="kpi"><div class="label">搜索 UA 可读取</div><div class="val">${wafTotal ? wafPassed + ' / ' + wafTotal : '未检测'}</div></div>
     <div class="kpi"><div class="label">平均响应 TTFB</div><div class="val">${avgTtfb} ms</div></div>
     <div class="kpi"><div class="label">结构化 JSON-LD 页</div><div class="val">${jsonLdPages} / ${s.pages.length}</div></div>
   </div>
   <div class="card">
-    <h2>搜索 / RAG 与训练爬虫首页实测</h2>
+    <h2>首页响应模拟（更换 User-Agent）</h2>
     <div class="pills">${botPills || '<span class="tag tag-muted">已跳过探针</span>'}</div>
   </div>
   <div class="card">
@@ -799,7 +815,7 @@ function renderHtmlReport(s) {
       <tbody>${rowsHtml}</tbody>
     </table>
   </div>
-  <div class="foot">Generated by <strong>geo-doctor</strong> · github.com/Fangx-AI/geo-doctor · 读得到原文不等于必然被 AI 推荐</div>
+  <div class="foot">Generated by <strong>geo-doctor</strong> · github.com/Fangx-AI/fangxin-skills/tree/main/skills/geo-doctor · 读得到原文不等于必然被 AI 推荐</div>
 </div>
 </body>
 </html>`;
